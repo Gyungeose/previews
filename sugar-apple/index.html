@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugar Apple — Concept Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8F2;--pink:#F4C9C2;--pink2:#E79C93;--green:#2F5D46;--green2:#1F4231;--ink:#23302A;--muted:#66706A;--line:#EADFD6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.concept{background:var(--green2);color:#C9DACF;font-size:12.5px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:"DM Serif Display",serif;font-size:26px;color:var(--green2);display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--green);position:relative}
+.logo i::before{content:"";position:absolute;left:12px;top:-6px;width:4px;height:8px;background:#7A5B3D;border-radius:2px}
+.links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:14px 26px;border-radius:12px;font-weight:600;font-size:15px}
+.btn.alt{background:var(--pink);color:var(--green2)}
+.hero{position:relative;border-radius:32px;background:var(--pink);overflow:hidden;padding:72px 56px;margin:10px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero::after{content:"";position:absolute;right:-80px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:var(--pink2);opacity:.45}
+.since{display:inline-block;background:var(--cream);color:var(--green2);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(42px,5.8vw,70px);line-height:1.02;color:var(--green2);margin-bottom:20px;text-wrap:balance}
+h1 em{color:#fff;font-style:italic}
+.lead{font-size:19px;color:#4F3A36;max-width:480px;margin-bottom:30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.arch{position:relative;z-index:1;height:380px;border-radius:200px 200px 18px 18px;background:linear-gradient(180deg,#9FD3C7,#DCEFE7);border:10px solid var(--cream);overflow:hidden}
+.arch .palm{position:absolute;bottom:0;left:30%;width:14px;height:240px;background:#7A5B3D;border-radius:7px;transform:rotate(-6deg)}
+.arch .leaf{position:absolute;width:150px;height:44px;background:var(--green);border-radius:50%;left:18%;top:60px;transform:rotate(-20deg)}
+.arch .leaf.b{transform:rotate(25deg);left:32%;top:70px}
+.arch .pool{position:absolute;left:0;right:0;bottom:0;height:70px;background:#5DB8C9}
+.arch .pool::after{content:"";position:absolute;left:20%;right:20%;top:24px;height:4px;border-radius:2px;background:rgba(255,255,255,.6)}
+section{padding:80px 0}
+h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1.08;color:var(--green2);margin-bottom:14px;text-wrap:balance}
+.sub{color:var(--muted);font-size:17px;max-width:560px;margin-bottom:40px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.f{border-top:3px solid var(--pink2);padding-top:18px}
+.f b{display:block;font-size:18px;color:var(--green2);margin-bottom:6px}
+.f span{color:var(--muted);font-size:15px}
+.history{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.year{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px}
+.year .n{font-family:"DM Serif Display",serif;font-size:58px;line-height:1;color:var(--pink2);margin-bottom:10px}
+.year h3{font-size:20px;color:var(--green2);margin-bottom:6px}
+.year p{color:var(--muted)}
+.year.dark{background:var(--green2);border-color:var(--green2)}.year.dark h3{color:#fff}.year.dark p{color:#C9DACF}.year.dark .n{color:var(--pink)}
+.cta{background:var(--green);color:#E4EEE8;border-radius:32px;padding:60px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.cta h2{color:#fff}
+.cta p{font-size:17px;max-width:460px}
+.contact{background:var(--cream);color:var(--ink);border-radius:20px;padding:26px}
+.contact dt{font-size:13px;font-weight:600;color:var(--muted);margin-top:14px}.contact dt:first-child{margin-top:0}
+.contact dd{font-size:16px}
+.contact .btn{margin-top:20px;display:block;text-align:center}
+footer{padding:30px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.hero,.cta,.history{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}.hero{padding:44px 28px}.arch{height:300px}.cta{padding:40px 26px}}
+@media(max-width:720px){.wrap{padding:0 16px}.links{display:none}nav .btn{padding:10px 16px;font-size:14px}.hero{padding:34px 22px;margin-bottom:50px}section{padding:54px 0}.feat{grid-template-columns:1fr}.arch{height:240px}}
+</style>
+</head>
+<body>
+<div class="concept">Concept homepage prepared for <b>Sugar Apple Bed &amp; Breakfast</b> by Maurice Francis · not the official website</div>
+<div class="wrap">
+<nav>
+  <div class="logo"><i></i>Sugar Apple</div>
+  <div class="links"><a href="#rooms">Rooms</a><a href="#story">Our story</a><a href="#stay">Christiansted</a></div>
+  <a class="btn" href="#stay">Book a room</a>
+</nav>
+<div class="hero">
+  <div>
+    <span class="since">The Pink Fancy, since 1948</span>
+    <h1>A garden hideaway in the heart of <em>Christiansted.</em></h1>
+    <p class="lead">Twelve rooms with their own kitchenettes around a pool and garden on Prince Street, a short stroll from the boardwalk, the harbor and the best restaurants in town.</p>
+    <div class="ctas"><a class="btn" href="#stay">Book a room</a><a class="btn alt" href="#story">Our story</a></div>
+  </div>
+  <div class="arch" aria-hidden="true"><div class="palm"></div><div class="leaf"></div><div class="leaf b"></div><div class="pool"></div></div>
+</div>
+</div>
+
+<div class="wrap">
+<section id="rooms" style="padding-top:0">
+  <h2>Small enough to feel like home</h2>
+  <p class="sub">Everything you need for a few days or a few weeks on St. Croix, with town right outside the gate.</p>
+  <div class="feat">
+    <div class="f"><b>12 rooms</b><span>Each with a private bath and its own kitchenette.</span></div>
+    <div class="f"><b>Garden &amp; pool</b><span>A quiet place to cool off between beach days.</span></div>
+    <div class="f"><b>Walk everywhere</b><span>The boardwalk, the fort and dinner are minutes away.</span></div>
+    <div class="f"><b>Free parking</b><span>Easy for exploring the rest of the island by car.</span></div>
+  </div>
+</section>
+
+<section id="story" style="padding-top:0">
+  <h2>Older than it looks</h2>
+  <p class="sub">The garden walls have seen a lot of Christiansted's history.</p>
+  <div class="history">
+    <div class="year"><div class="n">1780s</div><h3>Stone and coral walls</h3><p>Some of the old stone and coral structures on the property go back to the 1780s.</p></div>
+    <div class="year dark"><div class="n">1948</div><h3>The Pink Fancy Hotel opens</h3><p>The property first welcomed guests as the Pink Fancy. Today it's Sugar Apple, newly renovated, with the same easy island welcome.</p></div>
+  </div>
+</section>
+
+<section id="stay" style="padding-top:0">
+  <div class="cta">
+    <div>
+      <h2>Your room on Prince Street is waiting</h2>
+      <p>Book directly with us for the best rate, or get in touch with any questions about your stay.</p>
+    </div>
+    <dl class="contact">
+      <dt>Email</dt><dd>ryan@sugarapplebnb.com</dd>
+      <dt>Phone</dt><dd>(340) 626-8141</dd>
+      <dt>Where</dt><dd>27 Prince Street, Christiansted, St. Croix</dd>
+      <a class="btn" href="mailto:ryan@sugarapplebnb.com">Book direct</a>
+    </dl>
+  </div>
+</section>
+<footer><span>© Sugar Apple Bed &amp; Breakfast</span><span>Concept design by Maurice Francis · mauricefrancis.com</span></footer>
+</div>
+</body>
+</html>

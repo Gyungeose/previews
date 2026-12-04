@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turks Head Inne — Concept Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF8F4;--slate:#2C3440;--slate2:#1D232C;--bloom:#C2306E;--bloom2:#E46A9C;--leaf:#4C7A55;--muted:#6A707A;--line:#E6DED4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--slate);font-family:Mulish,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.concept{background:var(--slate2);color:#B9C0CB;font-size:12.5px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;letter-spacing:.02em}
+.logo small{display:block;font-family:Mulish,sans-serif;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--bloom);margin-top:-4px}
+.links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+.btn{display:inline-block;background:var(--bloom);color:#fff;padding:14px 26px;border-radius:4px;font-weight:700;font-size:14.5px;letter-spacing:.04em}
+.btn.line{background:transparent;color:var(--slate);box-shadow:inset 0 0 0 1.5px var(--slate)}
+.hero{text-align:center;padding:76px 0 40px;position:relative}
+.yr{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--bloom)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(46px,7vw,92px);line-height:.98;margin:10px auto 22px;max-width:900px;text-wrap:balance}
+.lead{font-size:19px;color:var(--muted);max-width:600px;margin:0 auto 32px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.facade{position:relative;height:300px;margin:56px auto 0;max-width:980px}
+.facade .bld{position:absolute;left:14%;right:14%;bottom:0;height:78%;background:#fff;border:1.5px solid var(--line);border-bottom:0}
+.facade .bal{position:absolute;left:14%;right:14%;bottom:42%;height:6px;background:var(--slate)}
+.facade .rail{position:absolute;left:14%;right:14%;bottom:42%;height:34px;background:repeating-linear-gradient(90deg,var(--slate) 0 3px,transparent 3px 22px)}
+.facade .shut{position:absolute;width:7%;height:24%;background:var(--leaf);bottom:50%}
+.facade .shut.lo{bottom:8%;height:26%}
+.facade .s1{left:22%}.facade .s2{left:38%}.facade .s3{left:55%}.facade .s4{left:71%}
+.facade .door{position:absolute;left:46.5%;width:7%;bottom:0;height:32%;background:var(--slate);border-radius:40px 40px 0 0}
+.facade .roof{position:absolute;left:11%;right:11%;bottom:78%;height:16%;background:var(--slate2);clip-path:polygon(4% 100%,12% 0,88% 0,96% 100%)}
+.facade .bloom{position:absolute;border-radius:50%;background:var(--bloom2)}
+.facade .b1{left:6%;bottom:0;width:150px;height:150px;background:radial-gradient(circle at 30% 30%,var(--bloom2),var(--bloom))}
+.facade .b2{right:5%;bottom:0;width:180px;height:170px;background:radial-gradient(circle at 60% 30%,var(--bloom2),var(--bloom))}
+.facade .b3{left:12%;bottom:88px;width:90px;height:80px;background:var(--leaf)}
+.facade .b4{right:12%;bottom:120px;width:100px;height:90px;background:var(--leaf)}
+.ground{height:14px;background:var(--slate2);max-width:980px;margin:0 auto}
+section{padding:84px 0}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4.4vw,54px);line-height:1.05;margin-bottom:12px;text-wrap:balance}
+.sub{color:var(--muted);font-size:17px;max-width:560px;margin-bottom:44px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.three div{padding:32px 30px 0 0}.three div+div{padding-left:30px;border-left:1px solid var(--line)}
+.three .k{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--bloom);font-size:20px;margin-bottom:6px}
+.three h3{font-size:19px;margin-bottom:6px}
+.three p{color:var(--muted);font-size:15.5px}
+.quote{background:var(--slate2);color:#DCE1E8;border-radius:6px;padding:64px;text-align:center}
+.quote p{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.2vw,38px);line-height:1.25;max-width:820px;margin:0 auto 18px;color:#fff}
+.quote span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--bloom2)}
+.reach{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.reach p{color:var(--muted);font-size:17px}
+dl{border:1.5px solid var(--slate);border-radius:6px;padding:28px}
+dt{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--bloom);margin-top:16px}dt:first-child{margin-top:0}
+dd{font-size:16px}
+dl .btn{margin-top:22px;display:block;text-align:center}
+footer{padding:30px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:900px){.three,.reach{grid-template-columns:1fr}.three div,.three div+div{padding:26px 0;border-left:0;border-bottom:1px solid var(--line)}.quote{padding:44px 26px}.facade{height:220px}.facade .b1{width:100px;height:100px}.facade .b2{width:110px;height:110px}}
+@media(max-width:720px){.wrap{padding:0 16px}.links{display:none}nav .btn{padding:10px 16px;font-size:13px}.hero{padding:44px 0 20px}section{padding:56px 0}.facade{height:170px}.facade .b3,.facade .b4{display:none}}
+</style>
+</head>
+<body>
+<div class="concept">Concept homepage prepared for <b>the Turks Head Inne</b> by Maurice Francis · not the official website</div>
+<div class="wrap">
+<nav>
+  <div class="logo">Turks Head Inne<small>Grand Turk · Est. 1830</small></div>
+  <div class="links"><a href="#stay">Stay</a><a href="#dine">Dine</a><a href="#reach">Contact</a></div>
+  <a class="btn" href="#reach">Book a room</a>
+</nav>
+<div class="hero">
+  <div class="yr">On Duke Street since 1830</div>
+  <h1>Coffee on the balcony. Bougainvillea all the way down the street.</h1>
+  <p class="lead">A restored 1830 inn in Cockburn Town, Grand Turk, with a wine cellar, a restaurant serving fresh local fish, and the sea just across the road.</p>
+  <div class="ctas"><a class="btn" href="#reach">Check dates</a><a class="btn line" href="#stay">Inside the inne</a></div>
+  <div class="facade" aria-hidden="true">
+    <div class="roof"></div><div class="bld"></div><div class="rail"></div><div class="bal"></div>
+    <div class="shut s1"></div><div class="shut s2"></div><div class="shut s3"></div><div class="shut s4"></div>
+    <div class="shut lo s1"></div><div class="shut lo s4"></div><div class="door"></div>
+    <div class="bloom b3"></div><div class="bloom b4"></div><div class="bloom b1"></div><div class="bloom b2"></div>
+  </div>
+  <div class="ground"></div>
+</div>
+</div>
+
+<div class="wrap">
+<section id="stay">
+  <h2>Nearly two centuries of island hospitality</h2>
+  <p class="sub">The current owners restored the old house with care, so it feels as much like Grand Turk as the street outside.</p>
+  <div class="three">
+    <div><div class="k">Mornings</div><h3>Coffee on the balcony</h3><p>Complimentary coffee and tea, with a view down Duke Street to the water.</p></div>
+    <div id="dine"><div class="k">Evenings</div><h3>Fresh local fish</h3><p>The restaurant serves the day's catch, with something good from the wine cellar.</p></div>
+    <div><div class="k">Afternoons</div><h3>A stroll through town</h3><p>Duke Street is lined with flowering bougainvillea, with beaches and the old town all around.</p></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="quote">
+    <p>"Take an afternoon stroll along Duke Street, lined with flowering bougainvillea."</p>
+    <span>Turks Head Inne · Grand Turk</span>
+  </div>
+</section>
+
+<section id="reach" style="padding-top:0">
+  <div class="reach">
+    <div>
+      <h2>Stay with us on Duke Street</h2>
+      <p>Choose your dates and book online, or write to us and we'll help plan your stay on Grand Turk.</p>
+    </div>
+    <dl>
+      <dt>Email</dt><dd>turksheadinne1830@gmail.com</dd>
+      <dt>Where</dt><dd>Duke Street, Cockburn Town, Grand Turk, TCI</dd>
+      <a class="btn" href="mailto:turksheadinne1830@gmail.com">Check availability</a>
+    </dl>
+  </div>
+</section>
+<footer><span>© Turks Head Inne</span><span>Concept design by Maurice Francis · mauricefrancis.com</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Turk Inn — Concept Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0F3550;--deep2:#0A2438;--sea:#2E8CA8;--sand:#F3EBDD;--gold:#C9A14A;--ink:#152330;--muted:#5D6B76;--line:#E3D9C7;--white:#FFFDF9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.concept{background:var(--deep2);color:#AFC3D1;font-size:12.5px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:repeating-linear-gradient(170deg,transparent 0 22px,rgba(255,255,255,.06) 22px 26px)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:"Libre Caslon Text",serif;font-size:22px;font-weight:700;letter-spacing:.02em}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:28px;font-size:14.5px;color:#C2D3DE}
+.btn{display:inline-block;background:var(--gold);color:var(--deep2);padding:14px 24px;border-radius:6px;font-weight:700;font-size:15px}
+.btn.out{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;padding:44px 0 96px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+h1{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:clamp(40px,5.4vw,64px);line-height:1.08;margin-bottom:20px;text-wrap:balance}
+h1 i{color:var(--gold)}
+.lead{font-size:18.5px;color:#C9D7E1;max-width:520px;margin-bottom:30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.offer{background:var(--white);color:var(--ink);border-radius:14px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.offer .pct{font-family:"Libre Caslon Text",serif;font-size:64px;line-height:1;color:var(--deep)}
+.offer .pct small{font-size:22px}
+.offer p{color:var(--muted);margin:8px 0 18px}
+.offer .code{display:inline-block;border:1.5px dashed var(--gold);border-radius:6px;padding:6px 14px;font-weight:700;letter-spacing:.12em;color:var(--deep);margin-bottom:18px}
+.offer .btn{display:block;text-align:center}
+section{padding:84px 0}
+h2{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:clamp(30px,3.8vw,44px);line-height:1.12;color:var(--deep);margin-bottom:14px;text-wrap:balance}
+.sub{color:var(--muted);font-size:17px;max-width:580px;margin-bottom:40px}
+.mission{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:center}
+.plaque{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:44px 34px;text-align:center}
+.plaque .y{font-family:"Libre Caslon Text",serif;font-size:82px;line-height:1;color:var(--deep)}
+.plaque .t{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.plaque .r{width:60px;height:2px;background:var(--gold);margin:18px auto}
+.plaque p{font-family:"Libre Caslon Text",serif;font-style:italic;color:var(--muted)}
+.mission p.body{color:var(--muted);font-size:17px;margin-bottom:14px}
+.suites{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.s{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.s .img{height:150px;background:linear-gradient(160deg,var(--sea),var(--deep))}
+.s .img.b{background:linear-gradient(160deg,#E8D7B5,var(--gold))}
+.s .img.c{background:linear-gradient(160deg,#7FC1D3,var(--sea))}
+.s div.t{padding:22px}
+.s h3{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:21px;color:var(--deep);margin-bottom:4px}
+.s p{color:var(--muted);font-size:15px}
+.contact{background:var(--deep);color:#C9D7E1;border-radius:14px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.contact h2{color:#fff}
+dl{background:var(--white);color:var(--ink);border-radius:12px;padding:26px}
+dt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}dt:first-child{margin-top:0}
+dd{font-size:16px}
+footer{padding:30px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.hero,.mission,.contact{grid-template-columns:1fr}.suites{grid-template-columns:1fr}.contact{padding:38px 24px}}
+@media(max-width:720px){.wrap{padding:0 16px}.links{display:none}nav .btn{padding:10px 16px;font-size:14px}.hero{padding:16px 0 70px}section{padding:56px 0}}
+</style>
+</head>
+<body>
+<div class="concept">Concept homepage prepared for <b>Grand Turk Inn</b> by Maurice Francis · not the official website</div>
+<header>
+<div class="wrap">
+<nav>
+  <div class="logo">Grand Turk <span>Inn</span></div>
+  <div class="links"><a href="#story">The Mission House</a><a href="#suites">Suites</a><a href="#dine">Restaurant</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="#contact">Book direct</a>
+</nav>
+<div class="hero">
+  <div>
+    <div class="kick">Queen Street · Cockburn Town</div>
+    <h1>British colonial charm, <i>West Indian</i> soul, steps from the sand.</h1>
+    <p class="lead">Five one-bedroom suites and a studio in an 1861 mission house, with a restaurant downstairs and a white sandy beach a few steps away.</p>
+    <div class="ctas"><a class="btn" href="#contact">Book your stay</a><a class="btn out" href="#story">Our history</a></div>
+  </div>
+  <div class="offer">
+    <div class="pct">10<small>% off</small></div>
+    <p>when you book directly with us instead of through a booking site.</p>
+    <div class="code">CODE: SAVE</div>
+    <a class="btn" href="#contact">Book direct &amp; save</a>
+  </div>
+</div>
+</div>
+</header>
+
+<div class="wrap">
+<section id="story">
+  <div class="mission">
+    <div class="plaque"><div class="y">1861</div><div class="t">Methodist Mission House</div><div class="r"></div><p>A house of welcome for over a century, and still one today.</p></div>
+    <div>
+      <h2>A mission house with a new purpose</h2>
+      <p class="body">For more than a hundred years, this building on Queen Street served as Grand Turk's Methodist Mission House.</p>
+      <p class="body">Today its thick walls and island breezes shelter a small, family-run inn, with the same spirit of welcome and a beach just down the road.</p>
+    </div>
+  </div>
+</section>
+
+<section id="suites" style="padding-top:0">
+  <h2>Six places to call home on Grand Turk</h2>
+  <p class="sub">Each suite is a cozy, comfortable retreat, steps from the water.</p>
+  <div class="suites">
+    <div class="s"><div class="img"></div><div class="t"><h3>One-bedroom suites</h3><p>Five suites with room to spread out after a day of diving or beachcombing.</p></div></div>
+    <div class="s"><div class="img b"></div><div class="t"><h3>The studio</h3><p>A cozy option for solo travellers and couples on a shorter stay.</p></div></div>
+    <div class="s" id="dine"><div class="img c"></div><div class="t"><h3>Our restaurant</h3><p>Dinner without leaving the inn, and a good place to plan tomorrow's adventures.</p></div></div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="contact">
+    <div>
+      <h2>Weddings, groups and longer stays</h2>
+      <p>Book online for the best rate, or message us on WhatsApp for group rates, weddings and events.</p>
+    </div>
+    <dl>
+      <dt>Email</dt><dd>frontdesk@grandturkinn.com</dd>
+      <dt>Phone &amp; WhatsApp</dt><dd>+1 (649) 232-7996</dd>
+      <dt>Where</dt><dd>Queen Street, Cockburn Town, Grand Turk</dd>
+    </dl>
+  </div>
+</section>
+<footer><span>© Grand Turk Inn, Turks &amp; Caicos Islands</span><span>Concept design by Maurice Francis · mauricefrancis.com</span></footer>
+</div>
+</body>
+</html>

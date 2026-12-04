@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Pomander — Concept Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--white:#FFFFFF;--blush:#F7D9D3;--blush2:#EFB8AE;--sky:#BFDCEB;--sea:#2B6C8F;--sea2:#1C4C66;--ink:#22303A;--muted:#64707A;--line:#E8E1DC;--paper:#FCFAF8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.concept{background:var(--sea2);color:#BFD3DF;font-size:12.5px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:Gloock,serif;font-size:25px;color:var(--sea2)}
+.links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.btn{display:inline-block;background:var(--sea);color:#fff;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px}
+.btn.soft{background:var(--blush);color:var(--sea2)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:30px 0 80px}
+.tag{font-size:13.5px;font-weight:600;color:var(--sea);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--blush2)}
+h1{font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5.6vw,66px);line-height:1.04;color:var(--sea2);margin-bottom:20px;text-wrap:balance}
+.lead{font-size:19px;color:var(--muted);max-width:480px;margin-bottom:30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+/* bermuda cottage */
+.scene{position:relative;height:420px;border-radius:30px;background:linear-gradient(180deg,var(--sky),#E6F2F8 70%,#CFE3C9 70%);overflow:hidden}
+.cot{position:absolute;left:16%;right:16%;bottom:24%;height:40%;background:var(--blush);border-radius:4px}
+.roof{position:absolute;left:12%;right:12%;bottom:64%;height:20%;background:repeating-linear-gradient(0deg,#fff 0 9px,#EDEFF1 9px 11px);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.chim{position:absolute;right:30%;bottom:74%;width:6%;height:14%;background:#fff}
+.dr{position:absolute;left:45%;width:10%;bottom:24%;height:22%;background:var(--sea2);border-radius:3px 3px 0 0}
+.wn{position:absolute;bottom:38%;width:11%;height:13%;background:#fff;border:5px solid var(--sea);border-radius:3px}
+.wn.a{left:24%}.wn.b{right:24%}
+.step{position:absolute;left:40%;width:20%;bottom:21%;height:3%;background:#fff}
+.flower{position:absolute;bottom:24%;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#F6C76B 0 18%,#E55A7D 19% 100%)}
+.flower.f1{left:12%}.flower.f2{left:20%;width:34px;height:34px}.flower.f3{right:12%}.flower.f4{right:20%;width:36px;height:36px}
+.hedge{position:absolute;left:0;right:0;bottom:14%;height:12%;background:#6FA463;border-radius:40px 40px 0 0}
+.path{position:absolute;left:44%;width:12%;bottom:0;height:16%;background:#F1E7DA;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+section{padding:80px 0}
+h2{font-family:Gloock,serif;font-weight:400;font-size:clamp(30px,3.8vw,44px);line-height:1.1;color:var(--sea2);margin-bottom:14px;text-wrap:balance}
+.sub{color:var(--muted);font-size:17px;max-width:560px;margin-bottom:40px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.w{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:30px}
+.w .n{font-family:Gloock,serif;font-size:40px;color:var(--blush2);line-height:1;margin-bottom:12px}
+.w h3{font-size:19px;color:var(--sea2);margin-bottom:6px}
+.w p{color:var(--muted);font-size:15.5px}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.r{border-radius:18px;height:170px;display:flex;align-items:flex-end;padding:16px;font-weight:600;color:var(--sea2)}
+.r:nth-child(1){background:var(--blush)}.r:nth-child(2){background:var(--sky)}.r:nth-child(3){background:#F3E6C8}.r:nth-child(4){background:#D7E8D2}.r:nth-child(5){background:#E3DAF0}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.book{background:var(--sea2);color:#D2E2EB;border-radius:30px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.book h2{color:#fff}
+.book p{font-size:17px;max-width:460px}
+dl{background:var(--white);color:var(--ink);border-radius:20px;padding:26px}
+dt{font-size:13px;font-weight:600;color:var(--muted);margin-top:14px}dt:first-child{margin-top:0}
+dd{font-size:16px}
+dl .btn{margin-top:20px;display:block;text-align:center}
+footer{padding:30px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.hero,.book{grid-template-columns:1fr}.why{grid-template-columns:1fr}.rooms{grid-template-columns:repeat(3,1fr)}.scene{height:320px}.book{padding:38px 24px}}
+@media(max-width:720px){.wrap{padding:0 16px}.links{display:none}nav .btn{padding:10px 16px;font-size:14px}.hero{padding:14px 0 54px}section{padding:54px 0}.rooms{grid-template-columns:1fr 1fr}.r{height:110px}.scene{height:270px}}
+</style>
+</head>
+<body>
+<div class="concept">Concept homepage prepared for <b>Little Pomander Guest House</b> by Maurice Francis · not the official website</div>
+<div class="wrap">
+<nav>
+  <div class="logo">Little Pomander</div>
+  <div class="links"><a href="#why">Why stay</a><a href="#rooms">Rooms</a><a href="#book">Book</a></div>
+  <a class="btn" href="#book">Book direct</a>
+</nav>
+<div class="hero">
+  <div>
+    <div class="tag"><i></i>Guest house · just outside the City of Hamilton</div>
+    <h1>Five rooms, a flower-lined street, and a real Bermudian welcome.</h1>
+    <p class="lead">A small, friendly guest house in a quiet residential neighbourhood, close enough to Hamilton to walk in for dinner and far enough to sleep soundly.</p>
+    <div class="ctas"><a class="btn" href="#book">Check availability</a><a class="btn soft" href="#rooms">See the rooms</a></div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="roof"></div><div class="chim"></div><div class="cot"></div>
+    <div class="wn a"></div><div class="wn b"></div><div class="dr"></div><div class="step"></div>
+    <div class="hedge"></div><div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div>
+    <div class="path"></div>
+  </div>
+</div>
+</div>
+
+<div class="wrap">
+<section id="why" style="padding-top:0">
+  <h2>Why guests come back</h2>
+  <p class="sub">Bermuda's big hotels have their place. This is the other kind of stay.</p>
+  <div class="why">
+    <div class="w"><div class="n">01</div><h3>Small on purpose</h3><p>Just five rooms, so you're a guest, not a room number.</p></div>
+    <div class="w"><div class="n">02</div><h3>Close to Hamilton</h3><p>The city's shops, restaurants and ferries are a short trip away.</p></div>
+    <div class="w"><div class="n">03</div><h3>A quiet street</h3><p>A peaceful, flower-lined residential road to come home to at night.</p></div>
+  </div>
+</section>
+
+<section id="rooms" style="padding-top:0">
+  <h2>Our five rooms</h2>
+  <p class="sub">Your own photos and room details would go here, so guests can pick their favourite before they book.</p>
+  <div class="rooms"><div class="r">Room one</div><div class="r">Room two</div><div class="r">Room three</div><div class="r">Room four</div><div class="r">Room five</div></div>
+  <p class="note">[Room photos, bed sizes and rates]</p>
+</section>
+
+<section id="book" style="padding-top:0">
+  <div class="book">
+    <div>
+      <h2>Book directly with us</h2>
+      <p>Send us your dates and we'll confirm availability personally. No booking site in the middle.</p>
+    </div>
+    <dl>
+      <dt>Email</dt><dd>littlepomander@outlook.com</dd>
+      <dt>Where</dt><dd>Just outside the City of Hamilton, Bermuda</dd>
+      <a class="btn" href="mailto:littlepomander@outlook.com">Email us your dates</a>
+    </dl>
+  </div>
+</section>
+<footer><span>© Little Pomander Guest House</span><span>Concept design by Maurice Francis · mauricefrancis.com</span></footer>
+</div>
+</body>
+</html>

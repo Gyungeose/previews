@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make It Memorable</title>
+<meta name="claude:search" content="Home page of a design prototype for an event styling, décor package and rental business. A gold double-hexagon arch draws itself and fills with pink, lavender and blue flowers while petals drift. Visitors can style a round table by picking linen, charger and flower colours and add the look to a quote. Black and gold with soft watercolour washes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.intro .big{font:400 clamp(30px,3.6vw,44px)/1.15 "Bodoni Moda",serif;letter-spacing:-.02em;text-wrap:balance}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
+.pillar{padding:26px;display:grid;gap:12px;text-decoration:none}
+.pillar svg{width:72px;height:72px}
+.pillar .go{color:var(--gold);font-weight:600;font-size:15px}
+.pillar .ring{transform-box:fill-box;transform-origin:center;transition:transform .6s ease-out}
+.pillar:hover .ring{transform:rotate(60deg)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px;position:relative}
+.steps::before{content:"";position:absolute;left:36px;right:36px;top:36px;height:2px;background:var(--line)}
+.steps .bar{position:absolute;left:36px;top:36px;height:2px;background:var(--foil);width:0;transition:width 1.6s cubic-bezier(.6,0,.2,1)}
+.steps.on .bar{width:calc(100% - 72px)}
+.step{position:relative;display:grid;gap:8px}
+.step .hx{width:72px;height:72px;display:grid;place-items:center;position:relative}
+.step .hx svg{position:absolute;inset:0}
+.step .hx b{position:relative;font:400 26px "Bodoni Moda",serif;color:var(--gold)}
+.step p{color:var(--soft);font-size:15px}
+.styler{background:var(--blush)}
+.table{position:relative;aspect-ratio:1;max-height:580px;width:100%}
+.table svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.3,.8,.3,1)}
+.opt{margin-top:22px}
+.opt h3{font:600 15px "Familjen Grotesk",sans-serif;letter-spacing:0;margin-bottom:10px}
+.opt h3 small{font-weight:400;color:var(--soft);margin-left:6px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .15s ease-out}
+.sw button:hover{transform:scale(1.08)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold);transform:scale(1.06)}
+.look{margin-top:26px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,340px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 16px;margin-top:32px}
+.strip .card{scroll-snap-align:start;text-decoration:none}
+.strip svg{display:block;width:100%;height:230px;transition:transform .8s ease-out}
+.strip .card:hover svg{transform:scale(1.06)}
+.strip .b{padding:14px 16px 18px}
+.strip .m{font-size:14px;color:var(--soft)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta{background:var(--black);color:#f6eef0;overflow:hidden;z-index:1}
+.cta .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.cta p{color:#cdbfc4}
+.cta .hexbg{position:absolute;right:-80px;top:50%;width:520px;height:520px;transform:translateY(-50%);opacity:.5;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+@media(max-width:900px){.pillars,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .bar{display:none}.cta .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pillars,.steps{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body data-page="home">
+<div id="hdr"></div>
+<main>
+<section class="hero">
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="copy">
+      <span class="crumb">Event styling · Décor packages · Rentals · Backdrops</span>
+      <h1>Let us design your special event and make it <em class="foil" style="font-style:italic">memorable</em></h1>
+      <p>Weddings, showers, birthdays and galas across Grenada, styled from the first sketch to the last petal. Browse what we rent, pick your colours, and we'll send you a quote.</p>
+      <div class="row"><a class="btn gold" href="quote.html">Request a quote</a><a class="btn ghost" href="rentals.html">Browse rentals</a></div>
+    </div>
+    <div class="scene" id="scene" aria-label="A gold double-hexagon arch dressed with pink, lavender and blue flowers, with two gold chairs in front"></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div><span id="mq"></span><span id="mq2"></span></div></div>
+
+<section class="band intro">
+  <div class="in">
+    <div class="grid2">
+      <p class="big" data-rv="left">You bring the occasion. We bring the arch, the linens, the flowers, the light, and the eye that pulls it all together.</p>
+      <div data-rv data-d="120"><p class="lede" style="margin-top:0">Make It Memorable is an event styling and rental company based in Hope, St. Andrew's. We design the look, bring every piece, set it up, and clear it away, so the day belongs to you and your guests.</p><p style="margin-top:18px"><a class="btn" href="events.html">See event options</a></p></div>
+    </div>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <h2 data-rv>From first call to last dance</h2>
+    <div class="steps" id="steps"><span class="bar"></span></div>
+  </div>
+</section>
+
+<section class="band styler" id="styler">
+  <div class="in grid2">
+    <div class="table" data-rv="zoom" aria-label="Top-down view of a round table set for eight, recoloured by your choices"><svg id="tbl" viewBox="-300 -300 600 600"></svg></div>
+    <div data-rv>
+      <h2>Style a table before you book</h2>
+      <p class="lede">Choose a linen, a charger and your flowers. When it looks like your day, add the look to your quote.</p>
+      <div class="opt"><h3>Linen <small id="ln"></small></h3><div class="sw" id="sw-l"></div></div>
+      <div class="opt"><h3>Chargers <small id="cn"></small></h3><div class="sw" id="sw-c"></div></div>
+      <div class="opt"><h3>Florals <small id="fn"></small></h3><div class="sw" id="sw-f"></div></div>
+      <div class="look"><button class="btn gold" id="useLook" type="button">Add this look to my quote</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="head"><div><h2 data-rv>Recent setups</h2><p class="lede" data-rv>Each one built around its own palette.</p></div><a class="btn" href="gallery.html" data-rv>See all our work</a></div>
+    <div class="strip" id="strip"></div>
+    <p class="note">Sample events and illustrations; her photos go here.</p>
+  </div>
+</section>
+
+<section class="band cta">
+  <svg class="hexbg" viewBox="-260 -260 520 520" aria-hidden="true"><polygon id="cta1" fill="none" stroke="url(#goldg)" stroke-width="2"/><polygon id="cta2" fill="none" stroke="url(#goldg)" stroke-width="1"/></svg>
+  <div class="in">
+    <div data-rv><h2>Have a date in mind?</h2><p class="lede" style="color:#cdbfc4">Tell us about it. We'll check what's free and send a tailored quote, usually within two days.</p></div>
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap" data-rv data-d="150"><a class="btn gold" href="quote.html">Request a quote</a><a class="btn ghost" id="waBtn" href="#">WhatsApp us</a></div>
+  </div>
+</section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$, esc } = MIM;
+
+const D = MIM_DATA;
+MIM.scene($("#scene"), { chairs: true, seed: 21 });
+$("#waBtn").href = D.contact.wa;
+const occ = ["Weddings", "Bridal showers", "Baby showers", "Birthdays", "Anniversaries", "Corporate galas", "Proposals", "Beach picnics", "Graduations"];
+const mq = occ.map(o => `<svg viewBox="-12 -12 24 24"><polygon points="${MIM.hexPts(10, 0)}" fill="none" stroke="#e6cb8f"/></svg>${o}`).join("");
+$("#mq").innerHTML = mq; $("#mq2").innerHTML = mq;
+$("#cta1").setAttribute("points", MIM.hexPts(240, 0)); $("#cta2").setAttribute("points", MIM.hexPts(220, 10));
+
+const pill = [
+  ["Event styling", "A full design for your day: colours, layout, florals and finishing touches.", "events.html", "#f2a7b5"],
+  ["Décor packages", "Ready-made looks for showers, birthdays and more, sized to your guest list.", "events.html", "#a98bc9"],
+  ["Rentals & backdrops", "Arches, chargers, linens, chairs and lighting, delivered and set up.", "rentals.html", "#9fb0d8"]
+];
+$("#pillars").innerHTML = pill.map((p, i) => `<a class="card tilt pillar" href="${p[2]}" data-rv data-d="${i * 120}"><svg viewBox="-40 -40 80 80" aria-hidden="true"><polygon class="ring" points="${MIM.hexPts(34, 0)}" fill="none" stroke="url(#goldg)" stroke-width="2"/><use href="#rose" style="color:${p[3]}" transform="scale(.9)"/><use href="#sprig" transform="translate(6 14) scale(.5)"/></svg><h3>${p[0]}</h3><p class="lede" style="margin:0;font-size:15.5px">${p[1]}</p><span class="go">Explore →</span></a>`).join("");
+
+const steps = [["Share your vision", "Call, WhatsApp or send a quote request with your date and ideas."], ["Design together", "We agree colours, layout and pieces, and send a clear quote."], ["We set it up", "Delivery, setup and styling on the day, before guests arrive."], ["You celebrate", "Enjoy it. We clear everything away when it's over."]];
+$("#steps").insertAdjacentHTML("beforeend", steps.map((s, i) => `<div class="step" data-rv data-d="${i * 160}"><div class="hx"><svg viewBox="-36 -36 72 72"><polygon points="${MIM.hexPts(33, 0)}" fill="var(--bg)" stroke="url(#goldg)" stroke-width="2"/></svg><b>${i + 1}</b></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join(""));
+const stepIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { $("#steps").classList.add("on"); stepIO.disconnect(); } }, { threshold: .4 }); stepIO.observe($("#steps"));
+
+$("#strip").innerHTML = D.events.slice(0, 6).map((e, i) => `<a class="card tilt" href="gallery.html" data-rv data-d="${i * 90}">${MIM.vignette(e.pal, 340, 230, 26, 40 + i)}<div class="b"><h3>${esc(e.t)}</h3><p class="m">${esc(e.type)} · ${esc(e.where)}</p></div></a>`).join("");
+
+/* table styler */
+const linens = [["Ivory", "#f6efe6"], ["Blush", "#f2d3cd"], ["Lavender", "#cbbbe0"], ["Dusty blue", "#b7c3dd"], ["Champagne", "#e9d8b8"], ["Black", "#1f1a1c"]];
+const chargers = [["Gold beaded", "#c9a45c"], ["Silver", "#c7c9cc"], ["Rose gold", "#d49a86"], ["Clear glass", "#e6eef0"]];
+const florals = [["Signature", ["#f2a7b5", "#a98bc9", "#9fb0d8"]], ["Blush & white", ["#f2c5c0", "#fff6f2", "#e7a3a0"]], ["Burgundy", ["#7d2e46", "#a8475f", "#f2d3cd"]], ["All white", ["#ffffff", "#f3eee8", "#e9e3da"]], ["Caribbean sunset", ["#f2b880", "#e07a5f", "#f6d6a8"]]];
+let look = { l: 5, c: 0, f: 0 }, spin = 0;
+const sw = (id, arr, k, col) => { $(id).innerHTML = arr.map((x, i) => `<button type="button" aria-label="${esc(x[0])}" aria-pressed="${look[k] === i}" data-k="${k}" data-i="${i}" style="background:${col(x)}"></button>`).join(""); };
+const draw = () => {
+  const L = linens[look.l][1], Ch = chargers[look.c][1], F = florals[look.f][1];
+  MIM.setSeed(3);
+  let s = `<defs><radialGradient id="cloth" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="${L}"/><stop offset="1" style="stop-color:color-mix(in srgb, ${L} 80%, #000)"/></radialGradient></defs><ellipse cx="14" cy="22" rx="262" ry="262" fill="#000" opacity=".12"/><circle r="262" fill="url(#cloth)"/>`;
+  for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; s += `<path d="M${(Math.cos(a) * 200).toFixed(1)} ${(Math.sin(a) * 200).toFixed(1)}L${(Math.cos(a) * 262).toFixed(1)} ${(Math.sin(a) * 262).toFixed(1)}" stroke="#000" stroke-opacity=".05" stroke-width="10"/>`; }
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 - 1.571, x = Math.cos(a) * 190, y = Math.sin(a) * 190; s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 57.3 + 90).toFixed(1)})"><circle r="44" fill="${Ch}"/><circle r="44" fill="none" stroke="#000" stroke-opacity=".12"/><circle r="38" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="1.5 3"/><circle r="31" fill="#fff"/><path d="M-12 -6l12-14 12 14v20h-24z" fill="${F[1]}" stroke="#0001"/><rect x="-60" y="-26" width="5" height="54" rx="2" fill="${Ch}"/><rect x="55" y="-26" width="5" height="54" rx="2" fill="${Ch}"/><circle cx="36" cy="-44" r="11" fill="#eef6f8" stroke="#0002"/></g>`; }
+  s += `<polygon points="${MIM.hexPts(84, 0)}" fill="none" stroke="${Ch}" stroke-width="3"/><circle r="66" fill="#cfd8db" opacity=".55"/>`;
+  for (let i = 0; i < 26; i++) { const a = MIM.rnd() * 6.283, r = MIM.rnd() * 62, k = .7 + MIM.rnd() * .9; s += `<use href="${i % 5 === 0 ? "#sprig" : "#rose"}" style="color:${F[i % 3]}" transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) scale(${k.toFixed(2)}) rotate(${(MIM.rnd() * 360).toFixed(0)})"/>`; }
+  for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3, x = (Math.cos(a) * 112).toFixed(1), y = (Math.sin(a) * 112).toFixed(1); s += `<circle cx="${x}" cy="${y}" r="18" fill="#ffe7a8" opacity=".25"><animate attributeName="opacity" values=".15;.4;.15" dur="${(2 + i * .3).toFixed(1)}s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="9" fill="#fff8e8"/>`; }
+  $("#tbl").innerHTML = s;
+  $("#ln").textContent = linens[look.l][0]; $("#cn").textContent = chargers[look.c][0]; $("#fn").textContent = florals[look.f][0];
+  sw("#sw-l", linens, "l", x => x[1]); sw("#sw-c", chargers, "c", x => x[1]); sw("#sw-f", florals, "f", x => `conic-gradient(${x[1][0]} 0 33%,${x[1][1]} 0 66%,${x[1][2]} 0)`);
+};
+$("#styler").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; look[b.dataset.k] = +b.dataset.i; spin += 45; $("#tbl").style.transform = `rotate(${spin}deg)`; draw(); });
+$("#useLook").addEventListener("click", () => MIM.setLook({ name: `${linens[look.l][0]} linen, ${chargers[look.c][0]} chargers, ${florals[look.f][0]} florals`, linen: linens[look.l][0], charger: chargers[look.c][0], floral: florals[look.f][0] }));
+draw();
+
+MIM.watch(); MIM.tilt();
+}
+</script>
+</body>
+</html>

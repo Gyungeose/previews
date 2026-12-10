@@ -1,0 +1,75 @@
+<!-- Make It Memorable: "Style a table" visualiser.
+     Paste into an Embed code element (id #tableStyler) about 1000 x 600 on desktop, full width x 1000 on mobile.
+     Sends {type:"mim-look", look} to the page; Home.js saves it into the quote basket. -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f6e1e5;color:#1a1517;font:16px/1.55 "Familjen Grotesk",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:24px}
+.table{position:relative;aspect-ratio:1;width:100%;max-height:560px}.table svg{position:absolute;inset:0;width:100%;height:100%}
+h2{font:400 clamp(30px,4vw,44px)/1.05 "Bodoni Moda",Georgia,serif;letter-spacing:-.02em;margin:0}
+.lede{color:#66595f;margin:12px 0 0}
+.opt{margin-top:20px}.opt h3{font:600 15px "Familjen Grotesk",sans-serif;margin:0 0 10px}.opt h3 small{font-weight:400;color:#66595f;margin-left:6px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #eadde0;cursor:pointer;transition:transform .15s ease-out}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #b48a45;transform:scale(1.06)}
+.btn{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:#b48a45;color:#fff;font:500 15.5px "Familjen Grotesk",sans-serif;cursor:pointer}
+.btn:active{transform:scale(.97)}button:focus-visible{outline:2px solid #b48a45;outline-offset:3px}
+.look{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.note{font-size:13px;color:#66595f}
+@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="rose"><circle r="20" fill="currentColor" opacity=".55"/><g fill="currentColor"><ellipse rx="9" ry="16" transform="rotate(0) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(72) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(144) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(216) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(288) translate(0,-9)"/></g><circle r="7" fill="#000" opacity=".12"/><path d="M-4 -2a5 5 0 1 0 8 1" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/></g>
+    <g id="leaf"><path d="M0 0C8-6 22-6 30 0C22 6 8 6 0 0Z" fill="#7f9088"/><path d="M2 0H26" stroke="#5c6c66" stroke-width="1"/></g>
+    <g id="bud"><circle r="6" fill="currentColor"/><circle r="3" fill="#fff" opacity=".35"/></g>
+  </defs></svg>
+<div class="wrap">
+  <div class="table" aria-label="Top-down view of a round table set for eight"><svg id="tbl" viewBox="-300 -300 600 600"></svg></div>
+  <div>
+    <h2>Style a table before you book</h2>
+    <p class="lede">Choose a linen, a charger and your flowers. When it looks like your day, send the look with your quote request.</p>
+    <div class="opt"><h3>Linen <small id="ln"></small></h3><div class="sw" id="sw-linen"></div></div>
+    <div class="opt"><h3>Chargers <small id="cn"></small></h3><div class="sw" id="sw-charger"></div></div>
+    <div class="opt"><h3>Florals <small id="fn"></small></h3><div class="sw" id="sw-floral"></div></div>
+    <div class="look"><button class="btn" id="useLook" type="button">Send this look with my quote</button><span class="note" id="lookMsg" role="status"></span></div>
+  </div>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+/* table styler */
+const linens = [["Ivory","#f6efe6"],["Blush","#f2d3cd"],["Sage","#b9c4a6"],["Champagne","#e9d8b8"],["Navy","#24365e"],["Black","#1f1a1c"]];
+const chargers = [["Gold beaded","#c9a45c"],["Silver","#c7c9cc"],["Rose gold","#d49a86"],["Clear glass","#e6eef0"]];
+const florals = [["Signature (pink, lavender, blue)",["#f2a7b5","#a98bc9","#9fb0d8"]],["Blush & white",["#f2c5c0","#fff6f2","#e7a3a0"]],["Burgundy",["#7d2e46","#a8475f","#f2d3cd"]],["All white",["#ffffff","#f3eee8","#e9e3da"]],["Caribbean sunset",["#f2b880","#e07a5f","#f6d6a8"]],["Lavender",["#b9a6d3","#e6dcf2","#8f7bb3"]]];
+let look = { l: 5, c: 0, f: 0 };
+const swatch = (id, arr, key, colorOf) => { $(id).innerHTML = arr.map((x, i) => `<button type="button" aria-label="${esc(x[0])}" aria-pressed="${look[key] === i}" data-k="${key}" data-i="${i}" style="background:${colorOf(x)}"></button>`).join(""); };
+const drawTable = () => {
+  const L = linens[look.l][1], C = chargers[look.c][1], F = florals[look.f][1];
+  seed = 3;
+  let s = `<defs><radialGradient id="cloth" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="${L}"/><stop offset="1" style="stop-color:color-mix(in srgb, ${L} 82%, #000)"/></radialGradient></defs>`;
+  s += `<ellipse cx="14" cy="22" rx="262" ry="262" fill="#000" opacity=".12"/><circle r="262" fill="url(#cloth)"/>`;
+  for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; s += `<path d="M${(Math.cos(a) * 200).toFixed(1)} ${(Math.sin(a) * 200).toFixed(1)}L${(Math.cos(a) * 262).toFixed(1)} ${(Math.sin(a) * 262).toFixed(1)}" stroke="#000" stroke-opacity=".05" stroke-width="10"/>`; }
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * 6.283 - 1.571, x = Math.cos(a) * 190, y = Math.sin(a) * 190, deg = a * 57.3 + 90;
+    s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})"><circle r="44" fill="${C}"/><circle r="44" fill="none" stroke="#000" stroke-opacity=".12"/><circle r="38" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="1.5 3"/><circle r="31" fill="#fff"/><circle r="31" fill="none" stroke="#0001"/><path d="M-12 -6l12-14 12 14v20h-24z" fill="${F[1]}" stroke="#0001"/><rect x="-60" y="-26" width="5" height="54" rx="2" fill="${C}"/><rect x="55" y="-26" width="5" height="54" rx="2" fill="${C}"/><circle cx="36" cy="-44" r="11" fill="#eef6f8" stroke="#0002"/></g>`;
+  }
+  s += `<circle r="96" fill="#fff" opacity=".18"/><circle r="70" fill="${C}" opacity=".9"/><circle r="64" fill="#cfd8db" opacity=".6"/>`;
+  for (let i = 0; i < 26; i++) { const a = rnd() * 6.283, r = rnd() * 66, k = .7 + rnd() * .9; s += `<use href="${i % 5 === 0 ? "#leaf" : "#rose"}" style="color:${F[i % 3]}" transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) scale(${k.toFixed(2)}) rotate(${(rnd() * 360).toFixed(0)})"/>`; }
+  for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3; s += `<circle cx="${(Math.cos(a) * 112).toFixed(1)}" cy="${(Math.sin(a) * 112).toFixed(1)}" r="9" fill="#fff8e8"/><circle cx="${(Math.cos(a) * 112).toFixed(1)}" cy="${(Math.sin(a) * 112).toFixed(1)}" r="18" fill="#ffe7a8" opacity=".25"/>`; }
+  $("#tbl").innerHTML = s;
+  $("#ln").textContent = linens[look.l][0]; $("#cn").textContent = chargers[look.c][0]; $("#fn").textContent = florals[look.f][0];
+  swatch("#sw-linen", linens, "l", x => x[1]); swatch("#sw-charger", chargers, "c", x => x[1]); swatch("#sw-floral", florals, "f", x => `conic-gradient(${x[1][0]} 0 33%,${x[1][1]} 0 66%,${x[1][2]} 0)`);
+};
+document.body.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; look[b.dataset.k] = +b.dataset.i; drawTable(); $("#lookMsg").textContent = ""; });
+$("#useLook").addEventListener("click", () => {
+  const msg = { type: "mim-look", look: { linen: linens[look.l][0], charger: chargers[look.c][0], floral: florals[look.f][0], index: { ...look } } };
+  window.parent.postMessage(msg, "*");
+  $("#lookMsg").textContent = "Added to your quote request.";
+});
+
+drawTable();
+}
+</script></body></html>

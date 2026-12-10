@@ -1,0 +1,35 @@
+<!-- Make It Memorable: drifting petals layer for the hero.
+     Place an "Embed code" element stretched across the hero section, BEHIND the text and arch image.
+     Transparent background; respects reduced motion; pauses when off screen. -->
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%;height:100%}</style>
+</head><body><canvas id="c" aria-hidden="true"></canvas>
+<script>
+{
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLS = ['#f7c9cf', '#f2a7b5', '#c9b5e0', '#b9c6e6', '#e6cb8f'];
+let W = 0, H = 0, mx = -999, my = -999, visible = true;
+const P = Array.from({ length: 34 }, (_, i) => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, v: .25 + Math.random() * .45, a: Math.random() * 6.28, w: .01 + Math.random() * .02, c: COLS[i % 5] }));
+const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+addEventListener('resize', fit); fit();
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+addEventListener('pointerleave', () => { mx = my = -999; });
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+const draw = () => {
+  if (visible) {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.a += p.w;
+      const x = p.x * W + Math.sin(p.a) * 24, y = p.y * H, dx = x - mx, dy = y - my;
+      if (dx * dx + dy * dy < 9000) { p.x += dx / W * .04; p.y += dy / H * .02; }
+      p.y += p.v / H * 1.6; if (p.y > 1.05) { p.y = -.05; p.x = Math.random(); }
+      ctx.save(); ctx.translate(x, y); ctx.rotate(p.a); ctx.scale(1, .55 + Math.sin(p.a * 2) * .35);
+      ctx.globalAlpha = .8; ctx.fillStyle = p.c; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .62, 0, 0, 6.28); ctx.fill(); ctx.restore();
+    }
+  }
+  requestAnimationFrame(draw);
+};
+if (!reduce) requestAnimationFrame(draw);
+}
+</script></body></html>

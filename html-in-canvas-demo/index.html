@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Water-ripple hero · HTML-in-Canvas demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0b2a33;--sea:#1f6f7a;--foam:#e9f4f1;--sand:#efe4d2;--gold:#c9a46a;--ink:#14262b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);background:var(--foam);line-height:1.6}
+.concept{background:#111;color:#ddd;font-size:12.5px;text-align:center;padding:7px 14px}.concept b{color:#fff}
+.mode{position:fixed;right:14px;bottom:14px;z-index:9;background:rgba(17,17,17,.88);color:#fff;font-size:13px;padding:8px 12px;border-radius:999px}
+.mode i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#e0a03a}
+.mode.live i{background:#3ad07a}
+
+/* Hero */
+.hero{position:relative;height:min(88vh,760px);min-height:520px;overflow:hidden;background:var(--deep)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;color:#fff;box-sizing:border-box}
+.ui .kick{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--sand);margin-bottom:18px}
+.ui h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:.01em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.ui p{max-width:520px;margin:20px auto 30px;font-size:18px;color:rgba(255,255,255,.88)}
+.ui form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ui input{font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;min-width:260px;outline:none}
+.ui input::placeholder{color:rgba(255,255,255,.7)}
+.ui input:focus{border-color:var(--gold);background:rgba(255,255,255,.2)}
+.btn{font:inherit;font-weight:600;font-size:16px;padding:14px 28px;border-radius:999px;border:0;background:var(--gold);color:#1d1406;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#d8b57c;transform:translateY(-1px)}
+.ui .thanks{margin-top:18px;min-height:1.6em;color:var(--sand);font-size:16px}
+/* Fallback (Safari, Firefox): same content, CSS-only water */
+.hero.fallback{background:radial-gradient(120% 80% at 30% 20%,#2a8a93 0,#15505a 45%,#0b2a33 100%)}
+.hero.fallback::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 30% at 70% 60%,rgba(255,255,255,.08),transparent 70%),radial-gradient(30% 25% at 25% 75%,rgba(255,255,255,.06),transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.hero.fallback::before{animation:none}}
+
+.sec{max-width:760px;margin:0 auto;padding:70px 24px}
+.sec h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:38px;color:var(--deep);margin-bottom:14px}
+.sec ul{margin:14px 0 0 20px}.sec li{margin:6px 0}
+</style></head>
+<body>
+<div class="concept"><b>Demo</b> · Live HTML drawn inside a WebGL water surface (HTML-in-Canvas, Chrome 157+). Fictional spa, for testing only.</div>
+
+<section class="hero" id="hero">
+  <canvas id="water" content="drawable" aria-label="Rippling water">
+    <div class="ui" id="ui" drawable>
+      <div class="kick">Grand Anse · Day Spa</div>
+      <h1>Stillwater</h1>
+      <p>Slow mornings, warm stone and the sound of the sea. Tell us when you'd like to visit and we'll take care of the rest.</p>
+      <form id="inq">
+        <input type="email" id="email" placeholder="Your email" aria-label="Your email" required>
+        <button class="btn" type="submit">Request a visit</button>
+      </form>
+      <div class="thanks" id="thanks" aria-live="polite"></div>
+    </div>
+  </canvas>
+</section>
+
+<div class="mode" id="mode"><i></i><span>Checking…</span></div>
+
+<section class="sec">
+  <h2>What you're looking at</h2>
+  <p>The heading, text, email box and button in the hero are real HTML. In Chrome, Edge and Opera they're drawn onto a moving water surface, but you can still type in the box, tab to the button, select the text and use Find in Page. Move your mouse or tap the water to make ripples.</p>
+  <ul>
+    <li><b>Green dot (bottom right):</b> your browser supports HTML-in-Canvas and you're seeing the live effect.</li>
+    <li><b>Amber dot:</b> your browser doesn't support it yet (Safari, Firefox), so you get the same content on a plain animated background.</li>
+  </ul>
+</section>
+
+<script>
+(function(){
+  const hero=document.getElementById('hero'), canvas=document.getElementById('water'), ui=document.getElementById('ui');
+  const mode=document.getElementById('mode');
+  document.getElementById('inq').addEventListener('submit',e=>{
+    e.preventDefault();
+    document.getElementById('thanks').textContent='Thank you. We’ll be in touch within a day.';
+    e.target.reset();
+  });
+
+  function supported(){const c=document.createElement('canvas');c.setAttribute('content','drawable');return c.content==='drawable';}
+  function fallback(){
+    hero.classList.add('fallback'); hero.appendChild(ui); canvas.remove();
+    mode.querySelector('span').textContent='Fallback mode (no HTML-in-Canvas)';
+  }
+  const gl = supported() && canvas.getContext('webgl2',{premultipliedAlpha:true});
+  if(!gl || !gl.texElementSubImage2D){ fallback(); return; }
+  mode.classList.add('live'); mode.querySelector('span').textContent='Live HTML-in-Canvas';
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const vs=`#version 300 es
+  in vec2 p; out vec2 uv;
+  void main(){ uv=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
+  const fs=`#version 300 es
+  precision highp float;
+  in vec2 uv; out vec4 o;
+  uniform sampler2D ui; uniform vec2 res; uniform float t; uniform float motion;
+  uniform vec4 drops[10]; // x,y (css px, top-left origin), start time, strength
+  float h(vec2 q){ // height field of the water
+    float v = motion*(sin(q.x*.012+t*.9)*.6 + sin(q.y*.017-t*.7)*.5 + sin((q.x+q.y)*.009+t*1.3)*.4);
+    for(int i=0;i<10;i++){
+      vec4 d=drops[i]; float age=t-d.z; if(age<0.||age>4.) continue;
+      float r=length(q-d.xy); float front=age*260.;
+      float env=exp(-abs(r-front)*.025)*exp(-age*1.1)*d.w;
+      v += sin((r-front)*.09)*env*3.;
+    }
+    return v;
+  }
+  void main(){
+    vec2 q = vec2(uv.x, 1.-uv.y)*res;            // css px, top-left origin
+    float e=2.;
+    vec2 g = vec2(h(q+vec2(e,0))-h(q-vec2(e,0)), h(q+vec2(0,e))-h(q-vec2(0,e)))/(2.*e);
+    // water colour with soft caustic light
+    vec3 deep=vec3(.043,.165,.2), sea=vec3(.12,.44,.48);
+    float depth = smoothstep(0.,1.,uv.y*.9+.1);
+    vec3 col = mix(deep, sea, depth);
+    float c = sin(q.x*.018+sin(q.y*.011+t*.35)*2.2+g.x*30.)*sin(q.y*.021+sin(q.x*.009-t*.3)*2.4+g.y*30.);
+    col += vec3(.55,.8,.78)*pow(abs(c),3.)*.12;
+    col += vec3(1.)*clamp(dot(normalize(vec3(-g*18.,1.)),normalize(vec3(.4,.5,1.)))-.92,0.,1.)*1.2;
+    // live HTML, refracted by the surface (small offset keeps clicks lined up)
+    vec2 tq = (q + g*14.)/res;
+    vec4 u = texture(ui, tq);
+    col = mix(col, u.rgb, u.a);
+    o = vec4(col,1.);
+  }`;
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s;}
+  let prog;
+  try{
+    prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw gl.getProgramInfoLog(prog);
+  }catch(err){ console.warn(err); fallback(); return; }
+  gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(prog,n);
+  const uRes=U('res'),uT=U('t'),uMotion=U('motion'),uDrops=U('drops');
+  gl.uniform1i(U('ui'),0); gl.uniform1f(uMotion, reduce?0.:1.);
+
+  const tex=gl.createTexture(); let tw=0,th=0;
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  function upload(){
+    const w=canvas.width,h=canvas.height;
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    if(w!==tw||h!==th){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);tw=w;th=h;}
+    try{gl.texElementSubImage2D(gl.TEXTURE_2D,0,0,0,ui,{width:w,height:h});}catch(e){}
+  }
+
+  // Keep the canvas pixel-sharp
+  let cssW=1,cssH=1;
+  new ResizeObserver(([en])=>{
+    const box=en.devicePixelContentBoxSize&&en.devicePixelContentBoxSize[0];
+    cssW=en.contentRect.width; cssH=en.contentRect.height;
+    canvas.width=box?box.inlineSize:Math.round(cssW*devicePixelRatio);
+    canvas.height=box?box.blockSize:Math.round(cssH*devicePixelRatio);
+    canvas.requestPaint();
+  }).observe(canvas,{box:'device-pixel-content-box'});
+
+  // Ripples from pointer
+  const drops=new Float32Array(40); let di=0, last=0; const t0=performance.now();
+  const now=()=> (performance.now()-t0)/1000;
+  function drop(x,y,s){ if(reduce) return; drops.set([x,y,now(),s],di*4); di=(di+1)%10; }
+  hero.addEventListener('pointermove',e=>{const n=now(); if(n-last<.12) return; last=n; const r=canvas.getBoundingClientRect(); drop(e.clientX-r.left,e.clientY-r.top,.35);});
+  hero.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect(); drop(e.clientX-r.left,e.clientY-r.top,1.);});
+  setTimeout(()=>drop(cssW*.5,cssH*.42,.9),400);
+
+  canvas.onpaint=(e)=>{
+    upload();
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(uRes,cssW,cssH); gl.uniform1f(uT,now()); gl.uniform4fv(uDrops,drops);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    // The HTML fills the canvas 1:1, so its click/selection area is the identity transform.
+    canvas.updateElementGeometry(ui,{canvasTransform:new DOMMatrix()});
+  };
+  (function loop(){ canvas.requestPaint(); requestAnimationFrame(loop); })();
+})();
+</script>
+</body></html>

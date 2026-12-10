@@ -1,6 +1,8 @@
 # Make It Memorable: Wix Studio build guide
 
-The design target is `../index.html` (open it in a browser). This folder holds everything that goes into the Wix Studio site.
+The design target is the multi-page prototype one folder up: `index.html` (Home), `events.html` (Event options and décor packages), `rentals.html`, `gallery.html` (Our work) and `quote.html`, sharing `assets/site.css`, `assets/site.js` and `assets/data.js`. This folder holds everything that goes into the Wix Studio site.
+
+Real contact details (from her Facebook page): (473) 420-7357 for calls and WhatsApp, makeitmemorable2020@gmail.com, Hope, St. Andrew's, Grenada.
 
 Site: **Makeitmemorable** (Wix Studio, blank canvas, free plan for now)
 Editor: https://editor.wix.com/studio/edf0e378-5419-45fc-9a89-d4a59547dd08?metaSiteId=3960d1e4-aff1-4e84-a561-234455d2484a
@@ -64,6 +66,13 @@ Every file lists the element IDs it expects at the top. Set those IDs in the Pro
 ## Getting quote requests to Mum
 
 Dashboard > Automations > Create Automation > Start from scratch > trigger **Wix CMS > Item added** > collection **QuoteRequests** > action **Send an email** to her address, using the item's fields. New requests also appear in CMS > Quote Requests, where she can change `status` (New, Quoted, Booked).
+
+## Motion to rebuild in Studio
+
+- Hero: gold double hexagon draws itself, blooms pop in, petals and gold dust follow the cursor (petals embed), layers shift with the pointer. Use Studio's entrance animations for the hexagon and blooms, and the petals embed for the rest.
+- Light pages: slow-drifting watercolour washes (pink, lavender, dusty blue) and floating gold hexagon outlines. Build them as blurred shapes with Studio's loop animations, or as one more full-page embed set behind the content.
+- Scroll reveals on headings and cards, a gold progress line across the four steps, card tilt on hover, an occasions marquee, and a foil shimmer on gold buttons.
+- Rentals: "Add to quote" pops the header count and slides in a quote drawer.
 
 ## Notes
 

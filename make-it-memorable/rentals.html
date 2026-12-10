@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentals</title>
+<meta name="claude:search" content="Rental catalogue page of a design prototype for an event décor business: arches, chargers, linens, chairs, lighting and signage as illustrated cards with category filters, search and an Add to quote button that fills a slide-out quote basket. Black and gold with watercolour washes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.toolbar{position:sticky;top:72px;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px "Familjen Grotesk",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--black);border-color:var(--black);color:#f3dc9c}
+.search{margin-left:auto;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font:16px "Familjen Grotesk",sans-serif;width:min(260px,100%)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:20px}
+.item{display:flex;flex-direction:column;animation:itemin .45s ease-out both}
+@keyframes itemin{from{opacity:0;transform:translateY(14px)}}
+.item .ph{height:170px;background:var(--blush2);position:relative;overflow:hidden}
+.item .ph svg{width:100%;height:100%;transition:transform .7s ease-out}
+.item:hover .ph svg{transform:scale(1.08)}
+.item .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item .cat{font-size:13px;color:var(--gold)}
+.item h3{font-size:20px}
+.item p{font-size:14.5px;color:var(--soft)}
+.item .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line)}
+.qty{font-size:13px;color:var(--soft)}
+.add{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 14px "Familjen Grotesk",sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.add:active{transform:scale(.95)}
+.add[aria-pressed=true]{background:var(--black);color:#f3dc9c;border-color:var(--black)}
+.empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
+@media(max-width:600px){.search{margin-left:0;width:100%}.toolbar{top:72px}}
+
+</style>
+</head>
+<body data-page="rentals">
+<div id="hdr"></div>
+<main>
+<section class="hero short">
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="copy"><span class="crumb">Rentals</span><h1>Arches, tableware, linens and light, ready for your day</h1><p>Add pieces to your quote as you browse. We'll confirm availability for your date and send prices.</p></div>
+    <div class="scene" id="scene" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:12px"><div class="in">
+  <div class="toolbar" id="chips" role="group" aria-label="Filter rentals"></div>
+  <div class="items" id="items"></div>
+  <p class="note" style="margin-top:16px">Sample catalogue; her items, photos and prices go here.</p>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$, esc } = MIM;
+MIM.scene($("#scene"), { seed: 8 });
+
+const R = MIM_DATA.rentals, cats = ["All", ...new Set(R.map(r => r.cat))];
+let cat = "All", q = "";
+$("#chips").innerHTML = cats.map(c => `<button class="chip" type="button" aria-pressed="${c === "All"}" data-c="${esc(c)}">${esc(c)}</button>`).join("") + `<input class="search" id="find" type="search" placeholder="Search rentals" aria-label="Search rentals">`;
+const icon = r => {
+  const c = r.colors[0], c2 = r.colors[1] || "#f6e1e5", hx = MIM.hexPts(52, 0);
+  const sh = {
+    "Backdrops & Arches": `<polygon points="${hx}" transform="translate(120 82)" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><use href="#rose" style="color:#f2a7b5" transform="translate(98 36) scale(.7)"/><use href="#rose" style="color:#a98bc9" transform="translate(124 32) scale(.6)"/><use href="#rose" style="color:#9fb0d8" transform="translate(144 40) scale(.5)"/><use href="#sprig" transform="translate(70 50) rotate(-30) scale(.8)"/>`,
+    "Tableware & Chargers": `<circle cx="120" cy="82" r="50" fill="${c2}" opacity=".45"/><circle cx="120" cy="82" r="50" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="2 4"/><circle cx="120" cy="82" r="34" fill="#fff"/><rect x="58" y="48" width="5" height="70" rx="2" fill="${c}"/><rect x="177" y="48" width="5" height="70" rx="2" fill="${c}"/>`,
+    "Centerpieces & Florals": `<path d="M112 146h16l-4-62h-8z" fill="${c}"/><ellipse cx="120" cy="148" rx="24" ry="5" fill="${c}"/><use href="#rose" style="color:#f2a7b5" transform="translate(104 64)"/><use href="#rose" style="color:#a98bc9" transform="translate(136 62) scale(.8)"/><use href="#rose" style="color:#9fb0d8" transform="translate(120 46) scale(.7)"/>`,
+    "Linens & Draping": `<path d="M40 30Q120 70 200 30V150Q160 120 120 150Q80 120 40 150Z" fill="${c}" stroke="#0001"/><path d="M80 40Q86 100 76 146M160 40Q154 100 164 146" stroke="#0002" fill="none"/>`,
+    "Furniture & Seating": `<g transform="translate(86 30)" stroke="${c}" stroke-width="5" fill="none"><path d="M0 0q34-20 68 0v62H0zM10 6v54M24 0v60M44 0v60M58 6v54M-2 62h72M4 66l-6 56M64 66l6 56M18 66l-3 56M50 66l3 56"/></g><rect x="84" y="88" width="72" height="9" rx="4" fill="#f6e1e5"/>`,
+    "Lighting & Candles": [60, 90, 120, 150, 180].map((x, k) => `<path d="M${x} 20v${40 + k % 2 * 30}" stroke="#0002"/><circle cx="${x}" cy="${62 + k % 2 * 30}" r="13" fill="${c}" opacity=".25"><animate attributeName="r" values="11;16;11" dur="${2 + k * .4}s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${62 + k % 2 * 30}" r="6" fill="${c}"/>`).join(""),
+    "Signage & Props": `<rect x="76" y="30" width="88" height="70" rx="6" fill="#fff" stroke="${c}" stroke-width="4"/><text x="120" y="72" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="20" fill="#0e0c0d">Welcome</text><path d="M120 100l-26 50M120 100l26 50M120 100v50" stroke="${c}" stroke-width="4"/>`
+  };
+  return `<svg viewBox="0 0 240 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${sh[r.cat] || ""}</svg>`;
+};
+const render = () => {
+  const list = R.filter(r => (cat === "All" || r.cat === cat) && (r.title + r.desc + r.cat).toLowerCase().includes(q));
+  $("#items").innerHTML = list.length ? list.map((r, i) => { const on = MIM.has(r.id); return `<article class="card item tilt" style="animation-delay:${i * 40}ms"><div class="ph">${icon(r)}</div><div class="b"><span class="cat">${esc(r.cat)}</span><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="meta"><span><span class="dots" title="Available finishes">${r.colors.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span><span class="qty">${r.qty > 1 ? r.qty + " available" : "1 available"}</span></span><button class="add" type="button" data-id="${r.id}" aria-pressed="${on}">${on ? "Added ✓" : "Add to quote"}</button></div></div></article>`; }).join("") : `<p class="empty">Nothing matches “${esc(q)}”. Ask us anyway: we may have it.</p>`;
+  MIM.tilt();
+};
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; cat = b.dataset.c; $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
+$("#chips").addEventListener("input", e => { if (e.target.id === "find") { q = e.target.value.trim().toLowerCase(); render(); } });
+$("#items").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (!b) return; MIM.toggle(R.find(x => x.id === b.dataset.id)); const on = MIM.has(b.dataset.id); b.setAttribute("aria-pressed", on); b.textContent = on ? "Added ✓" : "Add to quote"; });
+MIM.onChange(() => $$("#items [data-id]").forEach(b => { const on = MIM.has(b.dataset.id); b.setAttribute("aria-pressed", on); b.textContent = on ? "Added ✓" : "Add to quote"; }));
+render();
+
+MIM.watch(); MIM.tilt();
+}
+</script>
+</body>
+</html>

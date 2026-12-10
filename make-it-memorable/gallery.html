@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our work</title>
+<meta name="claude:search" content="Past events gallery page of a design prototype for an event styling business: a masonry wall of illustrated event panels with captions and colour palettes, filters by event type, and a lightbox with previous and next. Black and gold with watercolour washes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px "Familjen Grotesk",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--black);border-color:var(--black);color:#f3dc9c}
+.mason{columns:3 280px;column-gap:20px}
+.tile{break-inside:avoid;margin-bottom:20px;display:block;width:100%;padding:0;text-align:left;cursor:zoom-in;font:inherit;color:inherit;position:relative}
+.tile svg{display:block;width:100%;height:auto;transition:transform .8s ease-out}
+.tile:hover svg{transform:scale(1.05)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(14,12,13,.82));color:#f6eef0;transform:translateY(30%);opacity:.0;transition:all .35s ease-out}
+.tile:hover .cap,.tile:focus-visible .cap{transform:none;opacity:1}
+.tile .cap h3{font-size:20px}
+.tile .cap p{font-size:14px;color:#d6cacf}
+.pal{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:8px}
+.pal i{flex:1}
+dialog{border:0;padding:0;background:transparent;max-width:min(980px,94vw);width:100%;color:#f6eef0}
+dialog::backdrop{background:rgba(14,12,13,.88);backdrop-filter:blur(4px)}
+dialog[open]{animation:lb .35s cubic-bezier(.3,1.2,.5,1)}
+@keyframes lb{from{opacity:0;transform:scale(.94)}}
+.lb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#0e0c0d;border:1px solid #3a3034;border-radius:20px;overflow:hidden}
+.lb .pic svg{display:block;width:100%;height:100%}
+.lb .txt{padding:28px;display:grid;gap:12px;align-content:start}
+.lb .txt p{color:#cdbfc4}
+.lb .nav2{display:flex;gap:10px;margin-top:10px}
+.lb .x{border-color:#3a3034;color:#fff}
+@media(max-width:700px){.lb{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body data-page="gallery">
+<div id="hdr"></div>
+<main>
+<section class="hero short">
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="copy"><span class="crumb">Our work</span><h1>Events we've styled</h1><p>A look at past setups across Grenada, each built around its own palette.</p></div>
+    <div class="scene" id="scene" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:28px"><div class="in">
+  <div class="filters" id="filters" role="group" aria-label="Filter by event type"></div>
+  <div class="mason" id="mason"></div>
+  <p class="note">Sample events and illustrations; her photos from Facebook go here.</p>
+</div></section>
+<dialog id="lb" aria-label="Event details"><div class="lb"><div class="pic" id="lbPic"></div><div class="txt"><h2 id="lbT" style="font-size:34px"></h2><p id="lbM"></p><div class="pal" id="lbP" style="height:12px"></div><p>Each event starts with a palette and a conversation. Want something like this? Send us your date.</p><a class="btn gold" href="quote.html" style="justify-self:start">Request a quote</a><div class="nav2"><button class="x" type="button" id="lbPrev" aria-label="Previous">‹</button><button class="x" type="button" id="lbNext" aria-label="Next">›</button><button class="x" type="button" id="lbX" aria-label="Close" style="margin-left:auto">×</button></div></div></div></dialog>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$, esc } = MIM;
+MIM.scene($("#scene"), { seed: 13 });
+
+const E = MIM_DATA.events, types = ["All", ...new Set(E.map(e => e.type))];
+let f = "All", cur = 0, shown = E;
+$("#filters").innerHTML = types.map(t => `<button class="chip" type="button" aria-pressed="${t === "All"}" data-f="${esc(t)}">${esc(t)}</button>`).join("");
+const render = () => {
+  shown = E.filter(e => f === "All" || e.type === f);
+  $("#mason").innerHTML = shown.map((e, i) => `<button class="card tile" type="button" data-i="${i}" data-rv data-d="${i % 3 * 100}">${MIM.vignette(e.pal, 360, e.h > 1 ? 470 : 300, e.h > 1 ? 46 : 30, 60 + E.indexOf(e))}<span class="cap"><h3>${esc(e.t)}</h3><p>${esc(e.type)} · ${esc(e.where)} · ${esc(e.when)}</p><span class="pal">${e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></span></button>`).join("");
+  MIM.watch();
+};
+const open = i => { cur = (i + shown.length) % shown.length; const e = shown[cur]; $("#lbPic").innerHTML = MIM.vignette(e.pal, 560, 480, 60, 60 + E.indexOf(e)); $("#lbT").textContent = e.t; $("#lbM").textContent = `${e.type} · ${e.where} · ${e.when}`; $("#lbP").innerHTML = e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join(""); if (!$("#lb").open) $("#lb").showModal(); };
+$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; f = b.dataset.f; $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
+$("#mason").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) open(+b.dataset.i); });
+$("#lbPrev").addEventListener("click", () => open(cur - 1)); $("#lbNext").addEventListener("click", () => open(cur + 1)); $("#lbX").addEventListener("click", () => $("#lb").close());
+$("#lb").addEventListener("click", e => { if (e.target === $("#lb")) $("#lb").close(); });
+$("#lb").addEventListener("keydown", e => { if (e.key === "ArrowRight") open(cur + 1); if (e.key === "ArrowLeft") open(cur - 1); });
+render();
+
+MIM.watch(); MIM.tilt();
+}
+</script>
+</body>
+</html>

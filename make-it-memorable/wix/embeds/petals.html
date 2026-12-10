@@ -8,9 +8,9 @@
 {
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COLS = ['#f4dcd6', '#e7b3ad', '#fff3ee', '#d8b77f'];
+const COLS = ['#f7c9cf', '#f2a7b5', '#c9b5e0', '#b9c6e6', '#e6cb8f'];
 let W = 0, H = 0, mx = -999, my = -999, visible = true;
-const P = Array.from({ length: 34 }, (_, i) => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, v: .25 + Math.random() * .45, a: Math.random() * 6.28, w: .01 + Math.random() * .02, c: COLS[i % 4] }));
+const P = Array.from({ length: 34 }, (_, i) => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, v: .25 + Math.random() * .45, a: Math.random() * 6.28, w: .01 + Math.random() * .02, c: COLS[i % 5] }));
 const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
 addEventListener('resize', fit); fit();
 addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });

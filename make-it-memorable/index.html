@@ -5,17 +5,17 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make It Memorable</title>
-<meta name="claude:search" content="Design prototype for an event decorating and décor rental business website. Visitors browse event options, style a round table by choosing linen, charger and flower colours, add rental items to a quote basket and send a quote request. Elegant floral look in plum, blush and gold with falling petals in the hero.">
+<meta name="claude:search" content="Design prototype for an event decorating and décor rental business website. Visitors browse event options, style a round table by choosing linen, charger and flower colours, add rental items to a quote basket and send a quote request. Elegant black and gold look with pink, lavender and dusty-blue florals, a gold hexagon arch and falling petals in the hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Familjen+Grotesk:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: elegant, tender, celebratory; few hues, fine detail, air
-   IDEA a pressed-flower invitation suite: plum card stock, blush tissue, gold-foil edges
-   PICTURE a dressed moongate arch with florals and chairs, petals drifting over it; later a live table-setting you restyle
-   COLOUR plum #3a1d2e dominant fields, blush #f4dcd6 support, gold foil #b4884e accent, white ground
+   IDEA the logo come to life: black card, gold-foil double hexagon, watercolour pink, lavender and dusty-blue blooms
+   PICTURE a gold double-hexagon arch dressed like the logo, two chairs, petals drifting; later a live table-setting you restyle
+   COLOUR black #0e0c0d fields (logo ground), gold foil #b48a45, blush #f6e1e5 support, lavender and dusty blue only in florals
    TYPE Bodoni Moda display + Familjen Grotesk text, Pinyon Script only in the wordmark
    LAYOUT laptop: arch scene fills the right 55% of a plum hero, title bottom-left; phone: title, arch, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf8,#1c1016);--ink:light-dark(#2a1520,#f6e9e6);--soft:light-dark(#6d5560,#c9b3b8);--plum:#3a1d2e;--plum2:#4d2a3d;--blush:light-dark(#f4dcd6,#3a2430);--blush2:light-dark(#fbefeb,#2a1820);--gold:#b4884e;--gold2:#d8b77f;--line:light-dark(#ead7d1,#4a3040);--card:light-dark(#fff,#24141c)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f7,#121011);--ink:light-dark(#1a1517,#f4ecee);--soft:light-dark(#66595f,#bfb1b6);--plum:#0e0c0d;--plum2:#1c1819;--blush:light-dark(#f6e1e5,#2a2024);--blush2:light-dark(#fcf2f4,#1d1719);--gold:#b48a45;--gold2:#e6cb8f;--lav:#a98bc9;--dusk:#9fb0d8;--line:light-dark(#eadde0,#3a3034);--card:light-dark(#fff,#1a1618)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -36,27 +36,25 @@ p{margin:0}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .note{font-size:13px;color:var(--soft)}
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;background:#0e0c0d;color:#f4ecee;border-bottom:1px solid #2a2326}
 .nav .in{display:flex;align-items:center;gap:20px;padding:10px max(0px,0px);min-height:64px;flex-wrap:wrap}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.mark svg{width:38px;height:38px}
-.mark b{font:400 15px "Bodoni Moda",serif;letter-spacing:.02em;display:block;line-height:1}
-.mark i{font:400 25px/1 "Pinyon Script",cursive;color:var(--gold);font-style:normal}
+.mark img{width:60px;height:60px;display:block;border-radius:4px}
 .links{display:flex;gap:22px;flex-wrap:wrap}
-.links a{text-decoration:none;font-size:15px;color:var(--soft)}
-.links a:hover{color:var(--ink)}
+.links a{text-decoration:none;font-size:15px;color:#c9bcc1}
+.links a:hover{color:#fff}
 .basket{position:relative}
-.basket span{position:absolute;top:-8px;right:2px;min-width:22px;height:22px;border-radius:11px;background:var(--plum);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.basket span{position:absolute;top:-8px;right:2px;min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
 :root[data-theme=dark] .basket span{background:var(--gold)}
 /* hero */
-.hero{background:var(--plum);color:#fbeee9;position:relative;overflow:hidden}
+.hero{background:#0e0c0d;color:#f6eef0;position:relative;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;gap:24px;min-height:min(86svh,760px)}
 .hero h1{font-size:clamp(40px,5.4vw,68px);margin-bottom:18px}
 .hero h1 em{font-style:italic;color:var(--gold2)}
-.hero p{color:#e3cdd1;max-width:46ch;margin-bottom:28px}
+.hero p{color:#d6cacf;max-width:46ch;margin-bottom:28px}
 .hero .copy{padding-bottom:clamp(40px,7vw,96px);position:relative;z-index:2}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn:not(.gold){color:#fbeee9;border-color:#a98793}
+.hero .btn:not(.gold){color:#f6eef0;border-color:#6f6266}
 .scene{position:relative;align-self:stretch;min-height:420px}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 #petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -112,16 +110,16 @@ p{margin:0}
 .reelnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 .head{display:flex;align-items:end;gap:20px;flex-wrap:wrap}
 /* quote */
-.quote{background:var(--plum);color:#fbeee9}
+.quote{background:#0e0c0d;color:#f6eef0}
 .quote .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
-.quote .lede{color:#dcc3c8}
+.quote .lede{color:#cdbfc4}
 .steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
 .steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
 .steps svg{width:40px;height:40px}
 .steps b{display:block;font-weight:600}
-.steps span{color:#dcc3c8;font-size:15px}
-.contact{margin-top:30px;padding-top:22px;border-top:1px solid #5e3a4e;font-size:15px;color:#dcc3c8}
-.contact a{color:#fbeee9}
+.steps span{color:#cdbfc4;font-size:15px}
+.contact{margin-top:30px;padding-top:22px;border-top:1px solid #3a3034;font-size:15px;color:#cdbfc4}
+.contact a{color:#f3dc9c}
 form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
 label.full{grid-column:1/-1}
@@ -137,9 +135,9 @@ form .btn{grid-column:1/-1;justify-self:start}
 .err{color:#b3261e;font-size:13px;grid-column:1/-1}
 .done{grid-column:1/-1;text-align:center;padding:30px 10px}
 .done h3{font-size:30px;margin:10px 0}
-footer{background:#2a1520;color:#cdb5bb;font-size:15px}
+footer{background:#0e0c0d;color:#bfb1b6;font-size:15px;border-top:1px solid #2a2326}
 footer .in{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer a{color:#f3e2e0}
+footer a{color:#f3dc9c}
 @media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.styler .in,.quote .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.links{display:none}.hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.hero .copy{padding-bottom:8px;padding-top:28px;order:1}.scene{order:2;min-height:340px}.hero .row{order:3}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.search{margin-left:0;width:100%}.reel{grid-auto-columns:85%}}
@@ -150,7 +148,7 @@ footer a{color:#f3e2e0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="rose"><circle r="20" fill="currentColor" opacity=".55"/><g fill="currentColor"><ellipse rx="9" ry="16" transform="rotate(0) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(72) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(144) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(216) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(288) translate(0,-9)"/></g><circle r="7" fill="#000" opacity=".12"/><path d="M-4 -2a5 5 0 1 0 8 1" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/></g>
-    <g id="leaf"><path d="M0 0C8-6 22-6 30 0C22 6 8 6 0 0Z" fill="#8a9a78"/><path d="M2 0H26" stroke="#6f7f5f" stroke-width="1"/></g>
+    <g id="leaf"><path d="M0 0C8-6 22-6 30 0C22 6 8 6 0 0Z" fill="#7f9088"/><path d="M2 0H26" stroke="#5c6c66" stroke-width="1"/></g>
     <g id="bud"><circle r="6" fill="currentColor"/><circle r="3" fill="#fff" opacity=".35"/></g>
   </defs>
 </svg>
@@ -158,8 +156,7 @@ footer a{color:#f3e2e0}
 <header class="nav">
   <div class="in band" style="padding-block:8px">
     <a class="mark" href="#top" aria-label="Make It Memorable, home">
-      <svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="23" fill="none" stroke="#b4884e" stroke-width="1.2"/><use href="#rose" style="color:#e7b3ad" transform="scale(.7)"/></svg>
-      <span><b>Make It</b><i>Memorable</i></span>
+      <img src="data:image/jpeg;base64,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" alt="Make It Memorable event planning logo" width="56" height="56">
     </a>
     <nav class="links" aria-label="Main">
       <a href="#events">Event options</a><a href="#styler">Style a table</a><a href="#rentals">Rentals</a><a href="#work">Our work</a>
@@ -179,19 +176,18 @@ footer a{color:#f3e2e0}
     <div class="scene" aria-label="Illustration of a moongate arch dressed with roses, with two gold chairs in front">
       <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#6b3b55"/><stop offset="1" stop-color="#3a1d2e"/></radialGradient>
-          <linearGradient id="goldg" x1="0" x2="1"><stop offset="0" stop-color="#8f6a37"/><stop offset=".5" stop-color="#e2c48c"/><stop offset="1" stop-color="#9c7640"/></linearGradient>
-          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d2a3d"/><stop offset="1" stop-color="#2a1520"/></linearGradient>
+          <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#2e2529"/><stop offset="1" stop-color="#0e0c0d" stop-opacity="0"/></radialGradient>
+          <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6326"/><stop offset=".35" stop-color="#f3dc9c"/><stop offset=".6" stop-color="#b8893d"/><stop offset="1" stop-color="#f0d48d"/></linearGradient>
+          <radialGradient id="floor"><stop offset="0" stop-color="#241e21"/><stop offset="1" stop-color="#0e0c0d" stop-opacity="0"/></radialGradient>
         </defs>
         <rect width="600" height="640" fill="url(#glow)"/>
-        <path d="M0 520Q300 490 600 520V640H0Z" fill="url(#floor)"/>
+        <ellipse cx="300" cy="560" rx="300" ry="70" fill="url(#floor)"/>
         <ellipse cx="300" cy="540" rx="230" ry="22" fill="#000" opacity=".25"/>
-        <circle cx="300" cy="300" r="214" fill="none" stroke="url(#goldg)" stroke-width="14"/>
-        <circle cx="300" cy="300" r="196" fill="#f6e4dd" opacity=".07"/>
-        <rect x="282" y="510" width="36" height="26" rx="4" fill="url(#goldg)"/>
+        <g id="hex"></g>
+        
         <g id="garland"></g>
-        <g transform="translate(150 430)"><path d="M0 0h70v8H0z M6 8l-6 100M64 8l6 100M20 8l-4 100M50 8l4 100" stroke="url(#goldg)" stroke-width="5" fill="none"/><path d="M4 50h62" stroke="url(#goldg)" stroke-width="4"/><path d="M-2 -70q37-26 74 0v70H-2z" fill="none" stroke="url(#goldg)" stroke-width="5"/><path d="M8 -60v58M22 -66v64M36 -68v66M50 -66v64M62 -60v58" stroke="url(#goldg)" stroke-width="2.5"/><rect x="-2" y="-4" width="74" height="10" rx="5" fill="#f4dcd6"/></g>
-        <g transform="translate(380 430)"><path d="M0 0h70v8H0z M6 8l-6 100M64 8l6 100M20 8l-4 100M50 8l4 100" stroke="url(#goldg)" stroke-width="5" fill="none"/><path d="M4 50h62" stroke="url(#goldg)" stroke-width="4"/><path d="M-2 -70q37-26 74 0v70H-2z" fill="none" stroke="url(#goldg)" stroke-width="5"/><path d="M8 -60v58M22 -66v64M36 -68v66M50 -66v64M62 -60v58" stroke="url(#goldg)" stroke-width="2.5"/><rect x="-2" y="-4" width="74" height="10" rx="5" fill="#f4dcd6"/></g>
+        <g transform="translate(150 430)"><path d="M0 0h70v8H0z M6 8l-6 100M64 8l6 100M20 8l-4 100M50 8l4 100" stroke="url(#goldg)" stroke-width="5" fill="none"/><path d="M4 50h62" stroke="url(#goldg)" stroke-width="4"/><path d="M-2 -70q37-26 74 0v70H-2z" fill="none" stroke="url(#goldg)" stroke-width="5"/><path d="M8 -60v58M22 -66v64M36 -68v66M50 -66v64M62 -60v58" stroke="url(#goldg)" stroke-width="2.5"/><rect x="-2" y="-4" width="74" height="10" rx="5" fill="#f6e1e5"/></g>
+        <g transform="translate(380 430)"><path d="M0 0h70v8H0z M6 8l-6 100M64 8l6 100M20 8l-4 100M50 8l4 100" stroke="url(#goldg)" stroke-width="5" fill="none"/><path d="M4 50h62" stroke="url(#goldg)" stroke-width="4"/><path d="M-2 -70q37-26 74 0v70H-2z" fill="none" stroke="url(#goldg)" stroke-width="5"/><path d="M8 -60v58M22 -66v64M36 -68v66M50 -66v64M62 -60v58" stroke="url(#goldg)" stroke-width="2.5"/><rect x="-2" y="-4" width="74" height="10" rx="5" fill="#f6e1e5"/></g>
         <g id="floorflowers"></g>
       </svg>
     </div>
@@ -244,11 +240,11 @@ footer a{color:#f3e2e0}
       <h2>Request a quote</h2>
       <p class="lede">Tell us about the day. We'll check availability and reply with a tailored quote, usually within two days.</p>
       <ol class="steps">
-        <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#rose" style="color:#e7b3ad" transform="scale(.75)"/></svg><div><b>Share the details</b><span>Date, venue, guests, and anything you've picked here.</span></div></li>
-        <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#rose" style="color:#d8b77f" transform="scale(.75)"/></svg><div><b>Consult and design</b><span>We talk through colours and layout and send a quote.</span></div></li>
-        <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#rose" style="color:#b9c4a6" transform="scale(.75)"/></svg><div><b>We set up, you celebrate</b><span>Delivery, setup and breakdown are handled for you.</span></div></li>
+        <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#rose" style="color:#f2a7b5" transform="scale(.75)"/></svg><div><b>Share the details</b><span>Date, venue, guests, and anything you've picked here.</span></div></li>
+        <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#rose" style="color:#a98bc9" transform="scale(.75)"/></svg><div><b>Consult and design</b><span>We talk through colours and layout and send a quote.</span></div></li>
+        <li><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#rose" style="color:#9fb0d8" transform="scale(.75)"/></svg><div><b>We set up, you celebrate</b><span>Delivery, setup and breakdown are handled for you.</span></div></li>
       </ol>
-      <p class="contact">Prefer to chat? WhatsApp <a href="https://wa.me/14735550123">+1 473 555 0123</a><br>Email <a href="mailto:hello@makeitmemorable.gd">hello@makeitmemorable.gd</a><br><span class="note" style="color:#bfa3aa">Sample contact details.</span></p>
+      <p class="contact">Prefer to chat? WhatsApp <a href="https://wa.me/14735550123">+1 473 555 0123</a><br>Email <a href="mailto:hello@makeitmemorable.gd">hello@makeitmemorable.gd</a><br><span class="note" style="color:#a8999f">Sample contact details.</span></p>
     </div>
     <form id="qf" novalidate>
       <label>Your name<input id="q-name" autocomplete="name" required></label>
@@ -276,22 +272,21 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
-/* hero garland drawn from repeated roses */
-const gar = $("#garland"), roseC = ["#e7b3ad","#f4dcd6","#c97f86","#fff3ee","#d8b77f"];
-let g = "";
-for (let a = 140; a <= 330; a += 9) {
-  const r = 214 + (rnd() - .5) * 26, t = a * Math.PI / 180, x = 300 + Math.cos(t) * r, y = 300 + Math.sin(t) * r;
-  g += `<use href="#leaf" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + rnd() * 80).toFixed(0)})"/>`;
-}
-for (let a = 140; a <= 330; a += 7) {
-  const r = 214 + (rnd() - .5) * 30, t = a * Math.PI / 180, x = 300 + Math.cos(t) * r, y = 300 + Math.sin(t) * r, s = .55 + rnd() * .7;
-  g += `<use href="${rnd() > .8 ? "#bud" : "#rose"}" style="color:${roseC[Math.floor(rnd() * roseC.length)]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)}) rotate(${(rnd() * 360).toFixed(0)})"/>`;
-}
-gar.innerHTML = g;
+/* hero: the logo's gold double hexagon, dressed with its blooms */
+const roseC = ["#f2a7b5","#f7c9cf","#a98bc9","#9fb0d8","#f4eef2"];
+const hexPts = (cx, cy, r, rot) => Array.from({ length: 6 }, (_, i) => { const t = (i * 60 + rot) * Math.PI / 180; return `${(cx + Math.cos(t) * r).toFixed(1)},${(cy + Math.sin(t) * r * .98).toFixed(1)}`; }).join(" ");
+$("#hex").innerHTML = `<polygon points="${hexPts(300, 290, 226, 0)}" fill="none" stroke="url(#goldg)" stroke-width="7" stroke-linejoin="round"/><polygon points="${hexPts(300, 290, 208, 9)}" fill="none" stroke="url(#goldg)" stroke-width="3.5" stroke-linejoin="round"/><polygon points="${hexPts(300, 290, 200, 0)}" fill="#f6e1e5" opacity=".04"/>`;
+const cluster = (cx, cy, spread, n, flip) => {
+  let o = "";
+  for (let i = 0; i < n + 8; i++) { const a = (flip ? 0 : 180) + (rnd() - .5) * 200, d = spread * (.6 + rnd() * .9), t = a * Math.PI / 180; o += `<use href="#leaf" style="filter:none" transform="translate(${(cx + Math.cos(t) * d * .3).toFixed(1)} ${(cy + Math.sin(t) * d * .3).toFixed(1)}) rotate(${(a + rnd() * 40 - 20).toFixed(0)}) scale(${(1 + rnd()).toFixed(2)})"/>`; }
+  for (let i = 0; i < n; i++) { const x = cx + (rnd() - .5) * spread * 2.2, y = cy + (rnd() - .5) * spread * .9, k = .5 + rnd() * .75; o += `<use href="${rnd() > .82 ? "#bud" : "#rose"}" style="color:${roseC[i % roseC.length]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)}) rotate(${(rnd() * 360).toFixed(0)})"/>`; }
+  return o;
+};
+$("#garland").innerHTML = cluster(300, 82, 62, 16, false) + cluster(300, 498, 62, 16, true) + cluster(118, 290, 16, 3, false) + cluster(482, 290, 16, 3, true);
 let ff = "";
-for (let i = 0; i < 26; i++) {
-  const x = 70 + rnd() * 460, y = 520 + rnd() * 24, s = .5 + rnd() * .6;
-  ff += `<use href="${i % 3 ? "#rose" : "#leaf"}" style="color:${roseC[i % 5]}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)}) rotate(${(rnd() * 360).toFixed(0)})"/>`;
+for (let i = 0; i < 22; i++) {
+  const x = 70 + rnd() * 460, y = 524 + rnd() * 22, k = .45 + rnd() * .5;
+  ff += `<use href="${i % 3 ? "#rose" : "#leaf"}" style="color:${roseC[i % 5]}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)}) rotate(${(rnd() * 360).toFixed(0)})"/>`;
 }
 $("#floorflowers").innerHTML = ff;
 
@@ -301,8 +296,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let P = [], mx = -999, my = -999, W = 0, H = 0, CR = null;
 const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); const c = document.querySelector(".hero .copy").getBoundingClientRect(); CR = { l: c.left - r.left, t: c.top - r.top, r: c.right - r.left, b: c.bottom - r.top }; };
 const petalRO = new ResizeObserver(fit); petalRO.observe(cv);
-const cols = ["#f4dcd6","#e7b3ad","#fff3ee","#d8b77f"];
-for (let i = 0; i < 34; i++) P.push({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, v: .25 + Math.random() * .45, a: Math.random() * 6.28, w: .01 + Math.random() * .02, c: cols[i % 4] });
+const cols = ["#f7c9cf","#f2a7b5","#c9b5e0","#b9c6e6","#e6cb8f"];
+for (let i = 0; i < 34; i++) P.push({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, v: .25 + Math.random() * .45, a: Math.random() * 6.28, w: .01 + Math.random() * .02, c: cols[i % 5] });
 cv.parentElement.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
 cv.parentElement.addEventListener("pointerleave", () => { mx = my = -999; });
 let heroVisible = true;
@@ -381,7 +376,7 @@ $("#chips").innerHTML = cats.map(c => `<button class="chip" type="button" aria-p
 const icon = (r, i) => {
   const c = r.colors[0], c2 = r.colors[1] || "#f4dcd6";
   const shapes = {
-    "Backdrops & Arches": `<circle cx="120" cy="82" r="52" fill="none" stroke="${c}" stroke-width="7"/><use href="#rose" style="color:#e7b3ad" transform="translate(78 60) scale(.7)"/><use href="#rose" style="color:#fff3ee" transform="translate(92 42) scale(.55)"/><use href="#leaf" transform="translate(96 66) rotate(200)"/>`,
+    "Backdrops & Arches": `<polygon points="68,82 94,37 146,37 172,82 146,127 94,127" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><use href="#rose" style="color:#e7b3ad" transform="translate(78 60) scale(.7)"/><use href="#rose" style="color:#fff3ee" transform="translate(92 42) scale(.55)"/><use href="#leaf" transform="translate(96 66) rotate(200)"/>`,
     "Tableware & Chargers": `<circle cx="120" cy="78" r="50" fill="${c2}" opacity=".45"/><circle cx="120" cy="78" r="50" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="2 4"/><circle cx="120" cy="78" r="34" fill="#fff"/><rect x="58" y="44" width="5" height="70" rx="2" fill="${c}"/><rect x="177" y="44" width="5" height="70" rx="2" fill="${c}"/>`,
     "Centerpieces & Florals": `<path d="M112 140h16l-4-60h-8z" fill="${c}"/><ellipse cx="120" cy="142" rx="24" ry="5" fill="${c}"/><use href="#rose" style="color:#e7b3ad" transform="translate(104 60)"/><use href="#rose" style="color:#fff3ee" transform="translate(136 58) scale(.8)"/><use href="#rose" style="color:#c97f86" transform="translate(120 44) scale(.7)"/>`,
     "Linens & Draping": `<path d="M40 30Q120 70 200 30V150Q160 120 120 150Q80 120 40 150Z" fill="${c}" stroke="#0001"/><path d="M80 40Q86 100 76 146M160 40Q154 100 164 146" stroke="#0002" fill="none"/>`,
@@ -410,8 +405,8 @@ $("#items").addEventListener("click", e => {
 /* table styler */
 const linens = [["Ivory","#f6efe6"],["Blush","#f2d3cd"],["Sage","#b9c4a6"],["Champagne","#e9d8b8"],["Navy","#24365e"],["Black","#1f1a1c"]];
 const chargers = [["Gold beaded","#c9a45c"],["Silver","#c7c9cc"],["Rose gold","#d49a86"],["Clear glass","#e6eef0"]];
-const florals = [["Blush & white",["#f2c5c0","#fff6f2","#e7a3a0"]],["Burgundy",["#7d2e46","#a8475f","#f2d3cd"]],["All white",["#ffffff","#f3eee8","#e9e3da"]],["Caribbean sunset",["#f2b880","#e07a5f","#f6d6a8"]],["Lavender",["#b9a6d3","#e6dcf2","#8f7bb3"]]];
-let look = basket.look || { l: 1, c: 0, f: 0 };
+const florals = [["Signature (pink, lavender, blue)",["#f2a7b5","#a98bc9","#9fb0d8"]],["Blush & white",["#f2c5c0","#fff6f2","#e7a3a0"]],["Burgundy",["#7d2e46","#a8475f","#f2d3cd"]],["All white",["#ffffff","#f3eee8","#e9e3da"]],["Caribbean sunset",["#f2b880","#e07a5f","#f6d6a8"]],["Lavender",["#b9a6d3","#e6dcf2","#8f7bb3"]]];
+let look = basket.look || { l: 5, c: 0, f: 0 };
 const swatch = (id, arr, key, colorOf) => { $(id).innerHTML = arr.map((x, i) => `<button type="button" aria-label="${esc(x[0])}" aria-pressed="${look[key] === i}" data-k="${key}" data-i="${i}" style="background:${colorOf(x)}"></button>`).join(""); };
 const drawTable = () => {
   const L = linens[look.l][1], C = chargers[look.c][1], F = florals[look.f][1];
@@ -454,7 +449,7 @@ $("#qf").addEventListener("submit", e => {
   const miss = [!name && "your name", !phone && "a phone or WhatsApp number", !date && "the event date"].filter(Boolean);
   if (miss.length) { $("#qerr").textContent = "Please add " + miss.join(", ") + "."; return; }
   const n = basket.items.length;
-  $("#qf").innerHTML = `<div class="done"><svg viewBox="-24 -24 48 48" width="64" height="64" aria-hidden="true"><use href="#rose" style="color:#e7b3ad"/></svg><h3>Thank you, ${esc(name.split(" ")[0])}</h3><p class="note">In the live site this request${n ? ` and your ${n} rental pick${n > 1 ? "s" : ""}` : ""} goes straight to Make It Memorable, and they'll reply on ${esc(phone)}. This preview doesn't send anything.</p></div>`;
+  $("#qf").innerHTML = `<div class="done"><svg viewBox="-24 -24 48 48" width="64" height="64" aria-hidden="true"><use href="#rose" style="color:#f2a7b5"/></svg><h3>Thank you, ${esc(name.split(" ")[0])}</h3><p class="note">In the live site this request${n ? ` and your ${n} rental pick${n > 1 ? "s" : ""}` : ""} goes straight to Make It Memorable, and they'll reply on ${esc(phone)}. This preview doesn't send anything.</p></div>`;
 });
 
 save(); renderItems(); drawTable();

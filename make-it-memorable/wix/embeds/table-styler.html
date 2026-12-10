@@ -5,23 +5,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#f4dcd6;color:#2a1520;font:16px/1.55 "Familjen Grotesk",system-ui,sans-serif}
+body{margin:0;background:#f6e1e5;color:#1a1517;font:16px/1.55 "Familjen Grotesk",system-ui,sans-serif}
 .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:24px}
 .table{position:relative;aspect-ratio:1;width:100%;max-height:560px}.table svg{position:absolute;inset:0;width:100%;height:100%}
 h2{font:400 clamp(30px,4vw,44px)/1.05 "Bodoni Moda",Georgia,serif;letter-spacing:-.02em;margin:0}
-.lede{color:#6d5560;margin:12px 0 0}
-.opt{margin-top:20px}.opt h3{font:600 15px "Familjen Grotesk",sans-serif;margin:0 0 10px}.opt h3 small{font-weight:400;color:#6d5560;margin-left:6px}
+.lede{color:#66595f;margin:12px 0 0}
+.opt{margin-top:20px}.opt h3{font:600 15px "Familjen Grotesk",sans-serif;margin:0 0 10px}.opt h3 small{font-weight:400;color:#66595f;margin-left:6px}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ead7d1;cursor:pointer;transition:transform .15s ease-out}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #b4884e;transform:scale(1.06)}
-.btn{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:#b4884e;color:#fff;font:500 15.5px "Familjen Grotesk",sans-serif;cursor:pointer}
-.btn:active{transform:scale(.97)}button:focus-visible{outline:2px solid #b4884e;outline-offset:3px}
-.look{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.note{font-size:13px;color:#6d5560}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #eadde0;cursor:pointer;transition:transform .15s ease-out}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #b48a45;transform:scale(1.06)}
+.btn{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:#b48a45;color:#fff;font:500 15.5px "Familjen Grotesk",sans-serif;cursor:pointer}
+.btn:active{transform:scale(.97)}button:focus-visible{outline:2px solid #b48a45;outline-offset:3px}
+.look{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.note{font-size:13px;color:#66595f}
 @media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <g id="rose"><circle r="20" fill="currentColor" opacity=".55"/><g fill="currentColor"><ellipse rx="9" ry="16" transform="rotate(0) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(72) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(144) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(216) translate(0,-9)"/><ellipse rx="9" ry="16" transform="rotate(288) translate(0,-9)"/></g><circle r="7" fill="#000" opacity=".12"/><path d="M-4 -2a5 5 0 1 0 8 1" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/></g>
-    <g id="leaf"><path d="M0 0C8-6 22-6 30 0C22 6 8 6 0 0Z" fill="#8a9a78"/><path d="M2 0H26" stroke="#6f7f5f" stroke-width="1"/></g>
+    <g id="leaf"><path d="M0 0C8-6 22-6 30 0C22 6 8 6 0 0Z" fill="#7f9088"/><path d="M2 0H26" stroke="#5c6c66" stroke-width="1"/></g>
     <g id="bud"><circle r="6" fill="currentColor"/><circle r="3" fill="#fff" opacity=".35"/></g>
   </defs></svg>
 <div class="wrap">
@@ -43,8 +43,8 @@ let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 /* table styler */
 const linens = [["Ivory","#f6efe6"],["Blush","#f2d3cd"],["Sage","#b9c4a6"],["Champagne","#e9d8b8"],["Navy","#24365e"],["Black","#1f1a1c"]];
 const chargers = [["Gold beaded","#c9a45c"],["Silver","#c7c9cc"],["Rose gold","#d49a86"],["Clear glass","#e6eef0"]];
-const florals = [["Blush & white",["#f2c5c0","#fff6f2","#e7a3a0"]],["Burgundy",["#7d2e46","#a8475f","#f2d3cd"]],["All white",["#ffffff","#f3eee8","#e9e3da"]],["Caribbean sunset",["#f2b880","#e07a5f","#f6d6a8"]],["Lavender",["#b9a6d3","#e6dcf2","#8f7bb3"]]];
-let look = { l: 1, c: 0, f: 0 };
+const florals = [["Signature (pink, lavender, blue)",["#f2a7b5","#a98bc9","#9fb0d8"]],["Blush & white",["#f2c5c0","#fff6f2","#e7a3a0"]],["Burgundy",["#7d2e46","#a8475f","#f2d3cd"]],["All white",["#ffffff","#f3eee8","#e9e3da"]],["Caribbean sunset",["#f2b880","#e07a5f","#f6d6a8"]],["Lavender",["#b9a6d3","#e6dcf2","#8f7bb3"]]];
+let look = { l: 5, c: 0, f: 0 };
 const swatch = (id, arr, key, colorOf) => { $(id).innerHTML = arr.map((x, i) => `<button type="button" aria-label="${esc(x[0])}" aria-pressed="${look[key] === i}" data-k="${key}" data-i="${i}" style="background:${colorOf(x)}"></button>`).join(""); };
 const drawTable = () => {
   const L = linens[look.l][1], C = chargers[look.c][1], F = florals[look.f][1];
@@ -69,7 +69,6 @@ $("#useLook").addEventListener("click", () => {
   window.parent.postMessage(msg, "*");
   $("#lookMsg").textContent = "Added to your quote request.";
 });
-
 
 drawTable();
 }

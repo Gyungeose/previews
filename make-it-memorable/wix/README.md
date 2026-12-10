@@ -19,15 +19,17 @@ Live URL: https://fmauricemd.wixstudio.com/makeitmemorable
 
 | Token | Value |
 | --- | --- |
-| Plum (hero, quote band, primary text on light) | `#3a1d2e` |
-| Deep plum (footer) | `#2a1520` |
-| Blush (styler band, chips) | `#f4dcd6` / light `#fbefeb` |
-| Gold foil (buttons, accents) | `#b4884e` / light `#d8b77f` |
-| Page ground | `#fffaf8` |
-| Muted text | `#6d5560` |
-| Hairlines | `#ead7d1` |
+| Black (header, hero, quote band, footer; the logo's ground) | `#0e0c0d` |
+| Gold foil (buttons, frames, accents) | `#b48a45`, highlight `#e6cb8f`, foil gradient `#8a6326 → #f3dc9c → #b8893d → #f0d48d` |
+| Blush (styler band, chips) | `#f6e1e5`, light `#fcf2f4` |
+| Logo florals (illustration only) | pink `#f2a7b5`, lavender `#a98bc9`, dusty blue `#9fb0d8`, eucalyptus `#7f9088` |
+| Page ground | `#fbf8f7` |
+| Muted text | `#66595f` |
+| Hairlines | `#eadde0` |
 
-Fonts (all free, Google Fonts, upload in Studio's font manager if not listed): **Bodoni Moda** for headings (400, tight -0.02em), **Familjen Grotesk** for body and buttons, **Pinyon Script** only inside the wordmark. Swap to the logo's own typefaces once we have the logo file.
+The hero arch is the logo's gold double hexagon. Use `logo.jpg` (in the folder above) in the header on the black bar.
+
+Fonts (all free, Google Fonts, upload in Studio's font manager if not listed): **Bodoni Moda** for headings (400, tight -0.02em), **Familjen Grotesk** for body and buttons, **Pinyon Script** only inside the wordmark. The logo's script is a decorative calligraphy face; keep it in the logo image rather than setting text in a script.
 
 Buttons are full pills (radius 999). Cards: radius 16-18, 1px hairline, no shadow. Section padding 96px desktop, 48px mobile.
 

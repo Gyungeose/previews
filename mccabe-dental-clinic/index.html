@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>McCabe Dental Clinic · Concept homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',system-ui,sans-serif;color:#1e2328;background:#fff;line-height:1.6;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+h1,h2,h3,.wm{font-family:'Lora',Georgia,serif;line-height:1.12}
+:root{--p:#5f5549;--a:#c8782e;--d:#3e362d;--l:#f3f0e4;--on-a:#fff;--on-p:#fff}
+.concept{background:#111;color:#d6d6d6;font-size:12.5px;text-align:center;padding:7px 14px}.concept b{color:#fff}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.top{background:#5f5549;color:#fff;position:sticky;top:0;z-index:9;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1140px;margin:0 auto;padding:10px 22px}
+.logo{max-height:56px;width:auto;max-width:68vw;object-fit:contain}
+.wm{font-weight:700;font-size:25px;display:flex;flex-direction:column;color:#fff}.wm small{font-family:'Source Sans 3',system-ui,sans-serif;font-size:11px;letter-spacing:.13em;text-transform:uppercase;opacity:.8;font-weight:600}
+nav.links{display:flex;gap:22px;font-weight:600;font-size:15px}
+nav.links a:hover{color:var(--a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--a);color:var(--on-a);padding:15px 26px;border-radius:6px;font-weight:700;font-size:16.5px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit;box-shadow:none}
+.btn.sm{padding:10px 16px;font-size:15px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.sec{padding:72px 0}.sec h2{font-size:clamp(27px,3.4vw,40px);margin-bottom:22px;color:var(--d)}
+.alt{background:var(--l)}.dark{background:var(--d);color:#fff}.dark h2{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:6px;padding:20px 20px 18px;border-top:4px solid var(--p)}
+.card h3{font-size:19px;color:var(--d);margin-bottom:6px}.card p{color:#555c64;font-size:15.5px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:start}.two p{margin-bottom:14px}
+.facts{display:grid;gap:12px}.fact{background:#fff;border-left:5px solid var(--a);padding:14px 18px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.07)}.fact b{display:block;font-size:18px;color:var(--d)}.fact span{color:#5b636b;font-size:15px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:9px}.chips li{background:#fff;border:1px solid rgba(0,0,0,.1);padding:8px 15px;border-radius:999px;font-weight:600;color:var(--d);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.gal img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:6px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.form{background:#fff;color:#1e2328;padding:24px;border-radius:12px;display:grid;gap:11px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.form input,.form select,.form textarea{width:100%;padding:12px 13px;border:1px solid #cfd4da;border-radius:6px;font:inherit;font-size:16px}
+.form label{font-size:13px;font-weight:700;color:#4b535b}
+.ph{font-size:13px;color:#7a828a;font-style:italic}
+footer{background:#111;color:#bbb;font-size:14px;padding:26px 0}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.callbar{display:none}
+.hours{list-style:none}.hours li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed rgba(0,0,0,.14)}.hours li b{font-weight:700}
+@media(max-width:860px){nav.links{display:none}.two,.cta{grid-template-columns:1fr;gap:28px}.sec{padding:52px 0}body{padding-bottom:64px}
+.callbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;box-shadow:0 -2px 10px rgba(0,0,0,.2)}.callbar a{flex:1;text-align:center;padding:17px 6px;font-weight:700;font-size:16px}
+.callbar a:first-child{background:var(--a);color:var(--on-a)}.callbar a:last-child{background:var(--d);color:#fff}
+.bar .btn.sm .t{display:none}}
+
+.hero h1{font-size:clamp(34px,5vw,58px);margin-bottom:16px}
+.lead{font-size:19px;max-width:560px;margin-bottom:24px;opacity:.92}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.btn.big{padding:18px 28px;font-size:17.5px}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:15px}.trust li:before{content:"✓ ";color:var(--a)}
+.hA{padding:56px 0 62px;background:var(--l)}.hA h1{color:var(--d)}.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.himg img{border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.22);width:100%;aspect-ratio:4/3;object-fit:cover}
+.hB{background-size:cover;background-position:center;color:#fff;padding:110px 0 96px}.hB .btn.ghost{color:#fff}
+.hC{background:var(--p);color:var(--on-p);padding:58px 0 64px}.hC .trust li:before{color:var(--on-p)}
+.cl{background:var(--l);padding:50px 0 56px}.clgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}.cl h1{color:var(--d)}
+.infocard{background:#fff;border-radius:14px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,.14);border-top:6px solid var(--p)}
+.infocard h3{font-size:19px;color:var(--d);margin-bottom:10px}.infocard .addr{margin:14px 0 6px;font-weight:600}
+.cto{color:var(--d)}.cldark{background:var(--p);color:#fff;padding:64px 0 70px}.cldark h1{color:#fff}.cldark .kick{color:#fff;opacity:.85}.cldark .cto{color:#fff}.cldark .trust li:before{color:#fff}.cldark .infocard{color:#1e2328}.cldark .acts .btn:not(.ghost){background:#fff;color:var(--p)}
+@media(max-width:860px){.hgrid,.clgrid{grid-template-columns:1fr;gap:26px}.hB{padding:70px 0 60px}.hero h1{font-size:34px}.lead{font-size:17.5px}}
+</style></head><body>
+<div class="concept">Concept homepage prepared for <b>McCabe Dental Clinic</b> by Maurice Francis · not the official website</div>
+<header class="top"><div class="bar"><div class="wm">McCabe Dental Clinic<small>Family dentistry · Gulfport</small></div><nav class="links"><a href="#services">Our care</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="btn sm" href="tel:+12288967404">📞 <span class="t">(228) 896-7404</span></a></div></header>
+<section class="hero cl cldark" style="background-image:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.3)),url('img1.jpg');background-size:cover;background-position:center"><div class="wrap clgrid"><div>
+<p class="kick">Your family dentist in Gulfport</p><h1>Gentle family dentistry, from your youngest to your oldest.</h1><p class="lead">Let your family rest in the care and comfort of the McCabe Dental team, trained in the latest techniques in virtually pain-free care.</p>
+<div class="acts"><a class="btn big" href="#quote">Book an appointment</a><a class="btn ghost big cto" href="tel:+12288967404">Call the office</a></div>
+<ul class="trust"><li>Comfortable for young children</li><li>Financial options</li><li>Forms online</li></ul></div>
+<aside class="infocard"><h3>Hours &amp; location</h3><ul class="hours"><li><span>Monday–Thursday</span><b>8:00 – 5:00</b></li><li><span>Friday</span><b>8:00 – 12:00</b></li><li><span>Saturday–Sunday</span><b>Closed</b></li></ul>
+<p class="addr">605 16th Street, Gulfport, MS 39507</p><p><a href="tel:+12288967404" style="color:var(--a);font-weight:700">(228) 896-7404</a></p>
+<p class="ph" style="margin-top:8px">Directions link and map would go here.</p></aside></div></section>
+<section class="sec" id="services"><div class="wrap"><p class="kick">Our care</p><h2>Care for the whole family</h2><div class="grid"><div class="card"><h3>Family dentistry</h3><p>Check-ups and cleanings for every age.</p></div><div class="card"><h3>Children&#x27;s visits</h3><p>Comfort for even your youngest child.</p></div><div class="card"><h3>Gum care</h3><p>Taking care of gums and teeth, an investment that lasts a lifetime.</p></div><div class="card"><h3>Patient info &amp; forms</h3><p>Fill in your forms before your visit.</p></div><div class="card"><h3>Financial options</h3><p>Ask us about ways to pay.</p></div></div></div></section>
+<section class="sec alt" id="about"><div class="wrap two"><div><p class="kick">About us</p><h2>Welcome to McCabe Dental Clinic</h2><p>At McCabe Dental Clinic, we understand that taking care of your family comes first.</p><p>Choosing a family dentist in Gulfport who can provide comfort for even your youngest child can be an ordeal. So stop here and let your family rest in our care.</p></div><div class="facts"><div class="fact"><b>Office</b><span>605 16th Street, Gulfport</span></div><div class="fact"><b>Hours</b><span>Mon–Thu 8–5 · Fri 8–12</span></div><div class="fact"><b>Call</b><span>(228) 896-7404</span></div></div></div></section>
+<section class="sec" id="work"><div class="wrap"><p class="kick">Tour our office</p><h2>Our office</h2><div class="gal"><img src="img1.jpg" alt="McCabe Dental Clinic photo"></div></div></section>
+<section class="sec dark" id="contact"><div class="wrap cta"><div><p class="kick">Get in touch</p><h2>Book your family&#x27;s next visit</h2>
+<p style="opacity:.9;margin-bottom:18px">Call the office or send a request and we&#x27;ll call you back to confirm a time.</p><p style="font-size:24px;font-weight:700;margin-bottom:6px"><a href="tel:+12288967404">(228) 896-7404</a></p>
+<p style="opacity:.85">info@mccabedentalclinic.com</p><p style="opacity:.85">605 16th Street, Gulfport, MS 39507</p></div><form class="form" id="quote" onsubmit="return false"><h3 style="font-size:21px;color:var(--d)">Book an appointment</h3>
+<div><label>Name</label><input placeholder="Your name"></div>
+<div><label>Phone</label><input placeholder="Best number to reach you"></div>
+<div><label>Reason for visit</label><select><option>New patient exam &amp; cleaning</option><option>Check-up</option><option>Child&#x27;s visit</option><option>Toothache or concern</option><option>Something else</option></select></div>
+<div><label>Anything we should know?</label><textarea rows="3" placeholder="Optional"></textarea></div>
+<button class="btn">Request an appointment</button><p class="ph">Concept form: not connected. Or call (228) 896-7404.</p></form></div></section>
+<footer><div class="wrap"><span>© McCabe Dental Clinic · 605 16th Street, Gulfport, MS 39507</span><span>Concept by Maurice Francis</span></div></footer>
+<div class="callbar"><a href="tel:+12288967404">Call now</a><a href="#quote">Book</a></div>
+</body></html>

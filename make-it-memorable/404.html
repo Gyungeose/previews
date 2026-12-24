@@ -1,44 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<base href="/">
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Make It Memorable</title>
-<meta name="description" content="Weddings, showers, birthdays and galas styled by Make It Memorable across Grenada.">
-<meta name="theme-color" content="#151214">
+<meta name="description" content="This page isn't on the guest list.">
+<meta name="theme-color" content="#f3e4df">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Make It Memorable">
-<meta property="og:title" content="Our work · Make It Memorable">
-<meta property="og:description" content="Weddings, showers, birthdays and galas styled by Make It Memorable across Grenada.">
+<meta property="og:title" content="Page not found · Make It Memorable">
+<meta property="og:description" content="This page isn't on the guest list.">
 <meta property="og:image" content="https://preview.mauricefrancis.com/make-it-memorable/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<base href="/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+.rts{min-height:calc(100svh - 300px);display:grid;place-items:center;padding:70px 0 40px}
+.envl{position:relative;width:min(620px,90vw);aspect-ratio:1.6;background:#f6e7e0;box-shadow:var(--sh);transform:rotate(-2deg);display:grid;place-items:center;text-align:center;padding:30px}
+.envl::before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,#0000 49.7%,#e4cbc1 50%,#0000 50.3%),linear-gradient(-32deg,#0000 49.7%,#e4cbc1 50%,#0000 50.3%);clip-path:polygon(0 0,100% 0,50% 58%);opacity:.9}
+.stampmark{position:absolute;right:30px;top:24px;width:74px;height:90px;background:var(--paper);outline:2px dashed var(--line);outline-offset:-6px;display:grid;place-items:center}
+.stampmark .seal{width:46px;height:46px;box-shadow:none}
+.post{position:absolute;left:8%;top:14%;border:3px double #a33a4fcc;color:#a33a4f;font:500 13px var(--body);letter-spacing:.3em;text-transform:uppercase;padding:10px 16px;transform:rotate(-12deg);background:#f6e7e0cc}
+.envl .msg{position:relative;margin-top:60px}
+.envl h1{font:400 clamp(40px,6vw,62px)/1.05 var(--script);margin:6px 0 10px}
+.envl p{color:var(--soft);max-width:34ch;margin:0 auto 20px}
+@media(max-width:520px){.envl{aspect-ratio:auto;padding:110px 22px 34px}.envl .msg{margin-top:0}.post{top:24px}}
+</style>
 </head>
 <body data-page="404">
 <div id="hdr"></div>
 <main>
-<section class="hero">
-  <canvas class="drift" aria-hidden="true"></canvas>
-  <div class="in band" style="padding-block:130px 90px">
-    <div class="copy">
-      <span class="eyebrow">Page not found</span>
-      <h1 data-rise>This page isn't on the <em class="foil">guest list</em></h1>
-      <p class="lede">The link may be old or mistyped. Everything else is still set up and waiting.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="index.html" style="background:#fff;color:#151214;border-color:#fff">Back to home <span class="ar">→</span></a><a class="btn light" href="quote.html">Request a quote</a></div>
-    </div>
-    <div class="arch" id="arch" role="img" aria-label="A gold hexagon arch you can tap to add flowers"></div>
-  </div>
-</section>
+<section class="rts"><div class="envl">
+  <span class="stampmark" aria-hidden="true"><span class="seal"></span></span>
+  <span class="post" aria-hidden="true">Return to sender</span>
+  <div class="msg"><span class="k">Page not found</span><h1>Not on the guest list</h1><p>This link may be old or mistyped. Everything else is still set up and waiting.</p><div class="btns" style="justify-content:center"><a class="b s" href="index.html">Back to home</a><a class="b" href="quote.html">Request a quote</a></div></div>
+</div></section>
 </main>
 <div id="ftr"></div>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
-<script>MIM.arch(document.getElementById("arch"), { seed: 7, hint: "Tap the arch to add a flower" });</script>
+<script>
+{
+
+MIM.watch();
+}
+</script>
 </body>
 </html>

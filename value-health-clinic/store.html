@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical store · Value Health Clinic</title>
+<meta name="description" content="Braces, blood pressure monitors, glucose meters, walking aids, wound care and more, in stock at Value Health Clinic, St. David. Call to order, pay in store.">
+<meta name="theme-color" content="#1e4d3f">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Value Health Clinic">
+<meta property="og:title" content="Medical store · Value Health Clinic">
+<meta property="og:description" content="Braces, blood pressure monitors, glucose meters, walking aids, wound care and more, in stock at Value Health Clinic, St. David. Call to order, pay in store.">
+<meta property="og:image" content="https://www.valuehealthclinic.biz/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.phead{padding-bottom:40px}
+.sbar{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:var(--sh);max-width:640px;margin-top:26px;transition:border-color .2s}
+.sbar:focus-within{border-color:var(--g3)}
+.sbar svg{width:20px;height:20px;color:var(--muted);flex:none}
+.sbar input{flex:1;min-width:0;border:0;outline:0;font:500 17px var(--f);color:var(--ink);background:none;padding:11px 0}
+.sbar .clr{border:0;background:var(--mint);color:var(--g);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:20px;line-height:1;display:none}
+.sbar.has .clr{display:block}
+.tools{position:sticky;top:118px;z-index:20;background:#fffffff5;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tools .in{display:flex;align-items:center;gap:16px;padding:14px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:600 15px var(--f);padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.chips button:hover{border-color:var(--g3)}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.chips button small{opacity:.7;font-weight:500;margin-left:4px}
+.sort{flex:none;font:600 15px var(--f);padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:28px 0 20px;flex-wrap:wrap}
+.meta h2{font-size:clamp(24px,2.6vw,32px)}
+.meta p{color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;border:1.5px dashed var(--line);border-radius:var(--r)}
+.empty h3{margin-bottom:8px}.empty p{color:var(--muted);margin-bottom:20px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+.howto .card b{display:block;font:800 15px var(--f);color:var(--g3);margin-bottom:8px}
+.howto p{color:var(--muted);font-size:15.5px}
+dialog{border:0;padding:0;border-radius:24px;width:min(920px,94vw);max-height:92vh;overflow:auto;box-shadow:0 40px 100px -30px #000a}
+dialog::backdrop{background:#13221d99;backdrop-filter:blur(3px)}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pd .im{background:#fff;display:grid;place-items:center;padding:30px;border-right:1px solid var(--line);min-height:360px}
+.pd .im img{width:100%;max-height:440px;object-fit:contain}
+.pd .im.none{background:var(--mint);color:var(--g2);flex-direction:column;gap:10px;font-weight:600}
+.pd .im.none svg{width:90px;height:90px;opacity:.6}
+.pd .bd{padding:34px 32px;display:flex;flex-direction:column;gap:14px}
+.pd h2{font-size:clamp(26px,3vw,34px)}
+.pd .price{font-size:26px}
+.pd .opts{font-size:15px;color:var(--ink);background:var(--mint);border-radius:12px;padding:12px 14px}
+.pd .desc{color:var(--muted);font-size:16px}
+.pd .pts{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15.5px}
+.pd .pts li{padding-left:24px;position:relative}.pd .pts li::before{content:"";position:absolute;left:3px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--g3)}
+.pd .gtk{font-size:14.5px;background:var(--sand);border-radius:12px;padding:12px 14px;color:var(--ink)}.pd .gtk::before{content:"Good to know: ";font-weight:700}
+.pd .small{font-size:14px;color:var(--muted)}
+.pd .x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sh);cursor:pointer;font-size:22px;color:var(--ink);z-index:2}
+.pd .nav2{display:flex;gap:10px;margin-top:auto;padding-top:10px}
+.pd .nav2 button{flex:1;font:600 15px var(--f);padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.pd .nav2 button:hover{border-color:var(--g3)}
+@media(max-width:760px){.pd{grid-template-columns:minmax(0,1fr)}.pd .im{border-right:0;border-bottom:1px solid var(--line);min-height:240px;padding:20px}.pd .im img{max-height:260px}.howto{grid-template-columns:minmax(0,1fr)}.tools{top:118px}.sort{display:none}}
+</style>
+</head>
+<body data-page="store">
+<div id="hdr"></div>
+<main id="main">
+<section class="phead"><img class="heartbg" src="assets/logo-green.png" alt="" aria-hidden="true"><div class="in"><p class="crumbs"><a href="index.html">Home</a> / Medical store</p><h1>Medical store</h1><p class="lede" id="lede">Supplies for home care, recovery and work, on site in Petite Esperance. Call us to order or check stock, and pay in store.</p>
+<form class="sbar" id="sbar" role="search" onsubmit="return false"><span id="sic"></span><input id="q" type="search" placeholder="Search by name, like “knee brace” or “oximeter”" aria-label="Search the medical store" autocomplete="off"><button class="clr" type="button" id="clr" aria-label="Clear search">×</button></form></div></section>
+<div class="tools"><div class="in"><div class="chips" id="chips" role="group" aria-label="Shelves"></div><select class="sort" id="sort" aria-label="Sort products"><option value="ft">Featured</option><option value="az">Name A–Z</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div></div>
+<section class="band" style="padding-top:0"><div class="in">
+  <div class="meta"><h2 id="mh">All products</h2><p id="count" aria-live="polite"></p></div>
+  <div class="pgrid" id="grid"></div>
+  <div class="howto">
+    <div class="card"><b>1 · Find it</b><p>Browse by shelf or search. Prices are in Eastern Caribbean dollars.</p></div>
+    <div class="card"><b>2 · Call us</b><p>Call +1 (473) 456-4886 to order or check it's in stock. We'll put it aside for you.</p></div>
+    <div class="card"><b>3 · Pick it up</b><p>Collect and pay in store: Mon–Fri 9 AM–6 PM, Sat 9 AM–1 PM.</p></div>
+  </div>
+</div></section>
+<dialog id="dlg" aria-label="Product details"><div class="pd" id="pd"></div></dialog>
+</main>
+<div id="ftr"></div>
+<script src="assets/products.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$, esc, C, I, PR, SH, shelfName, priceOf, tile, shIcon } = VHC;
+$("#sic").outerHTML = I.search;
+const url = new URL(location.href);
+let shelf = url.searchParams.get("shelf") || "all", q = url.searchParams.get("q") || "", sort = "ft", list = [];
+$("#q").value = q;
+$("#chips").innerHTML = [["all", "All", PR.length], ...SH.map(s => [s.k, s.t, PR.filter(p => p.s === s.k).length])].map(c => `<button type="button" data-s="${c[0]}" aria-pressed="${c[0] === shelf}">${esc(c[1])}<small>${c[2]}</small></button>`).join("");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[^\w ]/g, " ");
+const render = () => {
+  const w = norm(q).split(/\s+/).filter(Boolean);
+  list = PR.filter(p => (shelf === "all" || p.s === shelf) && w.every(x => norm(p.n + " " + shelfName(p.s) + " " + (p.d || []).join(" ") + " " + (p.b || []).join(" ")).includes(x)));
+  const order = ["braces", "monitors", "mobility", "bedside", "breathing", "firstaid", "mother", "nurses", "wellness"];
+  const by = { ft: (a, b) => (!a.f - !b.f) || (order.indexOf(a.s) - order.indexOf(b.s)) || a.n.localeCompare(b.n), az: (a, b) => a.n.localeCompare(b.n), lo: (a, b) => (a.p ?? 1e9) - (b.p ?? 1e9), hi: (a, b) => (b.p ?? -1) - (a.p ?? -1) }[sort];
+  list.sort(by);
+  if (w.length) { const nm = p => w.filter(x => norm(p.n).includes(x)).length; list.sort((a, b) => nm(b) - nm(a) || by(a, b)); }
+  $("#grid").innerHTML = list.length ? list.map(p => tile(p)).join("") : `<div class="empty"><h3>Nothing matches “${esc(q)}”</h3><p>We may still have it, or something close. Give us a call and ask.</p><a class="btn" href="tel:${C.tel}">${I.phone}Call ${C.phone}</a></div>`;
+  $("#mh").textContent = shelf === "all" ? (q ? "Search results" : "All products") : shelfName(shelf);
+  $("#count").textContent = `${list.length} product${list.length === 1 ? "" : "s"}${q ? ` for “${q}”` : ""}`;
+  $("#sbar").classList.toggle("has", !!q);
+  const u = new URL(location.href); shelf === "all" ? u.searchParams.delete("shelf") : u.searchParams.set("shelf", shelf); q ? u.searchParams.set("q", q) : u.searchParams.delete("q"); u.searchParams.delete("p"); u.searchParams.delete("from"); history.replaceState(null, "", u);
+};
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; shelf = b.dataset.s; $$("#chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); b.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); render(); });
+let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim(); render(); }, 140); });
+$("#clr").addEventListener("click", () => { $("#q").value = ""; q = ""; render(); $("#q").focus(); });
+$("#sort").addEventListener("change", e => { sort = e.target.value; render(); });
+
+/* product detail */
+let cur = -1;
+const open = id => {
+  const p = PR.find(x => x.id === id); if (!p) return;
+  cur = list.findIndex(x => x.id === id);
+  $("#pd").innerHTML = `<button class="x" type="button" id="dx" aria-label="Close">×</button><div class="im${p.f ? "" : " none"}">${p.f ? `<img src="${esc(p.f)}" alt="${esc(p.n)}">` : `${shIcon(p.s)}<span>Photo coming soon</span>`}</div><div class="bd"><span class="tag">${esc(shelfName(p.s))}</span><h2>${esc(p.n)}</h2><span class="price">${priceOf(p)}</span>${p.o ? `<div class="opts"><b>Options:</b> ${esc(p.o)}</div>` : ""}${(p.d || []).filter(x => !/^Good to know/i.test(x)).map(x => `<p class="desc">${esc(x)}</p>`).join("")}${p.b ? `<ul class="pts">${p.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(p.d || []).filter(x => /^Good to know/i.test(x)).map(x => `<p class="gtk">${esc(x.replace(/^Good to know:\s*/i, ""))}</p>`).join("")}<a class="btn" href="tel:${C.tel}">${I.phone}Call to order</a><p class="small">Call ${C.phone} to order or check stock. Pay when you collect in store.</p>${list.length > 1 && cur > -1 ? `<div class="nav2"><button type="button" id="dp">← Previous</button><button type="button" id="dn">Next →</button></div>` : ""}</div>`;
+  if (!$("#dlg").open) $("#dlg").showModal();
+  $("#dx").onclick = () => $("#dlg").close();
+  if ($("#dp")) { $("#dp").onclick = () => open(list[(cur - 1 + list.length) % list.length].id); $("#dn").onclick = () => open(list[(cur + 1) % list.length].id); }
+  const u = new URL(location.href); u.searchParams.set("p", id); history.replaceState(null, "", u);
+};
+$("#grid").addEventListener("click", e => { const b = e.target.closest("[data-pid]"); if (b) open(b.dataset.pid); });
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+$("#dlg").addEventListener("close", () => { const u = new URL(location.href); u.searchParams.delete("p"); history.replaceState(null, "", u); });
+$("#dlg").addEventListener("keydown", e => { if (e.key === "ArrowRight" && $("#dn")) $("#dn").click(); if (e.key === "ArrowLeft" && $("#dp")) $("#dp").click(); });
+
+render();
+/* deep links: ?p=id, or ?from=old-wix-product-slug */
+const want = url.searchParams.get("p"), from = url.searchParams.get("from");
+if (want) open(want);
+else if (from) {
+  const w = from.toLowerCase().split(/[-_]+/).filter(x => x.length > 1);
+  let best = null, score = 0;
+  PR.forEach(p => { const h = p.id.split("-"); const s = w.filter(x => h.includes(x)).length / Math.max(w.length, h.length); if (s > score) { score = s; best = p; } });
+  if (best && score >= .5) open(best.id); else { q = w.join(" "); $("#q").value = q; render(); }
+}
+VHC.watch();
+}
+</script>
+</body>
+</html>

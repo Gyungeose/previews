@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote · Make It Memorable</title>
+<meta name="description" content="Request a quote in three quick steps. Your request opens in WhatsApp, ready to send.">
+<meta name="theme-color" content="#151214">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Make It Memorable">
+<meta property="og:title" content="Get a quote · Make It Memorable">
+<meta property="og:description" content="Request a quote in three quick steps. Your request opens in WhatsApp, ready to send.">
+<meta property="og:image" content="https://preview.mauricefrancis.com/make-it-memorable/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.qwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps-h{display:flex;gap:8px;margin-bottom:28px}
+.steps-h span{flex:1;display:grid;gap:8px;font-size:13px;font-weight:600;color:var(--soft);transition:color .4s}
+.steps-h span::before{content:"";height:3px;border-radius:3px;background:var(--line);background-image:linear-gradient(var(--ink),var(--ink));background-size:0 100%;background-repeat:no-repeat;transition:background-size .6s var(--ease)}
+.steps-h span.on{color:var(--ink)}.steps-h span.on::before{background-size:100% 100%}
+form{padding:clamp(22px,3.4vw,40px);position:relative}
+fieldset{border:0;margin:0;padding:0;display:none;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+fieldset.on{display:grid;animation:vtin .5s var(--ease)}
+legend{font:400 30px "Bodoni Moda",serif;margin-bottom:22px;padding:0;grid-column:1/-1}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px "Manrope",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .3s,box-shadow .3s,background .3s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px #b08a4a22}
+textarea{min-height:110px;resize:vertical}
+.types{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.types label{display:block;cursor:pointer}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types span{display:flex;align-items:center;min-height:64px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font:500 14.5px/1.3 "Manrope",sans-serif;transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.types label:hover span{transform:translateY(-2px);border-color:#d5c9c5}
+.types input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.types input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.picked{border:1px dashed #d8cdc9;border-radius:16px;padding:16px}
+.picked ul{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.picked li{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-size:14px;font-weight:500;animation:vtin .35s var(--ease)}
+.picked li button{width:28px;height:28px;border-radius:50%;border:0;background:none;color:var(--soft);cursor:pointer;font-size:15px}
+.acts{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.err{grid-column:1/-1;color:#b3261e;font-size:14px;min-height:1.2em;margin:0}
+.side{position:sticky;top:100px;display:grid;gap:16px}
+.sum{padding:26px;display:grid;gap:12px}
+.sum dl{margin:0;display:grid;gap:10px}
+.sum dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.sum dd{margin:2px 0 0;font:400 19px "Bodoni Moda",serif;transition:color .3s}
+.sum dd.empty{color:#c4b8b4;font-style:italic}
+.contact{background:var(--black);color:#f6eef0;border-color:var(--black);padding:26px;display:grid;gap:12px;font-size:15px}
+.contact a{color:#e9d7ad;text-decoration:none}
+.done{text-align:center;padding:20px 0;display:grid;gap:14px;justify-items:center;animation:vtin .6s var(--ease)}
+.done svg{width:150px;height:150px}
+@media(max-width:900px){.qwrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){fieldset{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="quote">
+<div id="hdr"></div>
+<main>
+<section class="phead"><div class="hx" aria-hidden="true"></div><div class="in">
+  <span class="eyebrow">Request a quote</span>
+  <h1 data-rise>Tell us <em>about the day</em></h1>
+  <p class="lede">Three quick steps. Your request opens in WhatsApp, ready to send, and we'll reply with availability and a tailored quote.</p>
+</div></section>
+
+<section class="band" style="padding-top:20px"><div class="in qwrap">
+  <div>
+    <div class="steps-h" id="sh"><span class="on">1 · The occasion</span><span>2 · The look</span><span>3 · About you</span></div>
+    <form class="card" id="qf" novalidate>
+      <fieldset class="on" data-s="0"><legend>What are we celebrating?</legend>
+        <div class="types" id="types"></div>
+        <label>Event date<input id="q-date" type="date" required></label>
+        <label>Guests<input id="q-guests" type="number" min="1" inputmode="numeric" placeholder="About how many?"></label>
+      </fieldset>
+      <fieldset data-s="1"><legend>Where, and what should it look like?</legend>
+        <label class="full">Venue or area<input id="q-venue" placeholder="e.g. Grenville, Grand Anse, a private home"></label>
+        <div class="picked full" id="picked"></div>
+        <label class="full">Theme, colours, ideas<textarea id="q-msg" placeholder="Colours, inspiration, setup times, anything you're picturing"></textarea></label>
+      </fieldset>
+      <fieldset data-s="2"><legend>How do we reach you?</legend>
+        <label>Your name<input id="q-name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input id="q-phone" type="tel" autocomplete="tel" required></label>
+        <label class="full">Email (optional)<input id="q-email" type="email" autocomplete="email"></label>
+      </fieldset>
+      <p class="err" id="qerr" role="alert"></p>
+      <div class="acts"><button class="btn" type="button" id="back" style="visibility:hidden">← Back</button><button class="btn solid" type="submit" id="nextBtn">Next <span class="ar">→</span></button></div>
+    </form>
+  </div>
+  <aside class="side">
+    <div class="card sum" aria-live="polite"><span class="eyebrow">Your request</span><dl id="sum"></dl></div>
+    <div class="card contact" id="contact"></div>
+  </aside>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$, esc } = MIM, D = MIM_DATA, C = D.contact;
+const types = [...D.services.map(s => s.t), "Something else"];
+$("#types").innerHTML = types.map((t, i) => `<label><input type="radio" name="type" value="${esc(t)}"${i === 0 ? " checked" : ""}><span>${esc(t)}</span></label>`).join("");
+const get = k => { try { const v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch { return null; } };
+const ev = get("mim-event"); if (ev) { const r = $(`#types input[value="${CSS.escape(ev)}"]`); if (r) r.checked = true; }
+const gs = get("mim-guests"), pkg = get("mim-pkg"), inspo = get("mim-inspo");
+if (gs) $("#q-guests").value = gs;
+if (pkg || inspo) $("#q-msg").value = [pkg && `Interested in the ${pkg} package.`, inspo && `Something like your "${inspo}" setup.`].filter(Boolean).join(" ");
+$("#contact").innerHTML = `<span class="eyebrow" style="color:var(--gold2)">Prefer to talk?</span><a href="tel:${C.tel}">Call ${C.phone}</a><a href="${C.wa}">WhatsApp ${C.phone}</a><a href="mailto:${C.email}" style="overflow-wrap:anywhere">${C.email}</a><span style="color:#a8999f">${C.place}</span>`;
+
+const picked = () => { const b = MIM.basket(); $("#picked").innerHTML = `<b style="font-size:14px">Picked on the site</b>` + (b.items.length || b.look ? `<ul>${b.items.map(x => `<li>${esc(x.title)}<button type="button" data-rm="${esc(x.id)}" aria-label="Remove ${esc(x.title)}">×</button></li>`).join("")}${b.look ? `<li>Table: ${esc(b.look.name)}<button type="button" data-rm="look" aria-label="Remove table look">×</button></li>` : ""}</ul>` : `<p class="note" style="margin-top:6px">Nothing yet. Add <a href="rentals.html">rentals</a> or style a table on the <a href="index.html#styler">home page</a>, or just describe it below.</p>`); sum(); };
+$("#picked").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; if (b.dataset.rm === "look") return MIM.removeLook(); const it = MIM.basket().items.find(x => x.id === b.dataset.rm); if (it) MIM.toggle(it); });
+MIM.onChange(picked);
+
+const val = () => ({ type: $("#types input:checked")?.value, date: $("#q-date").value, guests: $("#q-guests").value, venue: $("#q-venue").value.trim(), msg: $("#q-msg").value.trim(), name: $("#q-name").value.trim(), phone: $("#q-phone").value.trim(), email: $("#q-email").value.trim() });
+const nice = d => d ? new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : "";
+const sum = () => { const v = val(), b = MIM.basket(), n = b.items.length + (b.look ? 1 : 0); const row = (k, x) => `<div><dt>${k}</dt><dd class="${x ? "" : "empty"}">${x ? esc(x) : "Not yet"}</dd></div>`; $("#sum").innerHTML = row("Occasion", v.type) + row("Date", nice(v.date)) + row("Guests", v.guests) + row("Venue", v.venue) + row("Picked", n ? `${n} item${n > 1 ? "s" : ""}` : ""); };
+$("#qf").addEventListener("input", sum);
+picked();
+
+let s = 0; const N = 3;
+const go = i => { s = i; $$("fieldset").forEach((f, k) => f.classList.toggle("on", k === s)); $$("#sh span").forEach((x, k) => x.classList.toggle("on", k <= s)); $("#back").style.visibility = s ? "visible" : "hidden"; $("#nextBtn").innerHTML = s === N - 1 ? `Send on WhatsApp <span class="ar">→</span>` : `Next <span class="ar">→</span>`; $("#qerr").textContent = ""; $("fieldset.on input:not([type=radio])")?.focus({ preventScroll: true }); };
+$("#back").addEventListener("click", () => go(s - 1));
+$("#qf").addEventListener("submit", e => {
+  e.preventDefault(); const v = val();
+  if (s === 0 && !v.date) return $("#qerr").textContent = "Please add the event date.";
+  if (s < N - 1) return go(s + 1);
+  const miss = [!v.name && "your name", !v.phone && "a phone or WhatsApp number"].filter(Boolean);
+  if (miss.length) return $("#qerr").textContent = "Please add " + miss.join(" and ") + ".";
+  const b = MIM.basket();
+  const lines = [`Occasion: ${v.type}`, `Date: ${nice(v.date)}`];
+  if (v.guests) lines.push(`Guests: ${v.guests}`); if (v.venue) lines.push(`Venue: ${v.venue}`);
+  if (b.items.length) lines.push(`Rentals: ${b.items.map(x => x.title).join(", ")}`); if (b.look) lines.push(`Table look: ${b.look.name}`); if (v.msg) lines.push(`Notes: ${v.msg}`);
+  const text = `Hi Make It Memorable! I'd like a quote.\n\n${lines.join("\n")}\n\n${v.name}, ${v.phone}${v.email ? ", " + v.email : ""}`;
+  const url = `${C.wa}?text=${encodeURIComponent(text)}`;
+  MIM.setSeed(5); let fl = ""; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; fl += `<g class="bloom" style="animation-delay:${(.6 + i * .07).toFixed(2)}s"><use href="#rose" style="color:${MIM.FLOWERS[i % 4]}" transform="translate(${(Math.cos(a) * 50).toFixed(0)} ${(Math.sin(a) * 50).toFixed(0)}) scale(.55)"/></g>`; }
+  $("#qf").innerHTML = `<div class="done"><svg viewBox="-80 -80 160 160" aria-hidden="true"><polygon class="draw" pathLength="1" points="${MIM.hexPts(70, 30)}" fill="none" stroke="url(#goldg)" stroke-width="2.5"/>${fl}</svg><h2 style="font-size:40px">Thank you, ${esc(v.name.split(" ")[0])}</h2><p class="lede">Your request is ready. Tap below to open it in WhatsApp, then press send. Or call us on ${esc(C.phone)}.</p><a class="btn solid" href="${esc(url)}" target="_blank" rel="noopener">Send on WhatsApp <span class="ar">→</span></a></div>`;
+});
+MIM.watch();
+}
+</script>
+</body>
+</html>

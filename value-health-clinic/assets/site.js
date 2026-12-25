@@ -8,7 +8,7 @@ const C = { phone: "+1 (473) 456-4886", tel: "+14734564886", email: "drfrancis18
 const page = document.body.dataset.page;
 
 /* hours, in Grenada time (UTC-4 all year) */
-const H = { doctor: { 1: [13, 18], 2: [13, 18], 3: [13, 18], 4: [13, 18], 5: [13, 18], 6: [9, 13] }, store: { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 13] } };
+const H = { doctor: { 1: [13, 18], 2: [13, 18], 3: [13, 18], 4: [13, 18], 5: [13, 18], 6: [9, 13] }, store: { 1: [9, 17], 2: [9, 17], 3: [9, 17], 4: [9, 17], 5: [9, 17], 6: [9, 13] } };
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const fmtH = h => { const ap = h >= 12 ? "PM" : "AM", x = h % 12 || 12; return `${x} ${ap}`; };
 const gdNow = () => { const d = new Date(Date.now() - 4 * 3600e3); return { day: d.getUTCDay(), h: d.getUTCHours() + d.getUTCMinutes() / 60 }; };
@@ -19,8 +19,8 @@ const status = () => {
   const when = o => o.i === 0 ? `today ${fmtH(o.at)}` : o.i === 1 ? `tomorrow ${fmtH(o.at)}` : `${DAYS[o.day]} ${fmtH(o.at)}`;
   let text;
   if (docIn) text = `Doctor in now · walk in until ${fmtH(d[1])}`;
-  else if (storeOpen) text = `Store open · doctor in ${when(nextOpen("doctor", n))}`;
-  else text = `Closed now · doctor back ${when(nextOpen("doctor", n))}`;
+  else if (storeOpen) text = `Store open · Doctor in ${when(nextOpen("doctor", n))}`;
+  else text = `Closed now · Doctor back ${when(nextOpen("doctor", n))}`;
   return { docIn, storeOpen, open: docIn || storeOpen, text, now: n };
 };
 
@@ -48,7 +48,7 @@ const SHI = {
 const shIcon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${SHI[k] || SHI.wellness}</svg>`;
 
 /* utility bar + header */
-const NAV = [["services.html", "Services & prices", "services"], ["doctor.html", "Our doctor", "doctor"], ["store.html", "Medical store", "store"], ["visit.html", "Visit us", "visit"]];
+const NAV = [["services.html", "Services & prices", "services"], ["store.html", "Medical store", "store"], ["doctor.html", "Our doctor", "doctor"], ["visit.html", "Visit us", "visit"]];
 const P = (() => { let d = "M0 14"; for (let x = 0; x < 2000; x += 200) d += ` H${x + 120} l6 -3 5 3 h6 l4 9 5 -21 5 16 4 -4 h8 l7 -4 6 4 H${x + 200}`; return d; })();
 $("#hdr").outerHTML = `<a class="skip" href="#main">Skip to content</a>
 <div class="util"><div class="in"><span class="status" id="status"><span class="dot" id="sdot"></span><span id="stext">Checking hours…</span></span><span class="sp"><a class="hide-s" href="visit.html">Hours &amp; directions</a><a href="tel:${C.tel}">${C.phone}</a></span></div></div>
@@ -81,7 +81,7 @@ const PR = window.VHC_PRODUCTS || [], SH = window.VHC_SHELVES || [];
 const shelfName = k => (SH.find(s => s.k === k) || {}).t || "";
 const money = n => "EC$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const priceOf = p => p.p == null ? "Ask for price" : p.p2 ? `${money(p.p)} – ${money(p.p2)}` : money(p.p);
-const tile = (p, tag = "button") => `<${tag} class="pt" ${tag === "a" ? `href="store.html?p=${esc(p.id)}"` : `type="button" data-pid="${esc(p.id)}"`}><div class="im${p.f ? "" : " none"}">${p.f ? `<img src="${esc(p.f)}" alt="" loading="lazy" decoding="async" width="300" height="300">` : `${shIcon(p.s)}<span>Photo coming soon</span>`}</div><div class="bd"><span class="sh">${esc(shelfName(p.s))}</span><h3>${esc(p.n)}</h3><span class="price">${priceOf(p)}</span></div></${tag}>`;
+const tile = (p, tag = "button") => `<${tag} class="pt" ${tag === "a" ? `href="store.html?p=${esc(p.id)}"` : `type="button" data-pid="${esc(p.id)}"`}><div class="im${p.f ? "" : " none"}">${p.f ? `<img src="${esc(p.f)}" alt="" loading="lazy" decoding="async" width="300" height="300">` : `${shIcon(p.s)}<span>Photo coming soon</span>`}</div><div class="bd"><span class="sh">${esc(shelfName(p.s))}${p.v ? ` · <span class="vb">▶ Video</span>` : ""}</span><h3>${esc(p.n)}</h3><span class="price">${priceOf(p)}</span></div></${tag}>`;
 
 window.VHC = { $, $$, esc, C, H, DAYS, fmtH, status, I, shIcon, PR, SH, shelfName, money, priceOf, tile, watch };
 }

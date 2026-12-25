@@ -20,11 +20,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.hero{background:var(--mint);position:relative;overflow:hidden}
+.hero{position:relative;overflow:hidden;background:#123128;color:#e3efe9}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f2a22f2 0%,#0f2a22cc 40%,#0f2a2266 70%,#0f2a2233 100%);z-index:1}
+.hero .in{position:relative;z-index:2}
+.hero .eyebrow{color:#bfe3d1}.hero .eyebrow::before{background:#bfe3d1}
+.hero h1{color:#fff}.hero .lede{color:#d5e8de}
+.hero .search label{color:#cfe3d9}
+@media(max-width:900px){.hero::before{background:linear-gradient(180deg,#0f2a22e6 0%,#0f2a22cc 55%,#0f2a22aa 100%)}}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;padding:clamp(56px,8vw,96px) 0}
-.hero .heartbg{position:absolute;left:44%;top:50%;width:min(620px,60vw);transform:translate(-50%,-50%);opacity:.07;pointer-events:none}
+.hero .mark{position:absolute;right:4vw;top:24px;width:120px;opacity:.85;z-index:2;filter:drop-shadow(0 4px 20px #0006)}
 .hero h1{margin:16px 0 18px}
-.hero h1 em{font-style:normal;color:var(--g2)}
+.hero h1 em{font-style:normal;color:#8fdcb6}
 .hero .btns{margin:28px 0 30px}
 .search{position:relative;max-width:560px}
 .search form{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:var(--sh);transition:border-color .2s}
@@ -56,7 +63,9 @@
 .plist h3{font-size:19px}.plist p{grid-column:1;font-size:15px;color:var(--muted)}
 .plist .price{grid-row:1/span 2;grid-column:2;align-self:center;font-size:19px}
 .plist .ask{color:var(--muted);font-weight:600;font-size:15px}
-.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,50px);margin-top:44px}
+.care{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.carepic{aspect-ratio:4/5}
+.princ{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:30px}
 .princ div{border-top:2px solid var(--g);padding-top:20px}
 .princ b{display:block;font:800 15px var(--f);color:var(--g3);margin-bottom:10px}
 .princ h3{margin-bottom:8px}
@@ -85,7 +94,7 @@
 .addr{display:flex;flex-direction:column;gap:18px}
 .addr .row{display:flex;gap:14px;align-items:flex-start}
 .addr .row svg{width:22px;height:22px;color:var(--g3);flex:none;margin-top:3px}
-@media(max-width:900px){.hero .in,.svc,.doc,.visit{grid-template-columns:minmax(0,1fr)}.princ{grid-template-columns:minmax(0,1fr)}.shelves{grid-template-columns:minmax(0,1fr)}.hero .heartbg{left:80%;width:90vw}}
+@media(max-width:900px){.hero .in,.svc,.doc,.visit{grid-template-columns:minmax(0,1fr)}.care{grid-template-columns:minmax(0,1fr)}.carepic{aspect-ratio:16/10}.shelves{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:901px) and (max-width:1100px){.shelves{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -93,13 +102,13 @@
 <div id="hdr"></div>
 <main id="main">
 <section class="hero">
-  <img class="heartbg" src="assets/logo-green.png" alt="" aria-hidden="true">
+  <img class="bg" src="assets/img/aerial.jpg" alt="Aerial view of Grenada's green hills and coastline" fetchpriority="high">
   <div class="in">
     <div>
       <span class="eyebrow">Walk-in family clinic · St. David</span>
       <h1>Your family doctor in <em>St.&nbsp;David.</em></h1>
       <p class="lede">Walk in for care at every age, no appointment needed. A doctor's consultation is EC$60, and you'll always know the price before we begin.</p>
-      <div class="btns"><a class="btn" href="tel:+14734564886" id="heroCall">Call the clinic</a><a class="btn ghost" href="visit.html">Hours &amp; directions</a></div>
+      <div class="btns"><a class="btn light" href="tel:+14734564886" id="heroCall">Call the clinic</a><a class="btn ghost" href="visit.html" style="color:#fff;border-color:#ffffffaa">Hours &amp; directions</a></div>
       <div class="search" id="search">
         <label for="q">Looking for a brace, monitor or walking aid?</label>
         <form action="store.html" method="get" role="search"><span id="sic"></span><input id="q" name="q" type="search" autocomplete="off" placeholder="Search the medical store" aria-autocomplete="list" aria-controls="sugg"><button class="btn" type="submit">Search</button></form>
@@ -124,18 +133,20 @@
   <div class="plist" id="plist" data-rv data-d="100"></div>
 </div></section>
 
-<section class="band sand"><div class="in">
-  <div data-rv><span class="eyebrow">How we work</span><h2 style="margin-top:14px">Care that takes its time</h2></div>
+<section class="band sand"><div class="in care">
+  <div class="photo carepic" data-rv><img src="assets/img/hands.jpg" alt="A child's hand holding a grandparent's hand" loading="lazy"></div>
+  <div><div data-rv><span class="eyebrow">How we work</span><h2 style="margin-top:14px">Care that takes its time</h2></div>
   <div class="princ">
     <div data-rv><b>01</b><h3>We listen first</h3><p>Every visit starts with hearing you out. No rushing you out the door after five minutes.</p></div>
     <div data-rv data-d="100"><b>02</b><h3>One doctor who knows you</h3><p>You'll see the same doctor each visit, someone who knows your history and your family.</p></div>
     <div data-rv data-d="200"><b>03</b><h3>Clear answers, fair prices</h3><p>We explain what's going on in plain language, and what it costs before we begin.</p></div>
-  </div>
+  </div></div>
 </div></section>
 
 <section class="band"><div class="in">
   <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap" data-rv><div><span class="eyebrow">Medical store</span><h2 style="margin-top:14px">Shop by shelf</h2><p class="lede" style="margin-top:12px" id="storeLede">Supplies for home care, recovery and work, all on site in Petite Esperance.</p></div><a class="arrow" href="store.html">Browse the whole store</a></div>
   <div class="shelves" id="shelves"></div>
+  <a class="band-img" href="store.html?shelf=mobility" style="margin-top:22px;text-decoration:none" data-rv><img style="object-position:50% 15%" src="assets/img/cane.jpg" alt="An older man with a walking cane looking out at the sea" loading="lazy"><div class="cap"><span class="eyebrow" style="color:#bfe3d1">Mobility</span><h2 style="margin:10px 0 8px;font-size:clamp(26px,3vw,38px)">Stay steady on your feet</h2><p style="color:#d5e8de;max-width:48ch">Walking sticks, crutches, walkers and wheelchairs, in stock in Petite Esperance.</p><span class="arrow" style="color:#fff;margin-top:14px">Shop mobility aids</span></div></a>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
@@ -172,10 +183,10 @@ document.addEventListener("vhc:status", e => { const s = e.detail, d = s.now.day
 const t0 = VHC.status(); document.dispatchEvent(new CustomEvent("vhc:status", { detail: t0 }));
 
 $("#paths").innerHTML = [
-  ["walk", "Walk-in clinic", "No appointment and no booking. Come in during doctor's hours and we'll see you as soon as we can.", "Mon–Fri 1–6 PM · Sat 9 AM–1 PM", "visit.html", "Hours & directions"],
-  ["tag", "EC$60 consultation", "Fair, upfront prices for every service, so you can get checked out without worrying about the bill.", "Follow-up visits EC$50", "services.html", "Services & prices"],
-  ["bag", "Medical store", "Blood pressure monitors, glucose meters, walking aids, braces and wound care, all on site.", "Mon–Fri 9 AM–6 PM · Sat 9 AM–1 PM", "store.html", "Browse the store"]
-].map((c, i) => `<a class="card pathcard" href="${c[4]}" data-rv data-d="${i * 100}"><span class="ic">${I[c[0]]}</span><h3>${c[1]}</h3><p style="color:var(--muted)">${c[2]}</p><b style="font-size:15px;color:var(--ink)">${c[3]}</b><span class="arrow">${c[5]}</span></a>`).join("");
+  ["walk", "Walk-in clinic", "No appointment and no booking. Come in during doctor's hours and we'll see you as soon as we can.", "Mon–Fri 1–6 PM · Sat 9 AM–1 PM", "visit.html", "Hours & directions", "assets/img/family.jpg", "A family sitting together and smiling"],
+  ["tag", "EC$60 consultation", "Fair, upfront prices for every service, so you can get checked out without worrying about the bill.", "Follow-up visits EC$50", "services.html", "Services & prices", "assets/img/stethoscope.jpg", "A stethoscope, thermometer and pulse oximeter on a table"],
+  ["bag", "Medical store", "Blood pressure monitors, glucose meters, walking aids, braces and wound care, all on site.", "Mon–Fri 9 AM–5 PM · Sat 9 AM–1 PM", "store.html", "Browse the store", "assets/img/glucose.jpg", "A man checking his blood sugar with a finger-prick test"]
+].map((c, i) => `<a class="card pathcard has-img" href="${c[4]}" data-rv data-d="${i * 100}"><span class="pic"><img src="${c[6]}" alt="${c[7]}" loading="lazy"></span><span class="pbd"><h3>${c[1]}</h3><p style="color:var(--muted)">${c[2]}</p><b style="font-size:15px;color:var(--ink)">${c[3]}</b><span class="arrow">${c[5]}</span></span></a>`).join("");
 
 $("#plist").innerHTML = [["Walk-in consultation", "Any health concern: fevers, infections, aches, blood pressure.", "EC$60"], ["Follow-up visit", "Check how you're healing, review results or adjust treatment.", "EC$50"], ["Medical examination", "Annual check-ups, school physicals, work or travel medicals.", ""], ["Blood sugar testing", "A quick finger-prick test with results in minutes.", ""], ["Wound care & stitches", "Cleaning and closing minor cuts so they heal well.", ""], ["Nebulizer treatment", "Supervised breathing treatment for asthma and bronchitis.", ""]].map(s => `<a href="services.html"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2] ? `<span class="price">${s[2]}</span>` : `<span class="price ask">Ask us</span>`}</a>`).join("");
 

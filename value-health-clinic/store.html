@@ -35,6 +35,12 @@
 .chips button:hover{border-color:var(--g3)}
 .chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .chips button small{opacity:.7;font-weight:500;margin-left:4px}
+.step{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--g);font:800 18px var(--f);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.step:hover{background:var(--g);color:#fff;border-color:var(--g)}
+.tools .in{gap:10px}
+.shelfnav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:40px;padding:22px 24px;border-radius:var(--r);background:var(--mint)}
+.shelfnav a,.shelfnav button{font:700 16px var(--f);color:var(--g);background:none;border:0;cursor:pointer;text-decoration:none;padding:6px 0}
+.shelfnav small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sort{flex:none;font:600 15px var(--f);padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:28px 0 20px;flex-wrap:wrap}
 .meta h2{font-size:clamp(24px,2.6vw,32px)}
@@ -59,6 +65,17 @@ dialog::backdrop{background:#13221d99;backdrop-filter:blur(3px)}
 .pd .pts{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15.5px}
 .pd .pts li{padding-left:24px;position:relative}.pd .pts li::before{content:"";position:absolute;left:3px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--g3)}
 .pd .gtk{font-size:14.5px;background:var(--sand);border-radius:12px;padding:12px 14px;color:var(--ink)}.pd .gtk::before{content:"Good to know: ";font-weight:700}
+.pd .how{background:var(--mint);border-radius:12px;padding:14px 16px}
+.pd .how h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g2);margin-bottom:8px}
+.pd .how ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;color:var(--ink)}
+.pd .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#000}
+.pd .vid img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s,transform .6s var(--ease)}
+.pd .vid:hover img{opacity:.95;transform:scale(1.03)}
+.pd .vid .play{position:absolute;left:50%;top:42%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;box-shadow:0 10px 30px #0006}
+.pd .vid .play::after{content:"";position:absolute;left:26px;top:20px;border:12px solid transparent;border-left:18px solid var(--g);border-right:0}
+.pd .vid .vcap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(0deg,#000c,#0000);color:#ddd;font-size:13px;text-align:left}
+.pd .vid .vcap b{display:block;color:#fff;font-size:15px}
+.pd iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}
 .pd .small{font-size:14px;color:var(--muted)}
 .pd .x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sh);cursor:pointer;font-size:22px;color:var(--ink);z-index:2}
 .pd .nav2{display:flex;gap:10px;margin-top:auto;padding-top:10px}
@@ -72,14 +89,15 @@ dialog::backdrop{background:#13221d99;backdrop-filter:blur(3px)}
 <main id="main">
 <section class="phead"><img class="heartbg" src="assets/logo-green.png" alt="" aria-hidden="true"><div class="in"><p class="crumbs"><a href="index.html">Home</a> / Medical store</p><h1>Medical store</h1><p class="lede" id="lede">Supplies for home care, recovery and work, on site in Petite Esperance. Call us to order or check stock, and pay in store.</p>
 <form class="sbar" id="sbar" role="search" onsubmit="return false"><span id="sic"></span><input id="q" type="search" placeholder="Search by name, like “knee brace” or “oximeter”" aria-label="Search the medical store" autocomplete="off"><button class="clr" type="button" id="clr" aria-label="Clear search">×</button></form></div></section>
-<div class="tools"><div class="in"><div class="chips" id="chips" role="group" aria-label="Shelves"></div><select class="sort" id="sort" aria-label="Sort products"><option value="ft">Featured</option><option value="az">Name A–Z</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div></div>
+<div class="tools"><div class="in"><button class="step" type="button" id="prevS" aria-label="Previous shelf">←</button><div class="chips" id="chips" role="group" aria-label="Shelves"></div><button class="step" type="button" id="nextS" aria-label="Next shelf">→</button><select class="sort" id="sort" aria-label="Sort products"><option value="ft">Featured</option><option value="az">Name A–Z</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div></div>
 <section class="band" style="padding-top:0"><div class="in">
   <div class="meta"><h2 id="mh">All products</h2><p id="count" aria-live="polite"></p></div>
   <div class="pgrid" id="grid"></div>
+  <div class="shelfnav" id="shelfnav"></div>
   <div class="howto">
     <div class="card"><b>1 · Find it</b><p>Browse by shelf or search. Prices are in Eastern Caribbean dollars.</p></div>
     <div class="card"><b>2 · Call us</b><p>Call +1 (473) 456-4886 to order or check it's in stock. We'll put it aside for you.</p></div>
-    <div class="card"><b>3 · Pick it up</b><p>Collect and pay in store: Mon–Fri 9 AM–6 PM, Sat 9 AM–1 PM.</p></div>
+    <div class="card"><b>3 · Pick it up</b><p>Collect and pay in store: Mon–Fri 9 AM–5 PM, Sat 9 AM–1 PM.</p></div>
   </div>
 </div></section>
 <dialog id="dlg" aria-label="Product details"><div class="pd" id="pd"></div></dialog>
@@ -104,12 +122,18 @@ const render = () => {
   list.sort(by);
   if (w.length) { const nm = p => w.filter(x => norm(p.n).includes(x)).length; list.sort((a, b) => nm(b) - nm(a) || by(a, b)); }
   $("#grid").innerHTML = list.length ? list.map(p => tile(p)).join("") : `<div class="empty"><h3>Nothing matches “${esc(q)}”</h3><p>We may still have it, or something close. Give us a call and ask.</p><a class="btn" href="tel:${C.tel}">${I.phone}Call ${C.phone}</a></div>`;
+  { const i = ORDER.indexOf(shelf), pv = ORDER[(i - 1 + ORDER.length) % ORDER.length], nx = ORDER[(i + 1) % ORDER.length], nm = k => k === "all" ? "All products" : shelfName(k); $("#shelfnav").innerHTML = `<button type="button" data-step="-1"><small>Previous shelf</small>← ${esc(nm(pv))}</button><button type="button" data-step="1" style="text-align:right"><small>Next shelf</small>${esc(nm(nx))} →</button>`; }
   $("#mh").textContent = shelf === "all" ? (q ? "Search results" : "All products") : shelfName(shelf);
   $("#count").textContent = `${list.length} product${list.length === 1 ? "" : "s"}${q ? ` for “${q}”` : ""}`;
   $("#sbar").classList.toggle("has", !!q);
   const u = new URL(location.href); shelf === "all" ? u.searchParams.delete("shelf") : u.searchParams.set("shelf", shelf); q ? u.searchParams.set("q", q) : u.searchParams.delete("q"); u.searchParams.delete("p"); u.searchParams.delete("from"); history.replaceState(null, "", u);
 };
-$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; shelf = b.dataset.s; $$("#chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); b.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); render(); });
+const ORDER = ["all", ...SH.map(s => s.k)];
+const pick = (k, scroll) => { shelf = k; const b = $(`#chips [data-s="${k}"]`); $$("#chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); render(); if (scroll) $(".meta").scrollIntoView({ behavior: "smooth", block: "start" }); };
+const step = (d, scroll) => pick(ORDER[(ORDER.indexOf(shelf) + d + ORDER.length) % ORDER.length], scroll);
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) pick(b.dataset.s); });
+$("#prevS").addEventListener("click", () => step(-1)); $("#nextS").addEventListener("click", () => step(1));
+$("#shelfnav").addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) step(+b.dataset.step, true); });
 let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim(); render(); }, 140); });
 $("#clr").addEventListener("click", () => { $("#q").value = ""; q = ""; render(); $("#q").focus(); });
 $("#sort").addEventListener("change", e => { sort = e.target.value; render(); });
@@ -119,7 +143,8 @@ let cur = -1;
 const open = id => {
   const p = PR.find(x => x.id === id); if (!p) return;
   cur = list.findIndex(x => x.id === id);
-  $("#pd").innerHTML = `<button class="x" type="button" id="dx" aria-label="Close">×</button><div class="im${p.f ? "" : " none"}">${p.f ? `<img src="${esc(p.f)}" alt="${esc(p.n)}">` : `${shIcon(p.s)}<span>Photo coming soon</span>`}</div><div class="bd"><span class="tag">${esc(shelfName(p.s))}</span><h2>${esc(p.n)}</h2><span class="price">${priceOf(p)}</span>${p.o ? `<div class="opts"><b>Options:</b> ${esc(p.o)}</div>` : ""}${(p.d || []).filter(x => !/^Good to know/i.test(x)).map(x => `<p class="desc">${esc(x)}</p>`).join("")}${p.b ? `<ul class="pts">${p.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(p.d || []).filter(x => /^Good to know/i.test(x)).map(x => `<p class="gtk">${esc(x.replace(/^Good to know:\s*/i, ""))}</p>`).join("")}<a class="btn" href="tel:${C.tel}">${I.phone}Call to order</a><p class="small">Call ${C.phone} to order or check stock. Pay when you collect in store.</p>${list.length > 1 && cur > -1 ? `<div class="nav2"><button type="button" id="dp">← Previous</button><button type="button" id="dn">Next →</button></div>` : ""}</div>`;
+  $("#pd").innerHTML = `<button class="x" type="button" id="dx" aria-label="Close">×</button><div class="im${p.f ? "" : " none"}">${p.f ? `<img src="${esc(p.f)}" alt="${esc(p.n)}">` : `${shIcon(p.s)}<span>Photo coming soon</span>`}</div><div class="bd"><span class="tag">${esc(shelfName(p.s))}</span><h2>${esc(p.n)}</h2><span class="price">${priceOf(p)}</span>${p.o ? `<div class="opts"><b>Options:</b> ${esc(p.o)}</div>` : ""}${(p.d || []).filter(x => !/^Good to know/i.test(x)).map(x => `<p class="desc">${esc(x)}</p>`).join("")}${p.b ? `<ul class="pts">${p.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${p.u ? `<div class="how"><h4>How to use it</h4><ol>${p.u.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : ""}${p.v ? `<button class="vid" type="button" data-vid="${esc(p.v.id)}" aria-label="Play video: ${esc(p.v.t)}"><img src="https://i.ytimg.com/vi/${esc(p.v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="vcap"><b>Watch: ${esc(p.v.t)}</b>${esc(p.v.by)}</span></button>` : ""}${p.l ? `<p class="small"><a href="${esc(p.l.u)}" target="_blank" rel="noopener">${esc(p.l.t)} ↗</a></p>` : ""}${(p.d || []).filter(x => /^Good to know/i.test(x)).map(x => `<p class="gtk">${esc(x.replace(/^Good to know:\s*/i, ""))}</p>`).join("")}<a class="btn" href="tel:${C.tel}">${I.phone}Call to order</a><p class="small">Call ${C.phone} to order or check stock. Pay when you collect in store.</p>${list.length > 1 && cur > -1 ? `<div class="nav2"><button type="button" id="dp">← Previous</button><button type="button" id="dn">Next →</button></div>` : ""}</div>`;
+  const vb = $("#pd .vid"); if (vb) vb.onclick = () => { vb.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vb.dataset.vid}?autoplay=1&rel=0" title="How-to video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; };
   if (!$("#dlg").open) $("#dlg").showModal();
   $("#dx").onclick = () => $("#dlg").close();
   if ($("#dp")) { $("#dp").onclick = () => open(list[(cur - 1 + list.length) % list.length].id); $("#dn").onclick = () => open(list[(cur + 1) % list.length].id); }
@@ -127,7 +152,7 @@ const open = id => {
 };
 $("#grid").addEventListener("click", e => { const b = e.target.closest("[data-pid]"); if (b) open(b.dataset.pid); });
 $("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
-$("#dlg").addEventListener("close", () => { const u = new URL(location.href); u.searchParams.delete("p"); history.replaceState(null, "", u); });
+$("#dlg").addEventListener("close", () => { $("#pd").innerHTML = ""; const u = new URL(location.href); u.searchParams.delete("p"); history.replaceState(null, "", u); });
 $("#dlg").addEventListener("keydown", e => { if (e.key === "ArrowRight" && $("#dn")) $("#dn").click(); if (e.key === "ArrowLeft" && $("#dp")) $("#dp").click(); });
 
 render();

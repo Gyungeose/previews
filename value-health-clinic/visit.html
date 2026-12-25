@@ -22,12 +22,13 @@
 <style>
 .list{display:grid;gap:16px}
 .srow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 22px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
-.srow .ic{grid-row:span 2;width:64px;height:64px;border-radius:16px;background:var(--mint);display:grid;place-items:center;color:var(--g)}
+.srow .ic{grid-row:span 2;width:64px;height:64px;display:grid;place-items:center}
+.srow .ic img{width:64px;height:64px}
 .srow .ic svg{width:32px;height:32px}
 .srow p{color:var(--muted);grid-column:2}
 .srow .price{grid-column:3;grid-row:1/span 2;font-size:24px}
 .srow .ask{font-size:16px;color:var(--muted);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:-40px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:-30px;position:relative;z-index:2}
 .stat{background:#fff;border-radius:var(--r);padding:24px 26px;box-shadow:0 2px 4px #13221d0f,0 24px 44px -26px #13221d55;border:1px solid var(--line)}
 .stat b{display:block;font:800 clamp(30px,3.4vw,42px)/1 var(--f);color:var(--g);letter-spacing:-.03em;margin-bottom:8px}
 .stat span{color:var(--muted);font-size:15.5px}
@@ -58,7 +59,8 @@
 <div id="hdr"></div>
 <main id="main">
 <section class="phead"><img class="heartbg" src="assets/logo-green.png" alt="" aria-hidden="true"><div class="in"><p class="crumbs"><a href="index.html">Home</a> / Visit us</p><h1>Visit us</h1><p class="lede">Find us on Eastern Main Road in Petite Esperance, St. David. No appointment needed.</p></div></section>
-<section class="band"><div class="in vgrid">
+<section style="padding-top:clamp(40px,6vw,70px)"><div class="in"><div class="band-img" style="min-height:300px" data-rv><img src="assets/img/westerhall.jpg" alt="Aerial view of Westerhall, St. David's, Grenada" loading="lazy"><div class="cap"><span class="eyebrow" style="color:#bfe3d1">St. David</span><h2 style="margin-top:10px;font-size:clamp(26px,3vw,40px)">Your clinic in the parish</h2></div></div></div></section>
+<section class="band" style="padding-top:40px"><div class="in vgrid">
   <div class="card" data-rv><h2 style="font-size:28px">Opening hours</h2><div class="live"><span class="dot" id="ldot"></span><span id="ltext">…</span></div><table class="hours" id="hours"></table><p style="color:var(--muted);margin-top:18px;font-size:15.5px">Dr. Francis sees patients on weekday afternoons and Saturday mornings. On weekdays the medical store opens earlier, from 9 AM, so you can pick up supplies before clinic hours. Public holiday hours may differ, so call ahead if you're unsure.</p></div>
   <div style="display:grid;gap:22px">
     <div class="card rows" data-rv data-d="100"><h2 style="font-size:28px">Find us</h2><div class="row" id="arow"></div><div class="row" id="crow"></div><div class="btns"><a class="btn" id="mapBtn" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn ghost" href="tel:+14734564886">Call us</a></div></div>

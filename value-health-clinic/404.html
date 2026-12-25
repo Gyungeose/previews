@@ -28,12 +28,13 @@ var pp=p.match(/\/product-page\/([^/?#]+)/);if(pp){location.replace("/store.html
 <style>
 .list{display:grid;gap:16px}
 .srow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 22px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
-.srow .ic{grid-row:span 2;width:64px;height:64px;border-radius:16px;background:var(--mint);display:grid;place-items:center;color:var(--g)}
+.srow .ic{grid-row:span 2;width:64px;height:64px;display:grid;place-items:center}
+.srow .ic img{width:64px;height:64px}
 .srow .ic svg{width:32px;height:32px}
 .srow p{color:var(--muted);grid-column:2}
 .srow .price{grid-column:3;grid-row:1/span 2;font-size:24px}
 .srow .ask{font-size:16px;color:var(--muted);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:-40px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:-30px;position:relative;z-index:2}
 .stat{background:#fff;border-radius:var(--r);padding:24px 26px;box-shadow:0 2px 4px #13221d0f,0 24px 44px -26px #13221d55;border:1px solid var(--line)}
 .stat b{display:block;font:800 clamp(30px,3.4vw,42px)/1 var(--f);color:var(--g);letter-spacing:-.03em;margin-bottom:8px}
 .stat span{color:var(--muted);font-size:15.5px}

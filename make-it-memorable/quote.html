@@ -4,134 +4,127 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kindly Reply · Make It Memorable</title>
+<title>Get a quote · Make It Memorable</title>
 <meta name="description" content="Request a quote in three quick steps. Your request opens in WhatsApp, ready to send.">
-<meta name="theme-color" content="#f3e4df">
+<meta name="theme-color" content="#151214">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Make It Memorable">
-<meta property="og:title" content="Kindly Reply · Make It Memorable">
+<meta property="og:title" content="Get a quote · Make It Memorable">
 <meta property="og:description" content="Request a quote in three quick steps. Your request opens in WhatsApp, ready to send.">
-<meta property="og:image" content="https://preview.mauricefrancis.com/make-it-memorable/assets/og.jpg">
+<meta property="og:image" content="https://headless-ylsulvprilf-fmauricemd-140a.wix-site-host.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1798159343">
 <style>
-.qwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,4vw,60px);align-items:start}
-.rsvp{padding:clamp(40px,5vw,64px) clamp(26px,5vw,60px);transform:rotate(-.6deg)}
-.steps-h{display:flex;justify-content:center;gap:26px;margin-bottom:26px;flex-wrap:wrap}
-.steps-h span{font:500 11px var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--mute);transition:color .3s}
-.steps-h span b{font:400 20px var(--title);color:var(--line);margin-right:6px;letter-spacing:0;transition:color .3s}
-.steps-h span.on{color:var(--ink)}.steps-h span.on b{color:var(--gold2)}
-fieldset{border:0;padding:0;margin:0;display:none;grid-template-columns:1fr 1fr;gap:26px 30px}
-fieldset.on{display:grid;animation:swap .6s var(--ease)}
-@keyframes swap{from{opacity:0;transform:translateY(12px)}}
-legend{grid-column:1/-1;font:400 clamp(40px,5vw,54px)/1.05 var(--script);text-align:center;margin-bottom:22px;width:100%}
+.qwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps-h{display:flex;gap:8px;margin-bottom:28px}
+.steps-h span{flex:1;display:grid;gap:8px;font-size:13px;font-weight:600;color:var(--soft);transition:color .4s}
+.steps-h span::before{content:"";height:3px;border-radius:3px;background:var(--line);background-image:linear-gradient(var(--ink),var(--ink));background-size:0 100%;background-repeat:no-repeat;transition:background-size .6s var(--ease)}
+.steps-h span.on{color:var(--ink)}.steps-h span.on::before{background-size:100% 100%}
+form{padding:clamp(22px,3.4vw,40px);position:relative}
+fieldset{border:0;margin:0;padding:0;display:none;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+fieldset.on{display:grid;animation:vtin .5s var(--ease)}
+legend{font:400 30px "Bodoni Moda",serif;margin-bottom:22px;padding:0;grid-column:1/-1}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
 .full{grid-column:1/-1}
-fieldset label:not(.box){display:block;font:500 10.5px var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
-fieldset input:not([type=radio]),fieldset textarea{display:block;width:100%;margin-top:6px;background:none;border:0;border-bottom:1px solid #c9a45c;font:400 22px var(--title);color:var(--ink);padding:6px 2px;outline:none;border-radius:0;letter-spacing:.01em}
-fieldset textarea{min-height:110px;resize:vertical;font:300 16px/1.6 var(--body);border:1px solid #c9a45c88;padding:12px;margin-top:10px;background:#fffdfb}
-fieldset input:focus,fieldset textarea:focus{border-color:var(--gold2);box-shadow:0 1px 0 var(--gold2)}
-.types{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}
-.box{display:flex;align-items:center;gap:14px;padding:10px 0;cursor:pointer;font:400 20px var(--title)}
-.box input{position:absolute;opacity:0;pointer-events:none}
-.box i{flex:none;width:22px;height:22px;border:1px solid var(--gold2);position:relative;transition:background .3s}
-.box i::after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.box input:checked+i{background:var(--gold2)}.box input:checked+i::after{transform:rotate(45deg) scale(1)}
-.box input:focus-visible+i{outline:2px solid var(--gold2);outline-offset:3px}
-.picked{border:1px dashed var(--line);padding:16px 18px}
-.picked b{font:500 10.5px var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
-.picked ul{list-style:none;padding:0;margin:8px 0 0}
-.picked li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;font:400 18px var(--title)}
-.picked li button{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer}
-.err{color:#a33a4f;font-size:14px;min-height:22px;margin:18px 0 0;text-align:center}
-.acts{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
-.side{display:grid;gap:30px;position:sticky;top:100px}
-.sum{padding:34px 30px;transform:rotate(1.4deg);background:#fffdf9}
-.sum h3{font:400 36px/1 var(--script);margin:6px 0 14px}
-.sum dl{margin:0}
-.sum dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
-.sum dt{font:500 10px var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--soft);padding-top:6px}
-.sum dd{margin:0;font:400 19px var(--title);text-align:right}
-.sum dd.empty{color:var(--mute);font:italic 300 14px var(--body)}
-.talk{padding:30px;transform:rotate(-1deg);display:grid;gap:6px}
-.talk a{font:400 20px var(--title);text-decoration:none}
-.talk a:hover{color:var(--gold2)}
-.done{text-align:center;padding:10px 0}
-.done .seal{width:120px;height:120px;margin:0 auto 26px;animation:drop .9s cubic-bezier(.3,1.5,.5,1) backwards}
-@keyframes drop{from{opacity:0;transform:translateY(-80px) scale(1.6) rotate(-30deg)}}
-.done h2{font:400 clamp(50px,7vw,72px)/1 var(--script);margin-bottom:10px}
-.done p{max-width:40ch;margin:0 auto 26px;color:var(--soft)}
-@media(max-width:860px){.qwrap{grid-template-columns:minmax(0,1fr)}.side{position:static}fieldset,.types{grid-template-columns:minmax(0,1fr)}.steps-h{gap:4px 14px}.steps-h span{letter-spacing:.16em;font-size:10px}}
+input,select,textarea{font:16px "Manrope",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .3s,box-shadow .3s,background .3s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px #b08a4a22}
+textarea{min-height:110px;resize:vertical}
+.types{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.types label{display:block;cursor:pointer}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types span{display:flex;align-items:center;min-height:64px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font:500 14.5px/1.3 "Manrope",sans-serif;transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.types label:hover span{transform:translateY(-2px);border-color:#d5c9c5}
+.types input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.types input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.picked{border:1px dashed #d8cdc9;border-radius:16px;padding:16px}
+.picked ul{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.picked li{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-size:14px;font-weight:500;animation:vtin .35s var(--ease)}
+.picked li button{width:28px;height:28px;border-radius:50%;border:0;background:none;color:var(--soft);cursor:pointer;font-size:15px}
+.acts{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.err{grid-column:1/-1;color:#b3261e;font-size:14px;min-height:1.2em;margin:0}
+.side{position:sticky;top:100px;display:grid;gap:16px}
+.sum{padding:26px;display:grid;gap:12px}
+.sum dl{margin:0;display:grid;gap:10px}
+.sum dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.sum dd{margin:2px 0 0;font:400 19px "Bodoni Moda",serif;transition:color .3s}
+.sum dd.empty{color:#c4b8b4;font-style:italic}
+.contact{background:var(--black);color:#f6eef0;border-color:var(--black);padding:26px;display:grid;gap:12px;font-size:15px}
+.contact a{color:#e9d7ad;text-decoration:none}
+.done{text-align:center;padding:20px 0;display:grid;gap:14px;justify-items:center;animation:vtin .6s var(--ease)}
+.done svg{width:150px;height:150px}
+@media(max-width:900px){.qwrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){fieldset{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-page="quote">
 <div id="hdr"></div>
 <main>
-<section class="phead"><div class="paper ruled pcard" data-rv>
-  <span class="k">Request a quote</span>
-  <h1>Kindly Reply</h1>
-  <span data-orn></span>
+<section class="phead"><div class="hx" aria-hidden="true"></div><div class="in">
+  <span class="eyebrow">Request a quote</span>
+  <h1 data-rise>Tell us <em>about the day</em></h1>
   <p class="lede">Three quick steps. Your request opens in WhatsApp, ready to send, and we'll reply with availability and a tailored quote.</p>
 </div></section>
 
-<section class="band" style="padding-top:50px"><div class="in qwrap">
-  <form class="paper ruled rsvp" id="qf" novalidate>
-    <div class="steps-h" id="sh"><span class="on"><b>I</b>The occasion</span><span><b>II</b>The look</span><span><b>III</b>About you</span></div>
-    <fieldset class="on" data-s="0"><legend>What are we celebrating?</legend>
-      <div class="types" id="types"></div>
-      <label>Event date<input id="q-date" type="date" required></label>
-      <label>Guests<input id="q-guests" type="number" min="1" inputmode="numeric" placeholder="About how many?"></label>
-    </fieldset>
-    <fieldset data-s="1"><legend>Where, and how should it look?</legend>
-      <label class="full">Venue or area<input id="q-venue" placeholder="Grenville, Grand Anse, a private home"></label>
-      <div class="picked full" id="picked"></div>
-      <label class="full">Theme, colours, ideas<textarea id="q-msg" placeholder="Colours, inspiration, setup times, anything you're picturing"></textarea></label>
-    </fieldset>
-    <fieldset data-s="2"><legend>How do we reach you?</legend>
-      <label>Your name<input id="q-name" autocomplete="name" required></label>
-      <label>Phone or WhatsApp<input id="q-phone" type="tel" autocomplete="tel" required></label>
-      <label class="full">Email, if you like<input id="q-email" type="email" autocomplete="email"></label>
-    </fieldset>
-    <p class="err" id="qerr" role="alert"></p>
-    <div class="acts"><button class="b" type="button" id="back" style="visibility:hidden">Back</button><button class="b s" type="submit" id="nextBtn">Next</button></div>
-  </form>
+<section class="band" style="padding-top:20px"><div class="in qwrap">
+  <div>
+    <div class="steps-h" id="sh"><span class="on">1 · The occasion</span><span>2 · The look</span><span>3 · About you</span></div>
+    <form class="card" id="qf" novalidate>
+      <fieldset class="on" data-s="0"><legend>What are we celebrating?</legend>
+        <div class="types" id="types"></div>
+        <label>Event date<input id="q-date" type="date" required></label>
+        <label>Guests<input id="q-guests" type="number" min="1" inputmode="numeric" placeholder="About how many?"></label>
+      </fieldset>
+      <fieldset data-s="1"><legend>Where, and what should it look like?</legend>
+        <label class="full">Venue or area<input id="q-venue" placeholder="e.g. Grenville, Grand Anse, a private home"></label>
+        <div class="picked full" id="picked"></div>
+        <label class="full">Theme, colours, ideas<textarea id="q-msg" placeholder="Colours, inspiration, setup times, anything you're picturing"></textarea></label>
+      </fieldset>
+      <fieldset data-s="2"><legend>How do we reach you?</legend>
+        <label>Your name<input id="q-name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input id="q-phone" type="tel" autocomplete="tel" required></label>
+        <label class="full">Email (optional)<input id="q-email" type="email" autocomplete="email"></label>
+      </fieldset>
+      <p class="err" id="qerr" role="alert"></p>
+      <div class="acts"><button class="btn" type="button" id="back" style="visibility:hidden">← Back</button><button class="btn solid" type="submit" id="nextBtn">Next <span class="ar">→</span></button></div>
+    </form>
+  </div>
   <aside class="side">
-    <div class="paper sum" aria-live="polite"><span class="k">Your request</span><h3>So far</h3><dl id="sum"></dl></div>
-    <div class="paper talk" id="contact"></div>
+    <div class="card sum" aria-live="polite"><span class="eyebrow">Your request</span><dl id="sum"></dl></div>
+    <div class="card contact" id="contact"></div>
   </aside>
 </div></section>
 </main>
 <div id="ftr"></div>
 <script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=1798159343"></script>
 <script>
 {
 const { $, $$, esc } = MIM, D = MIM_DATA, C = D.contact;
 const types = [...D.services.map(s => s.t), "Something else"];
-$("#types").innerHTML = types.map((t, i) => `<label class="box"><input type="radio" name="type" value="${esc(t)}"${i === 0 ? " checked" : ""}><i></i>${esc(t)}</label>`).join("");
+$("#types").innerHTML = types.map((t, i) => `<label><input type="radio" name="type" value="${esc(t)}"${i === 0 ? " checked" : ""}><span>${esc(t)}</span></label>`).join("");
 const get = k => { try { const v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch { return null; } };
 const ev = get("mim-event"); if (ev) { const r = $(`#types input[value="${CSS.escape(ev)}"]`); if (r) r.checked = true; }
 const gs = get("mim-guests"), pkg = get("mim-pkg"), inspo = get("mim-inspo");
 if (gs) $("#q-guests").value = gs;
 if (pkg || inspo) $("#q-msg").value = [pkg && `Interested in the ${pkg} package.`, inspo && `Something like your "${inspo}" setup.`].filter(Boolean).join(" ");
-$("#contact").innerHTML = `<span class="k">Prefer to talk?</span><a href="tel:${C.tel}">Call ${C.phone}</a><a href="${C.wa}">WhatsApp us</a><a href="mailto:${C.email}" style="overflow-wrap:anywhere;font-size:17px">${C.email}</a><span class="note" style="font-style:normal">${C.place}</span>`;
+$("#contact").innerHTML = `<span class="eyebrow" style="color:var(--gold2)">Prefer to talk?</span><a href="tel:${C.tel}">Call ${C.phone}</a><a href="${C.wa}">WhatsApp ${C.phone}</a><a href="mailto:${C.email}" style="overflow-wrap:anywhere">${C.email}</a><span style="color:#a8999f">${C.place}</span>`;
 
-const picked = () => { const b = MIM.basket(); $("#picked").innerHTML = `<b>From your list</b>` + (b.items.length || b.look ? `<ul>${b.items.map(x => `<li>${esc(x.title)}<button type="button" data-rm="${esc(x.id)}" aria-label="Remove ${esc(x.title)}">×</button></li>`).join("")}${b.look ? `<li>Table: ${esc(b.look.name)}<button type="button" data-rm="look" aria-label="Remove table look">×</button></li>` : ""}</ul>` : `<p class="note" style="margin:6px 0 0">Nothing yet. Add pieces from <a href="rentals.html">the registry</a> or style a table on the <a href="index.html#styler">home page</a>, or just describe it below.</p>`); sum(); };
+const picked = () => { const b = MIM.basket(); $("#picked").innerHTML = `<b style="font-size:14px">Picked on the site</b>` + (b.items.length || b.look ? `<ul>${b.items.map(x => `<li>${esc(x.title)}<button type="button" data-rm="${esc(x.id)}" aria-label="Remove ${esc(x.title)}">×</button></li>`).join("")}${b.look ? `<li>Table: ${esc(b.look.name)}<button type="button" data-rm="look" aria-label="Remove table look">×</button></li>` : ""}</ul>` : `<p class="note" style="margin-top:6px">Nothing yet. Add <a href="rentals.html">rentals</a> or style a table on the <a href="index.html#styler">home page</a>, or just describe it below.</p>`); sum(); };
 $("#picked").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; if (b.dataset.rm === "look") return MIM.removeLook(); const it = MIM.basket().items.find(x => x.id === b.dataset.rm); if (it) MIM.toggle(it); });
 MIM.onChange(picked);
 
 const val = () => ({ type: $("#types input:checked")?.value, date: $("#q-date").value, guests: $("#q-guests").value, venue: $("#q-venue").value.trim(), msg: $("#q-msg").value.trim(), name: $("#q-name").value.trim(), phone: $("#q-phone").value.trim(), email: $("#q-email").value.trim() });
 const nice = d => d ? new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : "";
-const sum = () => { const v = val(), b = MIM.basket(), n = b.items.length + (b.look ? 1 : 0); const row = (k, x) => `<div><dt>${k}</dt><dd class="${x ? "" : "empty"}">${x ? esc(x) : "not yet"}</dd></div>`; $("#sum").innerHTML = row("Occasion", v.type) + row("Date", nice(v.date)) + row("Guests", v.guests) + row("Venue", v.venue) + row("From your list", n ? `${n} item${n > 1 ? "s" : ""}` : ""); };
+const sum = () => { const v = val(), b = MIM.basket(), n = b.items.length + (b.look ? 1 : 0); const row = (k, x) => `<div><dt>${k}</dt><dd class="${x ? "" : "empty"}">${x ? esc(x) : "Not yet"}</dd></div>`; $("#sum").innerHTML = row("Occasion", v.type) + row("Date", nice(v.date)) + row("Guests", v.guests) + row("Venue", v.venue) + row("Picked", n ? `${n} item${n > 1 ? "s" : ""}` : ""); };
 $("#qf").addEventListener("input", sum);
 picked();
 
 let s = 0; const N = 3;
-const go = i => { s = i; $$("fieldset").forEach((f, k) => f.classList.toggle("on", k === s)); $$("#sh span").forEach((x, k) => x.classList.toggle("on", k <= s)); $("#back").style.visibility = s ? "visible" : "hidden"; $("#nextBtn").textContent = s === N - 1 ? "Send on WhatsApp" : "Next"; $("#qerr").textContent = ""; $("fieldset.on input:not([type=radio])")?.focus({ preventScroll: true }); };
+const go = i => { s = i; $$("fieldset").forEach((f, k) => f.classList.toggle("on", k === s)); $$("#sh span").forEach((x, k) => x.classList.toggle("on", k <= s)); $("#back").style.visibility = s ? "visible" : "hidden"; $("#nextBtn").innerHTML = s === N - 1 ? `Send on WhatsApp <span class="ar">→</span>` : `Next <span class="ar">→</span>`; $("#qerr").textContent = ""; $("fieldset.on input:not([type=radio])")?.focus({ preventScroll: true }); };
 $("#back").addEventListener("click", () => go(s - 1));
 $("#qf").addEventListener("submit", e => {
   e.preventDefault(); const v = val();
@@ -145,8 +138,8 @@ $("#qf").addEventListener("submit", e => {
   if (b.items.length) lines.push(`Rentals: ${b.items.map(x => x.title).join(", ")}`); if (b.look) lines.push(`Table look: ${b.look.name}`); if (v.msg) lines.push(`Notes: ${v.msg}`);
   const text = `Hi Make It Memorable! I'd like a quote.\n\n${lines.join("\n")}\n\n${v.name}, ${v.phone}${v.email ? ", " + v.email : ""}`;
   const url = `${C.wa}?text=${encodeURIComponent(text)}`;
-  $("#qf").innerHTML = `<div class="done"><span class="seal" aria-hidden="true"></span><span class="k">Sealed and ready</span><h2>Thank you, ${esc(v.name.split(" ")[0])}</h2><p>Your request is written. Tap below to open it in WhatsApp, then press send. Or call us on ${esc(C.phone)}.</p><a class="b s" href="${esc(url)}" target="_blank" rel="noopener">Send on WhatsApp</a></div>`;
-  $("#qf").scrollIntoView({ behavior: "smooth", block: "center" });
+  MIM.setSeed(5); let fl = ""; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; fl += `<g class="bloom" style="animation-delay:${(.6 + i * .07).toFixed(2)}s"><use href="#rose" style="color:${MIM.FLOWERS[i % 4]}" transform="translate(${(Math.cos(a) * 50).toFixed(0)} ${(Math.sin(a) * 50).toFixed(0)}) scale(.55)"/></g>`; }
+  $("#qf").innerHTML = `<div class="done"><svg viewBox="-80 -80 160 160" aria-hidden="true"><polygon class="draw" pathLength="1" points="${MIM.hexPts(70, 30)}" fill="none" stroke="url(#goldg)" stroke-width="2.5"/>${fl}</svg><h2 style="font-size:40px">Thank you, ${esc(v.name.split(" ")[0])}</h2><p class="lede">Your request is ready. Tap below to open it in WhatsApp, then press send. Or call us on ${esc(C.phone)}.</p><a class="btn solid" href="${esc(url)}" target="_blank" rel="noopener">Send on WhatsApp <span class="ar">→</span></a></div>`;
 });
 MIM.watch();
 }

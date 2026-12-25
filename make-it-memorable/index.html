@@ -6,175 +6,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make It Memorable · Event styling &amp; rentals in Grenada</title>
 <meta name="description" content="Event styling, décor packages and rentals in Grenada. Weddings, showers, birthdays and galas, designed, delivered and set up by Make It Memorable.">
-<meta name="theme-color" content="#f3e4df">
+<meta name="theme-color" content="#151214">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Make It Memorable">
 <meta property="og:title" content="Make It Memorable · Event styling &amp; rentals in Grenada">
 <meta property="og:description" content="Event styling, décor packages and rentals in Grenada. Weddings, showers, birthdays and galas, designed, delivered and set up by Make It Memorable.">
-<meta property="og:image" content="https://preview.mauricefrancis.com/make-it-memorable/assets/og.jpg">
+<meta property="og:image" content="https://headless-ylsulvprilf-fmauricemd-140a.wix-site-host.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1798159343">
 <style>
-.hero{position:relative;min-height:calc(100svh - 78px);display:grid;place-items:center;padding:60px 0 90px;overflow:hidden}
-.hero .corner-bot{position:absolute;width:min(340px,38vw);opacity:.7;pointer-events:none}
-.stack{position:relative;width:min(580px,88vw)}
-.envelope{position:absolute;left:-9%;right:-9%;bottom:-38px;height:70%;background:#efd9d0;transform:rotate(-4deg);box-shadow:0 30px 50px -34px #6b3f3677}
-.envelope::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:62%;background:#e9cfc5;clip-path:polygon(0 100%,50% 0,100% 100%)}
-.envelope::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#0000 49.6%,#d9bdb2 50%,#0000 50.4%),linear-gradient(25deg,#0000 49.6%,#d9bdb2 50%,#0000 50.4%)}
-.invite{position:relative;padding:96px clamp(26px,6vw,60px) 50px;text-align:center;transform:rotate(-1.2deg);overflow:hidden}
-.invite .seal{position:absolute;top:22px;left:50%;width:104px;height:104px;margin-left:-52px;cursor:pointer;border:0;padding:0;transition:transform .6s var(--ease);z-index:2}
-.stack>.seal{position:absolute;top:-52px;left:50%;width:108px;height:108px;margin-left:-54px;z-index:3;border:0;padding:0;cursor:pointer;transition:transform .7s var(--ease)}
-.stack>.seal:hover{transform:rotate(-8deg) scale(1.04)}
-.stack>.seal.pressed{animation:stamp .7s var(--ease)}
-@keyframes stamp{30%{transform:scale(.88) rotate(10deg)}70%{transform:scale(1.08) rotate(-6deg)}}
-.invite{padding-top:78px}
-.invite h1{font:400 clamp(58px,9vw,100px)/.98 var(--script);margin:14px 0 6px;color:#3a2a2a}
-.invite .sub{font:400 clamp(19px,2.2vw,25px)/1.2 var(--title);letter-spacing:.06em}
-.invite p{max-width:38ch;margin:0 auto 28px;color:var(--soft)}
-.invite .where{display:block;margin-top:26px;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
-.invite::selection{background:#f2c9cf}
-.sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#0000 30%,#f3dc9c66 45%,#fff8 50%,#f3dc9c55 55%,#0000 70%);transform:translateX(-120%);z-index:1}
-.sheen.go{animation:sheen 1.6s var(--ease)}
-@keyframes sheen{to{transform:translateX(120%)}}
-.hint{position:absolute;left:50%;bottom:-74px;transform:translateX(-50%);font:400 24px var(--script);color:var(--gold2);white-space:nowrap}
-.hint::before{content:"";display:inline-block;width:26px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px}
-
-.details{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);padding:clamp(40px,6vw,80px);transform:rotate(.5deg)}
-.details h2 em{font:400 1.25em/1 var(--script);color:var(--gold2)}
-.drow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px dashed var(--line);text-decoration:none}
-.drow:first-child{border-top:1px dashed var(--line)}
-.drow .k{font-size:10.5px}
-.drow h3{transition:color .3s}
-.drow p{margin:6px 0 0;font-size:15px;color:var(--soft)}
-.drow .go{font:400 22px var(--title);color:var(--gold2);transition:transform .5s var(--ease)}
-.drow:hover h3{color:var(--gold2)}.drow:hover .go{transform:translateX(6px)}
-
-.program{width:min(720px,92vw);margin:0 auto;padding:clamp(44px,6vw,70px) clamp(24px,6vw,70px);transform:rotate(-.6deg);text-align:center}
-.program ol{list-style:none;padding:0;margin:34px 0 0;text-align:left;counter-reset:s}
-.program li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px 14px;padding:18px 0}
-.program .num{font:400 30px/1 var(--title);color:var(--gold2);grid-row:span 2;padding-top:2px}
-.program .row{display:flex;align-items:baseline;gap:12px}
-.program .row h3{font-size:24px;white-space:nowrap}
-.program .row i{flex:1;border-bottom:1.5px dotted #c9a45c99;transform:translateY(-5px)}
-.program .row span{font:500 10.5px var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.program li p{margin:0;font-size:15px;color:var(--soft)}
-
-.styler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);align-items:center}
-.table{aspect-ratio:1;max-width:540px;width:100%;justify-self:center;filter:drop-shadow(0 30px 40px #6b3f3640)}
+.svc-list{margin-top:56px;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.1fr) 56px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.svc-row .num{font:400 15px "Bodoni Moda",serif;color:var(--gold)}
+.svc-row h3{font-size:clamp(28px,3.2vw,44px);transition:transform .5s var(--ease),color .3s}
+.svc-row p{color:var(--soft)}
+.svc-row .go{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .4s var(--ease),border-color .4s,transform .5s var(--ease)}
+.svc-row:hover h3{transform:translateX(14px);color:var(--gold)}
+.svc-row:hover .go{background:var(--ink);border-color:var(--ink);color:#fff;transform:rotate(-45deg)}
+.peek{position:fixed;z-index:20;width:240px;height:180px;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .35s,transform .5s var(--ease);box-shadow:0 30px 60px -30px #0006}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.peek svg{width:100%;height:100%}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:64px;position:relative}
+.steps::before,.steps .bar{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
+.steps .bar{background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 2s var(--ease)}
+.steps.on .bar{transform:none}
+.step{position:relative;display:grid;gap:10px}
+.step .hx{width:56px;height:56px;display:grid;place-items:center;background:var(--bg);position:relative}
+.step .hx svg{position:absolute;inset:0}
+.step .hx b{position:relative;font:400 20px "Bodoni Moda",serif}
+.step p{color:var(--soft);font-size:15px}
+.styler{background:var(--bg2)}
+.table{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center}
 .table svg{width:100%;height:100%;transition:transform 1.4s var(--ease)}
-.bloom{animation:bl .7s var(--ease) backwards}
-@keyframes bl{from{opacity:0;transform:scale(.3)}}
-.escort{padding:clamp(34px,4vw,50px);transform:rotate(1deg)}
-.escort h2{margin:12px 0 10px}
-.opt{margin-top:22px}
-.opt h4{display:flex;justify-content:space-between;align-items:baseline;font:500 11px var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
-.opt h4 small{font:400 22px var(--script);letter-spacing:0;text-transform:none;color:var(--gold2)}
-.sw{display:flex;flex-wrap:wrap;gap:10px}
-.sw button{width:38px;height:38px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.opt{margin-top:26px}
+.opt h4{margin:0 0 12px;font:600 13px "Manrope",sans-serif;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.opt h4 small{font:italic 400 16px "Bodoni Moda",serif;letter-spacing:0;text-transform:none;color:var(--gold)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
 .sw button:hover{transform:translateY(-3px)}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--gold2);transform:scale(1.08)}
-.escort .btns{margin-top:30px}
-
-.album-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.album{display:flex;gap:34px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 6px 50px;margin-top:10px;scrollbar-width:none;cursor:grab}
-.album::-webkit-scrollbar{display:none}
-.album.drag{cursor:grabbing;scroll-snap-type:none}
-.album .print{flex:0 0 min(300px,72vw);scroll-snap-align:center;text-decoration:none;transition:transform .6s var(--ease)}
-.album .print:hover{transform:rotate(0) translateY(-6px)!important}
-.album .ph{aspect-ratio:4/5}
-.arrows{display:flex;gap:10px}
-@media(max-width:520px){.invite .k{letter-spacing:.22em;font-size:10.5px}}
-@media(max-width:860px){.details,.styler{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:minmax(0,1fr) auto}.drow .k{grid-column:1/-1}.hero .corner-bot{width:46vw;opacity:.45}.program .row span{display:none}}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);transform:scale(1.08)}
+.look{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
+.car-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,78vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:44px;padding:6px 2px 20px;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track .card{scroll-snap-align:start;text-decoration:none;user-select:none}
+.track .ph{height:280px;overflow:hidden}
+.track .ph svg{width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.track .card:hover .ph svg{transform:scale(1.06)}
+.track .b{padding:18px 20px 22px;display:flex;justify-content:space-between;gap:12px;align-items:end}
+.track .m{font-size:14px;color:var(--soft)}
+.pal{display:flex}
+.pal i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;margin-left:-5px}
+.prog{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:20%;background:var(--ink);transition:transform .2s linear}
+@media(max-width:900px){.svc-row{grid-template-columns:44px minmax(0,1fr) 52px}.svc-row p{grid-column:2/3}.svc-row .go{grid-row:1/3;grid-column:3}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .bar{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-page="home">
 <div id="hdr"></div>
 <main>
 <section class="hero">
-  <div class="corner-bot" style="left:-30px;top:10px;transform:rotate(-14deg)" data-bot="sprig"></div>
-  <div class="corner-bot" style="right:-40px;top:30px;transform:scaleX(-1) rotate(-20deg)" data-bot="berry"></div>
-  <div class="corner-bot" style="left:4vw;bottom:-60px;transform:rotate(160deg);width:min(240px,30vw)" data-bot="fern"></div>
-  <div class="corner-bot" style="right:3vw;bottom:-40px;transform:rotate(-170deg);width:min(260px,30vw)" data-bot="bloom" data-rose></div>
-  <div class="stack">
-    <div class="envelope" aria-hidden="true"></div>
-    <button class="seal" id="seal" type="button" aria-label="Break the seal"></button>
-    <div class="paper ruled invite" id="invite">
-      <span class="sheen" id="sheen"></span>
-      <span class="k">You are cordially invited to</span>
-      <h1>Make it Memorable</h1>
-      <div class="sub">Event styling · Décor · Rentals</div>
-      <span data-orn></span>
-      <p>Weddings, showers, birthdays and galas across Grenada, designed by us, set up before you arrive and cleared away after you leave.</p>
-      <div class="btns" style="justify-content:center"><a class="b s" href="quote.html">Request a quote</a><a class="b" href="rentals.html">Browse rentals</a></div>
-      <span class="where">Hope, St. Andrew's · Grenada</span>
+  <canvas class="drift" aria-hidden="true"></canvas>
+  <div class="in band" style="padding-bottom:70px">
+    <div class="copy">
+      <span class="eyebrow">Event styling · Décor · Rentals · Grenada</span>
+      <h1 data-rise>Let us design your day and make it <em class="foil">memorable</em></h1>
+      <p class="lede">Weddings, showers, birthdays and galas, styled from the first sketch to the last petal, then set up and cleared away so the day belongs to you.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="quote.html" style="background:#fff;color:#151214;border-color:#fff">Request a quote <span class="ar">→</span></a><a class="btn light" href="rentals.html">Browse rentals</a></div>
     </div>
-    <span class="hint" id="hint">Tap the seal</span>
+    <div class="arch" id="arch" role="img" aria-label="A gold double-hexagon arch dressed with pink, lavender and blue flowers"></div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="band deep">
+  <div class="in">
+    <div class="grid2" style="align-items:end">
+      <div data-rv><span class="eyebrow">What we do</span><h2 style="margin-top:18px">You bring the occasion. <em>We bring the rest.</em></h2></div>
+      <p class="lede" data-rv data-d="120">The arch, the linens, the flowers, the light, and the eye that pulls it all together. Based in Hope, St. Andrew's, and setting up across the island.</p>
+    </div>
+    <div class="svc-list" id="svcs"></div>
+  </div>
+</section>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <span class="eyebrow" data-rv>How it works</span>
+    <h2 data-rv style="margin-top:18px">From first call to last dance</h2>
+    <div class="steps" id="steps"><span class="bar"></span></div>
   </div>
 </section>
 
-<section class="band"><div class="in">
-  <div class="paper ruled details" data-rv>
-    <div><span class="k">The details</span><h2 style="margin-top:16px">You bring the occasion. <em>We bring the rest.</em></h2><p class="lede" style="margin-top:18px">The arch, the linens, the flowers, the light, and the eye that pulls it all together. Based in Hope, St. Andrew's, setting up across the island.</p></div>
-    <div id="drows"></div>
+<section class="band styler" id="styler">
+  <div class="in grid2">
+    <div class="table" data-rv><svg id="tbl" viewBox="-300 -300 600 600" role="img" aria-label="Top-down view of a round table for eight in your chosen colours"></svg></div>
+    <div data-rv data-d="120">
+      <span class="eyebrow">Try it</span>
+      <h2 style="margin-top:18px">Style a table before you book</h2>
+      <p class="lede" style="margin-top:16px">Pick a linen, a charger and your flowers. When it looks like your day, add it to your quote.</p>
+      <div class="opt"><h4>Linen <small id="ln"></small></h4><div class="sw" id="sw-l"></div></div>
+      <div class="opt"><h4>Chargers <small id="cn"></small></h4><div class="sw" id="sw-c"></div></div>
+      <div class="opt"><h4>Florals <small id="fn"></small></h4><div class="sw" id="sw-f"></div></div>
+      <div class="look"><button class="btn solid" id="useLook" type="button">Add this look <span class="ar">→</span></button><button class="btn" id="shuffle" type="button">Surprise me</button></div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section class="band" style="padding-top:0"><div class="in">
-  <div class="paper ruled program" data-rv>
-    <span class="k">Order of the day</span>
-    <h2 style="margin-top:14px">From first call to last dance</h2>
-    <ol id="steps"></ol>
+<section class="band">
+  <div class="in">
+    <div class="car-head"><div data-rv><span class="eyebrow">Recent setups</span><h2 style="margin-top:18px">Each one, its own palette</h2></div>
+      <div class="arrows" data-rv><button class="x" type="button" id="prev" aria-label="Previous">←</button><button class="x" type="button" id="next" aria-label="Next">→</button></div></div>
+    <div class="track" id="track"></div>
+    <div class="prog"><i id="progbar"></i></div>
+    <p class="note" style="margin-top:14px">Sample events; her own photos go here.</p>
   </div>
-</div></section>
-
-<section class="band" id="styler" style="padding-top:0"><div class="in styler">
-  <div class="table" data-rv><svg id="tbl" viewBox="-300 -300 600 600" role="img" aria-label="Top-down view of a round table for eight in your chosen colours"></svg></div>
-  <div class="paper ruled escort" data-rv data-d="120">
-    <span class="k">The place setting</span>
-    <h2>Style a table before you book</h2>
-    <p style="color:var(--soft);margin:0">Pick a linen, a charger and your flowers. When it looks like your day, add it to your list.</p>
-    <div class="opt"><h4>Linen <small id="ln"></small></h4><div class="sw" id="sw-l"></div></div>
-    <div class="opt"><h4>Chargers <small id="cn"></small></h4><div class="sw" id="sw-c"></div></div>
-    <div class="opt"><h4>Florals <small id="fn"></small></h4><div class="sw" id="sw-f"></div></div>
-    <div class="btns"><button class="b s" id="useLook" type="button">Add this look</button><button class="b" id="shuffle" type="button">Surprise me</button></div>
-  </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="in">
-  <div class="album-h"><div data-rv><span class="k">From the album</span><h2 style="margin-top:14px">Each one, its own palette</h2></div>
-    <div class="arrows"><button class="x" type="button" id="prev" aria-label="Previous">←</button><button class="x" type="button" id="next" aria-label="Next">→</button><a class="tlink" href="gallery.html" style="align-self:center;margin-left:12px">See the album</a></div></div>
-  <div class="album" id="album"></div>
-  <p class="note">Sample events; her own photos go here.</p>
-</div></section>
+</section>
 </main>
 <div id="ftr"></div>
 <script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=1798159343"></script>
 <script>
 {
 const { $, $$, esc } = MIM, D = MIM_DATA;
-$$("[data-bot]").forEach(el => { el.innerHTML = MIM.bot(el.dataset.bot, el.hasAttribute("data-rose") ? "rose" : ""); });
+MIM.arch($("#arch"), { seed: 21, hint: "Tap the arch to add a flower" });
 
-/* the seal: press it and the card catches the light, a few flowers press into the linen */
-$("#seal").addEventListener("click", e => {
-  const s = $("#seal"); s.classList.remove("pressed"); void s.offsetWidth; s.classList.add("pressed");
-  const sh = $("#sheen"); sh.classList.remove("go"); void sh.offsetWidth; sh.classList.add("go");
-  const r = s.getBoundingClientRect(), cx = r.left + r.width / 2 + scrollX, cy = r.top + r.height / 2 + scrollY;
-  ["bloom", "sprig", "berry", "fern", "bloom"].forEach((k, i) => setTimeout(() => { const a = -2.6 + i * 1.3 + (Math.random() - .5) * .4, d = 160 + Math.random() * 90; MIM.press(cx + Math.cos(a) * d * 1.6, cy + Math.sin(a) * d * .7 + 40, k); }, i * 120));
-  $("#hint").textContent = ["How lovely", "Again?", "We love a curious guest", "Every event, its own little surprise"][Math.min(+($("#hint").dataset.n || 0), 3)];
-  $("#hint").dataset.n = +($("#hint").dataset.n || 0) + 1;
-});
+const pill = [["Event styling", "A full design for your day: colours, layout, florals and finishing touches.", "events.html", 0], ["Décor packages", "Ready-made looks for showers, birthdays and more, sized to your guest list.", "events.html#packages", 1], ["Rentals & backdrops", "Arches, chargers, linens, chairs and lighting, delivered and set up.", "rentals.html", 3]];
+$("#svcs").innerHTML = pill.map((p, i) => `<a class="svc-row" href="${p[2]}" data-p="${i}" data-rv data-d="${i * 100}"><span class="num">0${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p><span class="go" aria-hidden="true">→</span></a>`).join("");
+const peek = $("#peek");
+if (!MIM.reduce && matchMedia("(hover:hover)").matches) {
+  $("#svcs").addEventListener("pointermove", e => { const r = e.target.closest(".svc-row"); if (!r) return; if (peek.dataset.p !== r.dataset.p) { peek.dataset.p = r.dataset.p; peek.innerHTML = (sv => MIM.vignette(sv.pal, 240, 180, 7, 30 + +r.dataset.p, sv.img, sv.t))(D.services[pill[+r.dataset.p][3]]); } peek.style.left = e.clientX + 40 + "px"; peek.style.top = e.clientY + "px"; peek.classList.add("on"); });
+  $("#svcs").addEventListener("pointerleave", () => peek.classList.remove("on"));
+}
 
-const rows = [["Styling", "Event styling", "A full design for your day: colours, layout, florals and finishing touches.", "events.html"], ["Packages", "Décor packages", "Ready-made looks for showers, birthdays and more, sized to your guest list.", "events.html#packages"], ["Rentals", "The registry", "Arches, chargers, linens, chairs and lighting, delivered and set up.", "rentals.html"]];
-$("#drows").innerHTML = rows.map(r => `<a class="drow" href="${r[3]}"><span class="k">${r[0]}</span><div><h3>${r[1]}</h3><p>${r[2]}</p></div><span class="go" aria-hidden="true">→</span></a>`).join("");
-
-const steps = [["I", "Share your vision", "Day one", "Call, WhatsApp or send a request with your date and ideas."], ["II", "Design together", "The weeks before", "We agree colours, layout and pieces, and send a clear quote."], ["III", "We set it up", "The morning of", "Delivery, setup and styling, done before guests arrive."], ["IV", "You celebrate", "The evening", "Enjoy it. We clear everything away when it's over."]];
-$("#steps").innerHTML = steps.map((s, i) => `<li data-rv data-d="${i * 140}"><span class="num">${s[0]}</span><div class="row"><h3>${s[1]}</h3><i></i><span>${s[2]}</span></div><p>${s[3]}</p></li>`).join("");
+const steps = [["Share your vision", "Call, WhatsApp or send a quote request with your date and ideas."], ["Design together", "We agree colours, layout and pieces, and send a clear quote."], ["We set it up", "Delivery, setup and styling, done before guests arrive."], ["You celebrate", "Enjoy it. We clear everything away when it's over."]];
+$("#steps").insertAdjacentHTML("beforeend", steps.map((s, i) => `<div class="step" data-rv data-d="${i * 220}"><div class="hx"><svg viewBox="-30 -30 60 60"><polygon points="${MIM.hexPts(27, 30)}" fill="var(--bg)" stroke="url(#goldg)" stroke-width="1.5"/></svg><b>${i + 1}</b></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join(""));
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $("#steps").classList.add("on"); o.disconnect(); } }, { threshold: .5 }).observe($("#steps"));
 
 /* table styler */
 const linens = [["Ivory", "#f6efe6"], ["Blush", "#f2d3cd"], ["Lavender", "#cbbbe0"], ["Dusty blue", "#b7c3dd"], ["Champagne", "#e9d8b8"], ["Black", "#1f1a1c"]];
@@ -184,9 +158,10 @@ let look = { l: 0, c: 0, f: 0 }, spin = 0;
 const draw = () => {
   const L = linens[look.l][1], Ch = chargers[look.c][1], F = florals[look.f][1];
   MIM.setSeed(3);
-  let s = `<defs><radialGradient id="cloth" cx="45%" cy="40%" r="62%"><stop offset="0" stop-color="${L}"/><stop offset="1" style="stop-color:color-mix(in srgb, ${L} 84%, #000)"/></radialGradient></defs><circle r="262" fill="url(#cloth)"/><circle r="250" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="2 5"/>`;
-  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 - 1.571, x = Math.cos(a) * 188, y = Math.sin(a) * 188; s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 57.3 + 90).toFixed(1)})"><circle r="42" fill="${Ch}"/><circle r="36" fill="none" stroke="#fff" stroke-opacity=".55" stroke-dasharray="1.5 3"/><circle r="29" fill="#fff"/><path d="M-10 -6h20l-10 14z" fill="${F[0]}" opacity=".5"/><rect x="-56" y="-24" width="4" height="50" rx="2" fill="${Ch}"/><rect x="52" y="-24" width="4" height="50" rx="2" fill="${Ch}"/><circle cx="34" cy="-42" r="10" fill="#eef6f8" stroke="#0002"/></g>`; }
-  for (let i = 0; i < 12; i++) { const a = MIM.rnd() * 6.283, r = MIM.rnd() * 58, k = .7 + MIM.rnd() * .7; s += `<g class="bloom" style="animation-delay:${(i * .04).toFixed(2)}s"><use href="${i % 4 === 0 ? "#sprig" : "#rose"}" style="color:${F[i % 3]}" transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) scale(${k.toFixed(2)}) rotate(${(MIM.rnd() * 360).toFixed(0)})"/></g>`; }
+  let s = `<defs><radialGradient id="cloth" cx="45%" cy="40%" r="62%"><stop offset="0" stop-color="${L}"/><stop offset="1" style="stop-color:color-mix(in srgb, ${L} 82%, #000)"/></radialGradient></defs><circle cx="10" cy="18" r="264" fill="#000" opacity=".08"/><circle r="262" fill="url(#cloth)" style="transition:fill .6s"/>`;
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 - 1.571, x = Math.cos(a) * 188, y = Math.sin(a) * 188; s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 57.3 + 90).toFixed(1)})"><circle r="42" fill="${Ch}"/><circle r="36" fill="none" stroke="#fff" stroke-opacity=".55" stroke-dasharray="1.5 3"/><circle r="29" fill="#fff"/><rect x="-56" y="-24" width="4" height="50" rx="2" fill="${Ch}"/><rect x="52" y="-24" width="4" height="50" rx="2" fill="${Ch}"/><circle cx="34" cy="-42" r="10" fill="#eef6f8" stroke="#0002"/></g>`; }
+  s += `<polygon points="${MIM.hexPts(80, 30)}" fill="none" stroke="${Ch}" stroke-width="2.5"/>`;
+  for (let i = 0; i < 12; i++) { const a = MIM.rnd() * 6.283, r = MIM.rnd() * 52, k = .7 + MIM.rnd() * .7; s += `<g class="bloom" style="animation-delay:${(i * .04).toFixed(2)}s"><use href="${i % 4 === 0 ? "#sprig" : "#rose"}" style="color:${F[i % 3]}" transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) scale(${k.toFixed(2)}) rotate(${(MIM.rnd() * 360).toFixed(0)})"/></g>`; }
   for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3, x = (Math.cos(a) * 112).toFixed(1), y = (Math.sin(a) * 112).toFixed(1); s += `<circle cx="${x}" cy="${y}" r="16" fill="#ffe7a8" opacity=".25"><animate attributeName="opacity" values=".12;.38;.12" dur="${(2.4 + i * .3).toFixed(1)}s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="7" fill="#fff8e8"/>`; }
   $("#tbl").innerHTML = s;
   $("#ln").textContent = linens[look.l][0]; $("#cn").textContent = chargers[look.c][0]; $("#fn").textContent = florals[look.f][0];
@@ -199,17 +174,20 @@ $("#shuffle").addEventListener("click", () => { look = { l: Math.floor(Math.rand
 $("#useLook").addEventListener("click", () => MIM.setLook({ name: `${linens[look.l][0]} linen, ${chargers[look.c][0]} chargers, ${florals[look.f][0]} florals` }));
 draw();
 
-/* album: prints you can drag through */
-const al = $("#album"), tilt = [-2.4, 1.6, -1, 2.2, -1.8, 1.2, -2.6, 1.8];
-al.innerHTML = D.events.map((e, i) => `<a class="print" href="gallery.html" draggable="false" style="transform:rotate(${tilt[i % 8]}deg)"><span class="corner" style="left:-6px;top:-6px"></span><span class="corner" style="right:-6px;top:-6px;transform:scaleX(-1)"></span><div class="ph">${MIM.vignette(e.pal, 400, 500, 0, 40 + i, e.img, e.t)}</div><div class="cap">${esc(e.t)}<small>${esc(e.type)} · ${esc(e.where)}</small></div></a>`).join("");
-const stepW = () => al.firstElementChild.offsetWidth + 34;
-$("#prev").addEventListener("click", () => al.scrollBy({ left: -stepW(), behavior: "smooth" }));
-$("#next").addEventListener("click", () => al.scrollBy({ left: stepW(), behavior: "smooth" }));
+/* carousel: drag, arrows, progress */
+const tr = $("#track");
+tr.innerHTML = D.events.map((e, i) => `<a class="card" href="gallery.html" draggable="false"><div class="ph">${MIM.vignette(e.pal, 380, 280, 9, 40 + i, e.img, e.t)}</div><div class="b"><div><h3 style="font-size:21px">${esc(e.t)}</h3><p class="m">${esc(e.type)} · ${esc(e.where)}</p></div><span class="pal">${e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></div></a>`).join("");
+const step = () => tr.firstElementChild.offsetWidth + 20;
+$("#prev").addEventListener("click", () => tr.scrollBy({ left: -step(), behavior: "smooth" }));
+$("#next").addEventListener("click", () => tr.scrollBy({ left: step(), behavior: "smooth" }));
+const prog = () => { const m = tr.scrollWidth - tr.clientWidth, f = tr.clientWidth / tr.scrollWidth; $("#progbar").style.width = (f * 100) + "%"; $("#progbar").style.transform = `translateX(${m ? (tr.scrollLeft / m) * ((1 - f) / f) * 100 : 0}%)`; };
+tr.addEventListener("scroll", prog, { passive: true }); addEventListener("resize", prog); prog();
 let dx = null, sl = 0, moved = false;
-al.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; dx = e.clientX; sl = al.scrollLeft; moved = false; });
-addEventListener("pointermove", e => { if (dx === null) return; const d = e.clientX - dx; if (Math.abs(d) > 4) { moved = true; al.classList.add("drag"); } al.scrollLeft = sl - d; });
-addEventListener("pointerup", () => { if (dx === null) return; dx = null; al.classList.remove("drag"); });
-al.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+tr.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; dx = e.clientX; sl = tr.scrollLeft; moved = false; });
+addEventListener("pointermove", e => { if (dx === null) return; const d = e.clientX - dx; if (Math.abs(d) > 4) { moved = true; tr.classList.add("drag"); } tr.scrollLeft = sl - d; });
+addEventListener("pointerup", () => { if (dx === null) return; dx = null; tr.classList.remove("drag"); });
+tr.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
 MIM.watch();
 }
 </script>

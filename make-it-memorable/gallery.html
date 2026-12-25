@@ -4,78 +4,76 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Album · Make It Memorable</title>
+<title>Our work · Make It Memorable</title>
 <meta name="description" content="Weddings, showers, birthdays and galas styled by Make It Memorable across Grenada.">
-<meta name="theme-color" content="#f3e4df">
+<meta name="theme-color" content="#151214">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Make It Memorable">
-<meta property="og:title" content="The Album · Make It Memorable">
+<meta property="og:title" content="Our work · Make It Memorable">
 <meta property="og:description" content="Weddings, showers, birthdays and galas styled by Make It Memorable across Grenada.">
-<meta property="og:image" content="https://preview.mauricefrancis.com/make-it-memorable/assets/og.jpg">
+<meta property="og:image" content="https://headless-ylsulvprilf-fmauricemd-140a.wix-site-host.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1798159343">
 <style>
-.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:10px auto 40px}
-.filters button{background:none;border:0;cursor:pointer;font:500 11.5px var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);padding:8px 0;position:relative}
-.filters button::after{content:"";position:absolute;left:0;right:.24em;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s var(--ease)}
-.filters button[aria-pressed=true]{color:var(--ink)}.filters button[aria-pressed=true]::after{transform:none}
-.page{background:#fbf4ef;padding:clamp(26px,4vw,56px);box-shadow:var(--sh);position:relative}
-.page::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:40px;margin-left:-20px;background:linear-gradient(90deg,#0000,#6b3f3612 45%,#6b3f361c 50%,#6b3f3612 55%,#0000);pointer-events:none}
-.mason{columns:3 280px;column-gap:44px}
-.mason .print{break-inside:avoid;margin:0 0 48px;display:block;width:100%;border:0;cursor:zoom-in;text-align:left;font:inherit;color:inherit;transition:transform .6s var(--ease)}
-.mason .print:hover{transform:rotate(0) translateY(-5px)!important}
-.mason .print.in{animation:drop .7s var(--ease) backwards}
-@keyframes drop{from{opacity:0;transform:translateY(-20px) rotate(-6deg)}}
-dialog{border:0;padding:0;background:none;max-width:min(1060px,94vw);width:100%;overflow:visible}
-dialog::backdrop{background:#3a2a2a99;backdrop-filter:blur(4px)}
-.lb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center}
-.lb .print{transform:rotate(-1.4deg)}
-.lb .ph{aspect-ratio:6/5}
-.lb .txt{padding:40px 32px;transform:rotate(1deg)}
-.lb h2{font:400 46px/1.05 var(--script);margin:8px 0 10px}
-.sw2{display:flex;gap:8px;margin:14px 0 24px}.sw2 i{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--line)}
-.nav2{display:flex;gap:10px;align-items:center;margin-top:24px}
-.nav2 .ix{font:400 22px var(--script);color:var(--gold2)}
-@media(max-width:760px){.lb{grid-template-columns:minmax(0,1fr);gap:0}.lb .txt{padding:28px 24px;transform:none}.page::before{display:none}}
+.mason{columns:3 300px;column-gap:20px;margin-top:30px}
+.tile{display:block;width:100%;break-inside:avoid;margin-bottom:20px;padding:0;text-align:left;cursor:zoom-in;font:inherit;color:inherit;position:relative}
+.tile svg{width:100%;height:auto;transition:transform 1.1s var(--ease)}
+.tile:hover svg{transform:scale(1.05)}
+.tile .cap{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:end;gap:10px;transform:translateY(8px);opacity:.96;transition:transform .5s var(--ease)}
+.tile:hover .cap{transform:none}
+.tile h3{font-size:20px}
+.tile .m{font-size:13px;color:var(--soft)}
+.pal{display:flex}.pal i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;margin-left:-5px}
+dialog{border:0;padding:0;border-radius:28px;width:min(1000px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 40px 100px -30px #000c}
+dialog[open]{animation:dlg .55s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:scale(.94) translateY(20px)}}
+dialog::backdrop{background:rgba(15,13,14,.55);backdrop-filter:blur(6px)}
+.lb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.lb .pic{min-height:420px;background:var(--bg2)}
+.lb .pic svg{width:100%;height:100%;animation:vtin .5s var(--ease)}
+.lb .txt{padding:36px;display:grid;gap:16px;align-content:center}
+.lb .sw2{display:flex;gap:8px}.lb .sw2 i{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.lb .nav2{display:flex;gap:8px;margin-top:10px;align-items:center}
+.lb .ix{font-size:13px;color:var(--soft);margin-left:6px}
+@media(max-width:760px){.lb{grid-template-columns:minmax(0,1fr)}.lb .pic{min-height:260px}}
 </style>
 </head>
 <body data-page="gallery">
 <div id="hdr"></div>
 <main>
-<section class="phead"><div class="paper ruled pcard" data-rv>
-  <span class="k">Our work</span>
-  <h1>The Album</h1>
-  <span data-orn></span>
+<section class="phead"><div class="hx" aria-hidden="true"></div><div class="in">
+  <span class="eyebrow">Our work</span>
+  <h1 data-rise>Events we've <em>styled</em></h1>
   <p class="lede">Past setups across Grenada, each built around its own palette. Open one to see it closer, or ask for something like it.</p>
 </div></section>
 
-<section class="band" style="padding-top:50px"><div class="in">
-  <div class="filters" id="filters" role="group" aria-label="Filter by event type"></div>
-  <div class="page" data-rv><div class="mason" id="mason"></div></div>
-  <p class="note center" style="margin-top:24px">Sample events; her photos from Facebook go here.</p>
+<section class="band" style="padding-top:20px"><div class="in">
+  <div class="chips" id="filters" role="group" aria-label="Filter by event type"></div>
+  <div class="mason" id="mason"></div>
+  <p class="note">Sample events; her photos from Facebook go here.</p>
 </div></section>
-<dialog id="lb" aria-label="Event details"><div class="lb"><div class="print" id="lbPrint"><div class="ph" id="lbPic"></div><div class="cap" id="lbCap"></div></div><div class="paper ruled txt"><span class="k" id="lbE"></span><h2 id="lbT"></h2><p id="lbM" style="margin:0;color:var(--soft)"></p><div class="sw2" id="lbP"></div><button class="b s" type="button" id="like">Something like this</button><div class="nav2"><button class="x" type="button" id="lbPrev" aria-label="Previous">←</button><button class="x" type="button" id="lbNext" aria-label="Next">→</button><span class="ix" id="ix"></span><button class="x" type="button" id="lbX" aria-label="Close" style="margin-left:auto">×</button></div></div></div></dialog>
+<dialog id="lb" aria-label="Event details"><div class="lb"><div class="pic" id="lbPic"></div><div class="txt"><span class="eyebrow" id="lbE"></span><h2 id="lbT" style="font-size:38px"></h2><p class="lede" id="lbM" style="font-size:16px"></p><div class="sw2" id="lbP"></div><button class="btn solid" type="button" id="like" style="justify-self:start">I'd like something like this <span class="ar">→</span></button><div class="nav2"><button class="x" type="button" id="lbPrev" aria-label="Previous">←</button><button class="x" type="button" id="lbNext" aria-label="Next">→</button><span class="ix" id="ix"></span><button class="x" type="button" id="lbX" aria-label="Close" style="margin-left:auto">×</button></div></div></div></dialog>
 </main>
 <div id="ftr"></div>
 <script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=1798159343"></script>
 <script>
 {
 const { $, $$, esc } = MIM;
-const E = MIM_DATA.events, types = ["All", ...new Set(E.map(e => e.type))], tilt = [-1.8, 1.4, -.8, 2, -1.4, 1, -2.2, 1.6];
+const E = MIM_DATA.events, types = ["All", ...new Set(E.map(e => e.type))];
 let f = "All", cur = 0, shown = E;
-$("#filters").innerHTML = types.map(t => `<button type="button" aria-pressed="${t === "All"}" data-f="${esc(t)}">${esc(t)}</button>`).join("");
-const render = anim => {
+$("#filters").innerHTML = types.map(t => `<button class="chip" type="button" aria-pressed="${t === "All"}" data-f="${esc(t)}">${esc(t)}</button>`).join("");
+const render = (anim = true) => {
   shown = E.filter(e => f === "All" || e.type === f);
-  $("#mason").innerHTML = shown.map((e, i) => `<button class="print ${anim ? "in" : ""}" type="button" data-i="${i}" style="transform:rotate(${tilt[E.indexOf(e) % 8]}deg);animation-delay:${i * 70}ms"><span class="corner" style="left:-6px;top:-6px"></span><span class="corner" style="right:-6px;top:-6px;transform:scaleX(-1)"></span><div class="ph">${MIM.vignette(e.pal, 360, e.h > 1 ? 460 : 300, 0, 60 + E.indexOf(e), e.img, e.t)}</div><div class="cap">${esc(e.t)}<small>${esc(e.where)} · ${esc(e.when)}</small></div></button>`).join("");
+  const paint = () => { $("#mason").innerHTML = shown.map((e, i) => `<button class="card tile" type="button" data-i="${i}" style="view-transition-name:g${E.indexOf(e)}">${MIM.vignette(e.pal, 360, e.h > 1 ? 460 : 300, e.h > 1 ? 12 : 8, 60 + E.indexOf(e), e.img, e.t)}<span class="cap"><span><h3>${esc(e.t)}</h3><span class="m">${esc(e.where)} · ${esc(e.when)}</span></span><span class="pal">${e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></span></button>`).join(""); };
+  anim && document.startViewTransition && !MIM.reduce ? document.startViewTransition(paint) : paint();
 };
-const open = i => { cur = (i + shown.length) % shown.length; const e = shown[cur]; $("#lbPic").innerHTML = MIM.vignette(e.pal, 600, 500, 0, 60 + E.indexOf(e), e.img, e.t); $("#lbCap").textContent = e.t; $("#lbE").textContent = e.type; $("#lbT").textContent = e.t; $("#lbM").textContent = `${e.where} · ${e.when}. Every event starts with a palette and a conversation.`; $("#lbP").innerHTML = e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join(""); $("#ix").textContent = `${cur + 1} of ${shown.length}`; if (!$("#lb").open) $("#lb").showModal(); };
-$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; f = b.dataset.f; $$("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(true); });
+const open = i => { cur = (i + shown.length) % shown.length; const e = shown[cur]; $("#lbPic").innerHTML = MIM.vignette(e.pal, 600, 520, 14, 60 + E.indexOf(e), e.img, e.t); $("#lbE").textContent = e.type; $("#lbT").textContent = e.t; $("#lbM").textContent = `${e.where} · ${e.when}. Each event starts with a palette and a conversation.`; $("#lbP").innerHTML = e.pal.map(c => `<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join(""); $("#ix").textContent = `${cur + 1} / ${shown.length}`; if (!$("#lb").open) $("#lb").showModal(); };
+$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; f = b.dataset.f; $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 $("#mason").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) open(+b.dataset.i); });
 $("#lbPrev").addEventListener("click", () => open(cur - 1)); $("#lbNext").addEventListener("click", () => open(cur + 1)); $("#lbX").addEventListener("click", () => $("#lb").close());
 $("#lb").addEventListener("click", e => { if (e.target === $("#lb")) $("#lb").close(); });
@@ -83,7 +81,6 @@ $("#lb").addEventListener("keydown", e => { if (e.key === "ArrowRight") open(cur
 let sx = null; $("#lbPic").addEventListener("pointerdown", e => { sx = e.clientX; }); $("#lbPic").addEventListener("pointerup", e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) open(cur + (d < 0 ? 1 : -1)); });
 $("#like").addEventListener("click", () => { try { sessionStorage.setItem("mim-inspo", shown[cur].t); } catch {} location.href = "quote.html"; });
 render(false);
-MIM.watch();
 }
 </script>
 </body>

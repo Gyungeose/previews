@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1798157547">
+<link rel="stylesheet" href="assets/site.css?v=1798157878">
 <style>
 .hero{position:relative;overflow:hidden;background:#123128;color:#e3efe9}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
@@ -169,8 +169,8 @@
 </div></section>
 </main>
 <div id="ftr"></div>
-<script src="assets/products.js?v=1798157547"></script>
-<script src="assets/site.js?v=1798157547"></script>
+<script src="assets/products.js?v=1798157878"></script>
+<script src="assets/site.js?v=1798157878"></script>
 <script>
 {
 const { $, esc, C, H, DAYS, fmtH, I, shIcon, PR, SH, priceOf } = VHC;
@@ -183,10 +183,10 @@ document.addEventListener("vhc:status", e => { const s = e.detail, d = s.now.day
 const t0 = VHC.status(); document.dispatchEvent(new CustomEvent("vhc:status", { detail: t0 }));
 
 $("#paths").innerHTML = [
-  ["walk", "Walk-in clinic", "No appointment and no booking. Come in during doctor's hours and we'll see you as soon as we can.", "Mon–Fri 1–6 PM · Sat 9 AM–1 PM", "visit.html", "Hours & directions", "assets/img/family.jpg", "A family sitting together and smiling"],
-  ["tag", "EC$60 consultation", "Fair, upfront prices for every service, so you can get checked out without worrying about the bill.", "Follow-up visits EC$50", "services.html", "Services & prices", "assets/img/stethoscope.jpg", "A stethoscope, thermometer and pulse oximeter on a table"],
-  ["bag", "Medical store", "Blood pressure monitors, glucose meters, walking aids, braces and wound care, all on site.", "Mon–Fri 9 AM–5 PM · Sat 9 AM–1 PM", "store.html", "Browse the store", "assets/img/glucose.jpg", "A man checking his blood sugar with a finger-prick test"]
-].map((c, i) => `<a class="card pathcard has-img" href="${c[4]}" data-rv data-d="${i * 100}"><span class="pic"><img src="${c[6]}" alt="${c[7]}" loading="lazy"></span><span class="pbd"><h3>${c[1]}</h3><p style="color:var(--muted)">${c[2]}</p><b style="font-size:15px;color:var(--ink)">${c[3]}</b><span class="arrow">${c[5]}</span></span></a>`).join("");
+  ["walk", "Walk-in clinic", "No appointment and no booking. Come in during doctor's hours and we'll see you as soon as we can.", "Mon–Fri 1–6 PM · Sat 9 AM–1 PM", "visit.html", "Hours & directions"],
+  ["tag", "EC$60 consultation", "Fair, upfront prices for every service, so you can get checked out without worrying about the bill.", "Follow-up visits EC$50", "services.html", "Services & prices"],
+  ["bag", "Medical store", "Blood pressure monitors, glucose meters, walking aids, braces and wound care, all on site.", "Mon–Fri 9 AM–5 PM · Sat 9 AM–1 PM", "store.html", "Browse the store"]
+].map((c, i) => `<a class="card pathcard" href="${c[4]}" data-rv data-d="${i * 100}"><span class="ic">${I[c[0]]}</span><h3>${c[1]}</h3><p style="color:var(--muted)">${c[2]}</p><b style="font-size:15px;color:var(--ink)">${c[3]}</b><span class="arrow">${c[5]}</span></a>`).join("");
 
 $("#plist").innerHTML = [["Walk-in consultation", "Any health concern: fevers, infections, aches, blood pressure.", "EC$60"], ["Follow-up visit", "Check how you're healing, review results or adjust treatment.", "EC$50"], ["Medical examination", "Annual check-ups, school physicals, work or travel medicals.", ""], ["Blood sugar testing", "A quick finger-prick test with results in minutes.", ""], ["Wound care & stitches", "Cleaning and closing minor cuts so they heal well.", ""], ["Nebulizer treatment", "Supervised breathing treatment for asthma and bronchitis.", ""]].map(s => `<a href="services.html"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2] ? `<span class="price">${s[2]}</span>` : `<span class="price ask">Ask us</span>`}</a>`).join("");
 

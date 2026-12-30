@@ -188,9 +188,19 @@ img.photo{display:block;width:100%;height:100%;object-fit:cover;background:var(-
 @media(max-width:780px){.phead{padding-top:120px}.links.open{justify-self:stretch;width:auto;left:16px;right:16px}}
 @media(max-width:780px){.links.open{position:fixed;top:70px;left:16px;right:16px}}
 
-/* background video in the hero */
-.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease);z-index:0;pointer-events:none}
-.hero .bgv.on{opacity:.28}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 70% 50%,rgba(21,18,20,.25),rgba(21,18,20,.82) 75%),linear-gradient(180deg,rgba(21,18,20,.55),rgba(21,18,20,0) 30%,rgba(21,18,20,.7))}
-.hero .in{position:relative;z-index:2}
-@media(max-width:900px){.hero .bgv.on{opacity:.3}}
+/* video strips */
+.vsec{padding:clamp(28px,4vw,56px) max(5vw,20px) 0}
+.vsec + .band{padding-top:clamp(56px,7vw,110px)}
+.vstrip{position:relative;display:grid;align-items:end;min-height:clamp(320px,34vw,440px);border-radius:var(--r);overflow:hidden;text-decoration:none;color:#fff;isolation:isolate;background:#1d1519}
+.vstrip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.vstrip::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(21,18,20,.86),rgba(21,18,20,.25) 55%,rgba(21,18,20,0) 80%)}
+.vstrip:hover video{transform:scale(1.03)}
+.vstrip .cap{padding:clamp(24px,4vw,44px);display:grid;gap:10px;justify-items:start;max-width:620px}
+.vstrip .eyebrow{color:var(--gold2)}
+.vstrip h2{color:#fff;font-size:clamp(28px,3.4vw,44px);margin:0}
+.vstrip p{color:#e6dade;margin:0;max-width:46ch}
+.vstrip .go{display:inline-flex;gap:8px;align-items:center;margin-top:8px;font:600 15px "Manrope",sans-serif;color:#fff}
+.vstrip:hover .go .ar{transform:translateX(4px)}
+.vstrip .go .ar{transition:transform .35s var(--ease)}
+.vstrip .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:700px){.vstrip{min-height:420px}}

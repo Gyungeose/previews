@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1798671900">
+<link rel="stylesheet" href="assets/site.css?v=1798674000">
 <style>
 .svc-list{margin-top:56px;border-top:1px solid var(--line)}
 .svc-row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.1fr) 56px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
@@ -73,7 +73,6 @@
 <div id="hdr"></div>
 <main>
 <section class="hero">
-  <video class="bgv" id="bgv" muted loop playsinline preload="none" poster="video/hero.jpg" aria-hidden="true"></video>
   <canvas class="drift" aria-hidden="true"></canvas>
   <div class="in band" style="padding-bottom:70px">
     <div class="copy">
@@ -96,6 +95,10 @@
     <div class="svc-list" id="svcs"></div>
   </div>
 </section>
+<section class="vsec" style="padding-bottom:clamp(56px,7vw,100px)"><div class="in">
+  <a class="vstrip" href="gallery.html" data-rv><video muted loop playsinline preload="none" data-src="video/strip-a" poster="video/strip-a.jpg" aria-hidden="true"></video><div class="cap"><span class="eyebrow">Weddings</span><h2>Every chair dressed, every table set</h2><p>Garden receptions styled in the couple's own colours.</p><span class="go">See our work <span class="ar">→</span></span></div><span class="sr">Video: a garden wedding reception with purple chair sashes and white table settings</span></a>
+</div></section>
+
 <div class="peek" id="peek" aria-hidden="true"></div>
 
 <section class="band" style="padding-top:0">
@@ -105,6 +108,10 @@
     <div class="steps" id="steps"><span class="bar"></span></div>
   </div>
 </section>
+
+<section class="vsec"><div class="in">
+  <a class="vstrip" href="events.html" data-rv><video muted loop playsinline preload="none" data-src="video/strip-b" poster="video/strip-b.jpg" aria-hidden="true"></video><div class="cap"><span class="eyebrow">Galas & banquets</span><h2>Rooms that feel like the occasion</h2><p>Royal blue, gold and white, set up hall to head table.</p><span class="go">Explore events <span class="ar">→</span></span></div><span class="sr">Video: a banquet hall with royal blue chair covers and gold sashes</span></a>
+</div></section>
 
 <section class="band styler" id="styler">
   <div class="in grid2">
@@ -120,6 +127,10 @@
     </div>
   </div>
 </section>
+
+<section class="vsec"><div class="in">
+  <a class="vstrip" href="quote.html" data-rv><video muted loop playsinline preload="none" data-src="video/strip-c" poster="video/strip-c.jpg" aria-hidden="true"></video><div class="cap"><span class="eyebrow">By the sea</span><h2>Ceremonies with a view</h2><p>White chairs, blush sashes and an arch on the shoreline.</p><span class="go">Request a quote <span class="ar">→</span></span></div><span class="sr">Video: a beach ceremony with white chairs, blush sashes and a floral arch</span></a>
+</div></section>
 
 <section class="band">
   <div class="in">
@@ -138,8 +149,9 @@
 {
 const { $, $$, esc } = MIM, D = MIM_DATA;
 MIM.arch($("#arch"), { seed: 21, hint: "Tap the arch to add a flower" });
-{ const v = $("#bgv"), m = matchMedia("(max-width:900px)").matches; v.poster = m ? "video/hero-m.jpg" : "video/hero.jpg";
-  if (!matchMedia("(prefers-reduced-motion:reduce)").matches && !(navigator.connection && navigator.connection.saveData)) { v.src = m ? "video/hero-m.mp4" : "video/hero.mp4"; v.addEventListener("canplay", () => v.classList.add("on"), { once: true }); v.play().catch(() => {}); } else v.classList.add("on"); }
+{ const vids = $$(".vstrip video"), m = matchMedia("(max-width:700px)").matches, calm = matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  vids.forEach(v => { v.poster = v.dataset.src + (m ? "-m" : "") + ".jpg"; });
+  if (!calm && "IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src + (m ? "-m" : "") + ".mp4"; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: "150px" }); vids.forEach(v => io.observe(v)); } }
 
 const pill = [["Event styling", "A full design for your day: colours, layout, florals and finishing touches.", "events.html", 0], ["Décor packages", "Ready-made looks for showers, birthdays and more, sized to your guest list.", "events.html#packages", 1], ["Rentals & backdrops", "Arches, chargers, linens, chairs and lighting, delivered and set up.", "rentals.html", 3]];
 $("#svcs").innerHTML = pill.map((p, i) => `<a class="svc-row" href="${p[2]}" data-p="${i}" data-rv data-d="${i * 100}"><span class="num">0${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p><span class="go" aria-hidden="true">→</span></a>`).join("");

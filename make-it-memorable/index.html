@@ -126,12 +126,12 @@
       <div class="arrows" data-rv><button class="x" type="button" id="prev" aria-label="Previous">←</button><button class="x" type="button" id="next" aria-label="Next">→</button></div></div>
     <div class="track" id="track"></div>
     <div class="prog"><i id="progbar"></i></div>
-    <p class="note" style="margin-top:14px">Sample events; her own photos go here.</p>
+    
   </div>
 </section>
 </main>
 <div id="ftr"></div>
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=1798666413"></script>
 <script src="assets/site.js?v=1798159343"></script>
 <script>
 {
@@ -176,7 +176,7 @@ draw();
 
 /* carousel: drag, arrows, progress */
 const tr = $("#track");
-tr.innerHTML = D.events.map((e, i) => `<a class="card" href="gallery.html" draggable="false"><div class="ph">${MIM.vignette(e.pal, 380, 280, 9, 40 + i, e.img, e.t)}</div><div class="b"><div><h3 style="font-size:21px">${esc(e.t)}</h3><p class="m">${esc(e.type)} · ${esc(e.where)}</p></div><span class="pal">${e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></div></a>`).join("");
+tr.innerHTML = D.events.map((e, i) => `<a class="card" href="gallery.html" draggable="false"><div class="ph">${MIM.vignette(e.pal, 380, 280, 9, 40 + i, e.img, e.t)}</div><div class="b"><div><h3 style="font-size:21px">${esc(e.t)}</h3><p class="m">${esc(e.type)}</p></div><span class="pal">${e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></div></a>`).join("");
 const step = () => tr.firstElementChild.offsetWidth + 20;
 $("#prev").addEventListener("click", () => tr.scrollBy({ left: -step(), behavior: "smooth" }));
 $("#next").addEventListener("click", () => tr.scrollBy({ left: step(), behavior: "smooth" }));

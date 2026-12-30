@@ -54,12 +54,12 @@ dialog::backdrop{background:rgba(15,13,14,.55);backdrop-filter:blur(6px)}
 <section class="band" style="padding-top:20px"><div class="in">
   <div class="chips" id="filters" role="group" aria-label="Filter by event type"></div>
   <div class="mason" id="mason"></div>
-  <p class="note">Sample events; her photos from Facebook go here.</p>
+  <p class="note">Real setups by Make It Memorable. Tap any photo to see it larger.</p>
 </div></section>
 <dialog id="lb" aria-label="Event details"><div class="lb"><div class="pic" id="lbPic"></div><div class="txt"><span class="eyebrow" id="lbE"></span><h2 id="lbT" style="font-size:38px"></h2><p class="lede" id="lbM" style="font-size:16px"></p><div class="sw2" id="lbP"></div><button class="btn solid" type="button" id="like" style="justify-self:start">I'd like something like this <span class="ar">→</span></button><div class="nav2"><button class="x" type="button" id="lbPrev" aria-label="Previous">←</button><button class="x" type="button" id="lbNext" aria-label="Next">→</button><span class="ix" id="ix"></span><button class="x" type="button" id="lbX" aria-label="Close" style="margin-left:auto">×</button></div></div></div></dialog>
 </main>
 <div id="ftr"></div>
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=1798666413"></script>
 <script src="assets/site.js?v=1798159343"></script>
 <script>
 {
@@ -69,10 +69,10 @@ let f = "All", cur = 0, shown = E;
 $("#filters").innerHTML = types.map(t => `<button class="chip" type="button" aria-pressed="${t === "All"}" data-f="${esc(t)}">${esc(t)}</button>`).join("");
 const render = (anim = true) => {
   shown = E.filter(e => f === "All" || e.type === f);
-  const paint = () => { $("#mason").innerHTML = shown.map((e, i) => `<button class="card tile" type="button" data-i="${i}" style="view-transition-name:g${E.indexOf(e)}">${MIM.vignette(e.pal, 360, e.h > 1 ? 460 : 300, e.h > 1 ? 12 : 8, 60 + E.indexOf(e), e.img, e.t)}<span class="cap"><span><h3>${esc(e.t)}</h3><span class="m">${esc(e.where)} · ${esc(e.when)}</span></span><span class="pal">${e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></span></button>`).join(""); };
+  const paint = () => { $("#mason").innerHTML = shown.map((e, i) => `<button class="card tile" type="button" data-i="${i}" style="view-transition-name:g${E.indexOf(e)}">${MIM.vignette(e.pal, 360, e.h > 1 ? 460 : 300, e.h > 1 ? 12 : 8, 60 + E.indexOf(e), e.img, e.t)}<span class="cap"><span><h3>${esc(e.t)}</h3><span class="m">${esc(e.type)}</span></span><span class="pal">${e.pal.map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></span></button>`).join(""); };
   anim && document.startViewTransition && !MIM.reduce ? document.startViewTransition(paint) : paint();
 };
-const open = i => { cur = (i + shown.length) % shown.length; const e = shown[cur]; $("#lbPic").innerHTML = MIM.vignette(e.pal, 600, 520, 14, 60 + E.indexOf(e), e.img, e.t); $("#lbE").textContent = e.type; $("#lbT").textContent = e.t; $("#lbM").textContent = `${e.where} · ${e.when}. Each event starts with a palette and a conversation.`; $("#lbP").innerHTML = e.pal.map(c => `<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join(""); $("#ix").textContent = `${cur + 1} / ${shown.length}`; if (!$("#lb").open) $("#lb").showModal(); };
+const open = i => { cur = (i + shown.length) % shown.length; const e = shown[cur]; $("#lbPic").innerHTML = MIM.vignette(e.pal, 600, 520, 14, 60 + E.indexOf(e), e.img, e.t); $("#lbE").textContent = e.type; $("#lbT").textContent = e.t; $("#lbM").textContent = `${e.note}. Each event starts with a palette and a conversation.`; $("#lbP").innerHTML = e.pal.map(c => `<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join(""); $("#ix").textContent = `${cur + 1} / ${shown.length}`; if (!$("#lb").open) $("#lb").showModal(); };
 $("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; f = b.dataset.f; $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 $("#mason").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) open(+b.dataset.i); });
 $("#lbPrev").addEventListener("click", () => open(cur - 1)); $("#lbNext").addEventListener("click", () => open(cur + 1)); $("#lbX").addEventListener("click", () => $("#lb").close());

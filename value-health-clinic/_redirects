@@ -5,3 +5,7 @@
 /about-5 /doctor 301
 /about /doctor 301
 /contact /visit 301
+/shop/ /store 301
+/clinic-services/ /services 301
+/about-5/ /doctor 301
+/contact/ /visit 301
